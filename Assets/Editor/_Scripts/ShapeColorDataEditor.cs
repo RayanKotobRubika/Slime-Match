@@ -35,8 +35,8 @@ public class ShapeColorDataEditor : Editor
             {
                 ShaderColors pair = _data.Colors[i];
 
-                pair.BaseColor = EditorGUILayout.ColorField("Base", pair.BaseColor);
-                pair.CellShadingColor = EditorGUILayout.ColorField("Cell", pair.CellShadingColor);
+                pair.BaseColor = EditorGUILayout.ColorField("Base Color", pair.BaseColor);
+                pair.CellShadingColor = EditorGUILayout.ColorField("Cell Shading", pair.CellShadingColor);
 
                 _data.Colors[i] = pair;
             }
