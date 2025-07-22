@@ -15,10 +15,9 @@ public class ShapeColorDataEditor : Editor
     {
         serializedObject.Update();
 
-        // Ensure the lists are initialized
         if (_data.ShapeColors == null || _data.Colors == null || _data.Materials == null)
         {
-            EditorGUILayout.HelpBox("Lists not initialized. Make sure 'Awake()' has run.", MessageType.Warning);
+            EditorGUILayout.HelpBox("Lists not initialized", MessageType.Warning);
             return;
         }
 
@@ -33,16 +32,30 @@ public class ShapeColorDataEditor : Editor
             EditorGUILayout.BeginHorizontal();
 
             if (i < _data.Colors.Count)
-                _data.Colors[i] = EditorGUILayout.ColorField(_data.Colors[i]);
+            {
+                ShaderColors pair = _data.Colors[i];
+
+                pair.BaseColor = EditorGUILayout.ColorField("Base", pair.BaseColor);
+                pair.CellShadingColor = EditorGUILayout.ColorField("Cell", pair.CellShadingColor);
+
+                _data.Colors[i] = pair;
+            }
             else
-                _data.Colors.Add(Color.white);
+            {
+                _data.Colors.Add(new ShaderColors
+                {
+                    BaseColor = Color.white,
+                    CellShadingColor = Color.gray
+                });
+            }
+
+            EditorGUILayout.EndHorizontal();
 
             if (i < _data.Materials.Count)
                 _data.Materials[i] = (Material)EditorGUILayout.ObjectField(_data.Materials[i], typeof(Material), false);
             else
                 _data.Materials.Add(null);
 
-            EditorGUILayout.EndHorizontal();
             EditorGUILayout.EndVertical();
         }
 

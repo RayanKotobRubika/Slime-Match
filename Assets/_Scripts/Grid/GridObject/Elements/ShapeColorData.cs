@@ -7,18 +7,18 @@ using UnityEngine;
 public class ShapeColorData : ScriptableObject
 {
     public List<ShapeColor> ShapeColors { get; private set; }
-    public List<Color> Colors { get; private set; }
+    public List<ShaderColors> Colors { get; private set; }
     public List<Material> Materials { get; private set; }
     
-    public Dictionary<ShapeColor, Color> ShapeColorColorsMap { get; private set; }
+    public Dictionary<ShapeColor, ShaderColors> ShapeColorColorsMap { get; private set; }
     public Dictionary<ShapeColor, Material> ShapeColorMaterialsMap { get; private set; }
 
     private void Awake()
     {
         ShapeColors = new List<ShapeColor>();
-        Colors = new List<Color>();
+        Colors = new List<ShaderColors>();
         Materials = new List<Material>();
-        ShapeColorColorsMap = new Dictionary<ShapeColor, Color>();
+        ShapeColorColorsMap = new Dictionary<ShapeColor, ShaderColors>();
         ShapeColorMaterialsMap = new Dictionary<ShapeColor, Material>();
 
         foreach (ShapeColor shapeColor in Enum.GetValues(typeof(ShapeColor)))
@@ -30,9 +30,9 @@ public class ShapeColorData : ScriptableObject
     public void SaveData()
     {
         ShapeColors ??= new List<ShapeColor>();
-        Colors ??= new List<Color>();
+        Colors ??= new List<ShaderColors>();
         Materials ??= new List<Material>();
-        ShapeColorColorsMap ??= new Dictionary<ShapeColor, Color>();
+        ShapeColorColorsMap ??= new Dictionary<ShapeColor, ShaderColors>();
         ShapeColorMaterialsMap ??= new Dictionary<ShapeColor, Material>();
         
         ShapeColorColorsMap.Clear();
@@ -59,9 +59,17 @@ public class ShapeColorData : ScriptableObject
         
         for (int i = 0; i < Materials.Count; i++)
         {
-            if (Materials[i] == null) return;
-            
-            Materials[i].color = Colors[i];
+            if (Materials[i] == null) continue;
+
+            Materials[i].SetColor("_Color_Base", Colors[i].BaseColor);
+            Materials[i].SetColor("_Color_Cell_Shading", Colors[i].CellShadingColor);
         }
     }
+}
+
+[Serializable]
+public struct ShaderColors
+{
+    public Color BaseColor;
+    public Color CellShadingColor;
 }
