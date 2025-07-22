@@ -2,6 +2,13 @@ using UnityEngine;
 
 public struct GridObjectData
 {
-    public GridObjectType Type { get; private set; }
-    public ShapeColor Color { get; private set; }
+    // General
+    public GridObjectType Type;
+    
+    // Shape
+    public int AllowedShapesIndex;
+    public ShapeColor AllowedShapeColorsIndex;
+    
+    // Glass
+    public int Solidity;
 }
