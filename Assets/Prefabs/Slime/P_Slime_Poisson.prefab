@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 63fe657630bfbbf4085e7ee1e8f76369, type: 2}
     - target: {fileID: 919132149155446097, guid: 629312ec306085e43891256eb83cd789, type: 3}
       propertyPath: m_Name
-      value: SM_Slime_Poisson
+      value: P_Slime_Poisson
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
