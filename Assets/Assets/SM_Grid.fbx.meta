@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f5f0845139c7d8b47880a9adc9ff9638
+guid: 240b10a2dc35c694fae71e85481fe289
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -68,8 +68,8 @@ ModelImporter:
     useFileScale: 1
     strictVertexDataChecks: 0
   tangentSpace:
-    normalSmoothAngle: 60
-    normalImportMode: 0
+    normalSmoothAngle: 90
+    normalImportMode: 1
     tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
