@@ -2,5 +2,6 @@ public enum GridObjectType
 {
     Shape,
     Wall,
-    Glass
+    Glass,
+    Null
 }

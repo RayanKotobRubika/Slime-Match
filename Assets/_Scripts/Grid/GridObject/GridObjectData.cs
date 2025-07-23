@@ -7,7 +7,7 @@ public struct GridObjectData
     
     // Shape
     public int AllowedShapesIndex;
-    public ShapeColor AllowedShapeColorsIndex;
+    public int AllowedShapeColorsIndex;
     
     // Glass
     public int Solidity;
