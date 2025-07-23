@@ -54,6 +54,7 @@ Material:
     - _Edge_Step: 0.5
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _shade: -0.15
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
     - _Color_Base: {r: 0, g: 0.44313717, b: 1, a: 0}
