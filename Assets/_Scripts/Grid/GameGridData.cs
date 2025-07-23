@@ -6,13 +6,16 @@ using UnityEngine.UIElements;
 [CreateAssetMenu(fileName = "GameGridData", menuName = "VACSummerProject/GameGridData")]
 public class GameGridData : ScriptableObject
 {
+    [Header("Size")]
     [field:SerializeField] public int Width { get; private set; }
     [field:SerializeField] public int Height { get; set; }
+    
+    [Header("Coloring")]
     [field:SerializeField] public ShapeColorData ColorMap { get; private set; }
+    
+    [Header("Level Elements")]
     [field:SerializeField] public List<Shape> AllowedShapes { get; private set; }
     [field:SerializeField] public List<ShapeColor> AllowedShapeColors { get; private set; }
-    
-    public GridObjectData[,] GridData { get; private set; }
-    
-    
+
+    public GridObjectData[,] GridData;
 }

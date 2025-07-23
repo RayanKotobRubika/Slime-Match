@@ -68,7 +68,12 @@ public class ShapeColorData : ScriptableObject
 
     public Color GetColor(ShapeColor color)
     {
-        return ShapeColorColorsMap[color].BaseColor;
+        if (ShapeColorColorsMap == null)
+            return Color.red;
+        
+        if (ShapeColorColorsMap.TryGetValue(color, out ShaderColors value)) return value.BaseColor;
+        
+        return Color.green;
     }
 }
 
