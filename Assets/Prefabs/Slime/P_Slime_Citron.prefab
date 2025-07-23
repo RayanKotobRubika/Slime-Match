@@ -54,10 +54,31 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 63fe657630bfbbf4085e7ee1e8f76369, type: 2}
     - target: {fileID: 919132149155446097, guid: b4ccff04911aa4b4e842418932875dd9, type: 3}
       propertyPath: m_Name
-      value: SM_Slime_Citron
+      value: P_Slime_Citron
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b4ccff04911aa4b4e842418932875dd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 530870912491408190}
   m_SourcePrefab: {fileID: 100100000, guid: b4ccff04911aa4b4e842418932875dd9, type: 3}
+--- !u!1 &1967042675096048093 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b4ccff04911aa4b4e842418932875dd9, type: 3}
+  m_PrefabInstance: {fileID: 1697082134796135564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &530870912491408190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967042675096048093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Color: 0

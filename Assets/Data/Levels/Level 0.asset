@@ -14,5 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Width>k__BackingField: 0
   <Height>k__BackingField: 2
-  <AllowedShapes>k__BackingField: []
-  <AllowedShapeColors>k__BackingField: 
+  <AllowedShapes>k__BackingField:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  <AllowedShapeColors>k__BackingField: 0000000001000000020000000300000004000000
