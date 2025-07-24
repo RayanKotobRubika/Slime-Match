@@ -50,6 +50,7 @@ Material:
     - _TileGrid: {r: 5, g: 5, b: 0, a: 0}
     - _TileScale: {r: 0.9, g: 0.9, b: 0, a: 0}
     - _Tiling: {r: 10, g: 10, b: 0, a: 0}
+    - _speed: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &8212225566475148264
