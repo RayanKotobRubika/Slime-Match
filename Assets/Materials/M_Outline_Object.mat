@@ -67,6 +67,6 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Outline_Color: {r: 0.9843138, g: 0.9294118, b: 0.78823537, a: 0}
+    - _Outline_Color: {r: 0.97647065, g: 0.9333334, b: 0.78823537, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

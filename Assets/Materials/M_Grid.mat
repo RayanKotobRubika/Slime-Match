@@ -57,8 +57,8 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Shade: -0.15
+    - _Shade: -0.95
     m_Colors:
-    - _Color_Cell_Shading: {r: 1, g: 1, b: 1, a: 0}
+    - _Color_Cell_Shading: {r: 0.98212, g: 0.9575472, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
