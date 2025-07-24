@@ -65,6 +65,16 @@ public class ShapeColorData : ScriptableObject
             Materials[i].SetColor("_Color_Cell_Shading", Colors[i].CellShadingColor);
         }
     }
+
+    public Color GetColor(ShapeColor color)
+    {
+        if (ShapeColorColorsMap == null)
+            return Color.red;
+        
+        if (ShapeColorColorsMap.TryGetValue(color, out ShaderColors value)) return value.BaseColor;
+        
+        return Color.green;
+    }
 }
 
 [Serializable]

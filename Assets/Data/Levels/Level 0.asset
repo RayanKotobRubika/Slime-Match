@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b72b6f86a61b5b74ebbe699b0bb4deb6, type: 3}
   m_Name: Level 0
   m_EditorClassIdentifier: 
-  <Width>k__BackingField: 0
-  <Height>k__BackingField: 2
-  <AllowedShapes>k__BackingField: []
-  <AllowedShapeColors>k__BackingField: 
+  <Width>k__BackingField: 16
+  <Height>k__BackingField: 16
+  <ColorMap>k__BackingField: {fileID: 11400000, guid: 95d82b205c3994941b683fdde6e1abe7, type: 2}
+  <AllowedShapes>k__BackingField:
+  - {fileID: 6595363497455113178, guid: 1acdb26f7e3acb544b61382da2479926, type: 3}
+  - {fileID: 5475768343470784693, guid: fccf9f6dbc5ecee42b502d8ba4990076, type: 3}
+  - {fileID: 530870912491408190, guid: a5934a526b12a9540a29426bb8e4daf2, type: 3}
+  <AllowedShapeColors>k__BackingField: 0000000001000000020000000300000004000000
