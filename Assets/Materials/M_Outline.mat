@@ -51,10 +51,21 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlphaClip: 1
+    - _AlphaToMask: 1
+    - _Blend: 0
+    - _CastShadows: 1
+    - _Cull: 1
+    - _DstBlend: 0
     - _Fade_Distance: 145
-    - _Outline_Thickness: 0.0008
+    - _Outline_Thickness: 0.05
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _SrcBlend: 1
+    - _Surface: 0
+    - _ZTest: 2
+    - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
     - _Outline_Color: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
