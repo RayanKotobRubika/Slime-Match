@@ -29,27 +29,25 @@ public class ShapeColorDataEditor : Editor
 
             EditorGUILayout.LabelField(_data.ShapeColors[i].ToString(), EditorStyles.boldLabel);
 
-            EditorGUILayout.BeginHorizontal();
-
             if (i < _data.Colors.Count)
             {
-                ShaderColors pair = _data.Colors[i];
+                ShaderColors shaderColor = _data.Colors[i];
 
-                pair.BaseColor = EditorGUILayout.ColorField("Base Color", pair.BaseColor);
-                pair.CellShadingColor = EditorGUILayout.ColorField("Cell Shading", pair.CellShadingColor);
+                shaderColor.BaseColor = EditorGUILayout.ColorField("Base Color", shaderColor.BaseColor);
+                shaderColor.CellShadingColor = EditorGUILayout.ColorField("Cell Shading", shaderColor.CellShadingColor);
+                shaderColor.Shade = EditorGUILayout.FloatField("Shade", shaderColor.Shade);
 
-                _data.Colors[i] = pair;
+                _data.Colors[i] = shaderColor;
             }
             else
             {
                 _data.Colors.Add(new ShaderColors
                 {
                     BaseColor = Color.white,
-                    CellShadingColor = Color.gray
+                    CellShadingColor = Color.gray,
+                    Shade = 0
                 });
             }
-
-            EditorGUILayout.EndHorizontal();
 
             if (i < _data.Materials.Count)
                 _data.Materials[i] = (Material)EditorGUILayout.ObjectField(_data.Materials[i], typeof(Material), false);

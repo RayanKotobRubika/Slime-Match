@@ -16,6 +16,9 @@ public class GameGridData : ScriptableObject
     [Header("Level Elements")]
     [field:SerializeField] public List<Shape> AllowedShapes { get; private set; }
     [field:SerializeField] public List<ShapeColor> AllowedShapeColors { get; private set; }
+    [field:SerializeField] public Wall WallPrefab { get; private set; }
+    [field:SerializeField] public Glass GlassPrefab { get; private set; }
+    [field:SerializeField] public GameObject TilePrefab { get; private set; }
 
-    public GridObjectData[,] GridData;
+    public List<GridObjectData> GridData;
 }
