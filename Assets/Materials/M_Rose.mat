@@ -57,7 +57,7 @@ Material:
     - _shade: -0.15
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
-    - _Color_Base: {r: 1, g: 0.48584908, b: 0.77900517, a: 0}
+    - _Color_Base: {r: 1, g: 0.4862745, b: 0.78039217, a: 0}
     - _Color_Cell_Shading: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

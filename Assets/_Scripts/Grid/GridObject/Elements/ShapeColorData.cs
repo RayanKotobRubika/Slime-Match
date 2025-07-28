@@ -9,17 +9,12 @@ public class ShapeColorData : ScriptableObject
     public List<ShapeColor> ShapeColors { get; private set; }
     public List<ShaderColors> Colors { get; private set; }
     public List<Material> Materials { get; private set; }
-    
-    public Dictionary<ShapeColor, ShaderColors> ShapeColorColorsMap { get; private set; }
-    public Dictionary<ShapeColor, Material> ShapeColorMaterialsMap { get; private set; }
 
     private void Awake()
     {
         ShapeColors = new List<ShapeColor>();
         Colors = new List<ShaderColors>();
         Materials = new List<Material>();
-        ShapeColorColorsMap = new Dictionary<ShapeColor, ShaderColors>();
-        ShapeColorMaterialsMap = new Dictionary<ShapeColor, Material>();
 
         foreach (ShapeColor shapeColor in Enum.GetValues(typeof(ShapeColor)))
         {
@@ -32,25 +27,8 @@ public class ShapeColorData : ScriptableObject
         ShapeColors ??= new List<ShapeColor>();
         Colors ??= new List<ShaderColors>();
         Materials ??= new List<Material>();
-        ShapeColorColorsMap ??= new Dictionary<ShapeColor, ShaderColors>();
-        ShapeColorMaterialsMap ??= new Dictionary<ShapeColor, Material>();
-        
-        ShapeColorColorsMap.Clear();
-        ShapeColorMaterialsMap.Clear();
 
-        FillDictionaries();
         ChangeMaterialColors();
-    }
-
-    private void FillDictionaries()
-    {
-        if (ShapeColors.Count != Colors.Count || ShapeColors.Count != Materials.Count) return;
-        
-        for (int i = 0; i < ShapeColors.Count; i++)
-        {
-            ShapeColorColorsMap.Add(ShapeColors[i], Colors[i]);
-            ShapeColorMaterialsMap.Add(ShapeColors[i], Materials[i]);
-        }
     }
 
     private void ChangeMaterialColors()
@@ -63,17 +41,28 @@ public class ShapeColorData : ScriptableObject
 
             Materials[i].SetColor("_Color_Base", Colors[i].BaseColor);
             Materials[i].SetColor("_Color_Cell_Shading", Colors[i].CellShadingColor);
+            Materials[i].SetFloat("_shade", Colors[i].Shade);
         }
     }
 
     public Color GetColor(ShapeColor color)
     {
-        if (ShapeColorColorsMap == null)
-            return Color.red;
-        
-        if (ShapeColorColorsMap.TryGetValue(color, out ShaderColors value)) return value.BaseColor;
-        
-        return Color.green;
+        for (int i = 0; i < ShapeColors.Count; i++)
+        {
+            if (ShapeColors[i] == color) 
+                return Colors[i].BaseColor;
+        }
+        return Color.red;
+    }
+
+    public Material GetMaterial(ShapeColor color)
+    {
+        for (int i = 0; i < ShapeColors.Count; i++)
+        {
+            if (ShapeColors[i] == color) 
+                return Materials[i];
+        }
+        return null;
     }
 }
 
@@ -82,4 +71,5 @@ public struct ShaderColors
 {
     public Color BaseColor;
     public Color CellShadingColor;
+    public float Shade;
 }

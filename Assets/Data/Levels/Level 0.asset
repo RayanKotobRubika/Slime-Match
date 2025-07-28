@@ -20,3 +20,1031 @@ MonoBehaviour:
   - {fileID: 5475768343470784693, guid: fccf9f6dbc5ecee42b502d8ba4990076, type: 3}
   - {fileID: 530870912491408190, guid: a5934a526b12a9540a29426bb8e4daf2, type: 3}
   <AllowedShapeColors>k__BackingField: 0000000001000000020000000300000004000000
+  <WallPrefab>k__BackingField: {fileID: -5978330013318398932, guid: c797167d55a50794c859b2cc15460dc4, type: 3}
+  <GlassPrefab>k__BackingField: {fileID: -6595940104338783121, guid: b174356ed454177428c07e6befaf14c5, type: 3}
+  <TilePrefab>k__BackingField: {fileID: 8049669743394396470, guid: 99b0080c8987b5b4ab891c4794afa54a, type: 3}
+  GridData:
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 1
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
+  - Type: 1
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 4
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 2
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 2
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 1
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 3
+    Solidity: 1
+  - Type: 1
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 2
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 2
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 2
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 2
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 3
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 2
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 4
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapesIndex: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1

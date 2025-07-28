@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -10,13 +11,21 @@ public class GameGridDataEditor : Editor
 {
     private GameGridData _data;
     
-    private GridObjectData[,] _gridObjectsData;
+    private List<GridObjectData> _gridObjectsData;
 
     private void OnEnable()
     {
         _data = (GameGridData)target;
-        
-        _gridObjectsData = _data.GridData == null ? new GridObjectData[_data.Width, _data.Height] : _data.GridData;
+
+        if (_data.GridData == null || _data.GridData.Count == 0) HandleWidthHeightChange();
+        else
+        {
+            _gridObjectsData = new List<GridObjectData>();
+            foreach (GridObjectData gridObjectData in _data.GridData)
+            {
+                _gridObjectsData.Add(new GridObjectData(gridObjectData));
+            }
+        }
     }
 
     public override void OnInspectorGUI()
@@ -44,13 +53,27 @@ public class GameGridDataEditor : Editor
 
         if (GUILayout.Button("Save"))
         {
-            _data.GridData = _gridObjectsData;
+            _data.GridData.Clear();
+
+            foreach (GridObjectData gridObject in _gridObjectsData)
+            {
+                _data.GridData.Add(new GridObjectData(gridObject));
+            }
+
+            EditorUtility.SetDirty(_data); 
+            AssetDatabase.SaveAssets(); 
+            AssetDatabase.Refresh(); 
         }
     }
 
     private void HandleWidthHeightChange()
     {
-        _gridObjectsData = new GridObjectData[_data.Width, _data.Height];
+        _gridObjectsData = new List<GridObjectData>();
+        
+        for (int i = 0; i < _data.Width * _data.Height; i++)
+        {
+            _gridObjectsData.Add(new GridObjectData());
+        }
     }
 
     private void GenerateButtonsFromGridData()
@@ -71,7 +94,7 @@ public class GameGridDataEditor : Editor
             
             for (int j = 0; j < _data.Width; j++)
             {
-                GenerateButton(_gridObjectsData[j,i], buttonSize, i, j);
+                GenerateButton(_gridObjectsData[i * _data.Width + j], buttonSize, i, j);
                 EditorGUILayout.Space(spacing);
             }
             
@@ -96,23 +119,31 @@ public class GameGridDataEditor : Editor
                 DrawButton(gridObjectData, Color.black, "W", buttonSize, i, j);
                 break;
             case GridObjectType.Glass:
-                DrawButton(gridObjectData, GetButtonColor(gridObjectData), $"{GetButtonTextIndex(gridObjectData)}G", buttonSize, i, j);
+                DrawButton(gridObjectData, GetButtonColor(gridObjectData), 
+                    $"{GetButtonTextIndex(gridObjectData)}G{GetButtonSolidity(gridObjectData)}", buttonSize, i, j);
                 break;
         }
     }
 
     private void DrawButton(GridObjectData buttonData, Color buttonColor, string buttonText, float buttonSize, int i, int j)
     {
-        GUI.backgroundColor = buttonColor;
+        Color color = buttonColor;
+        color.a = 1f;
+        
+        GUI.backgroundColor = color;
             
         Rect rect = GUILayoutUtility.GetRect(buttonSize, buttonSize, GUILayout.Width(buttonSize), GUILayout.Height(buttonSize));
         
-        EditorGUI.DrawRect(rect, buttonColor);
+        EditorGUI.DrawRect(rect, color);
 
         GUIStyle labelStyle = new GUIStyle(GUI.skin.label)
         {
             alignment = TextAnchor.MiddleCenter,
-            normal = { textColor = Color.white },
+            normal =
+            {
+                textColor = Color.white,
+                background = null
+            },
             fontStyle = FontStyle.Bold
         };
 
@@ -122,23 +153,31 @@ public class GameGridDataEditor : Editor
 
         if (e.type == EventType.MouseUp && rect.Contains(e.mousePosition))
         {
+            // Change Color (If Possible)
+            if (e.button == 0 && e.shift)
+            {
+                if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
+                    buttonData.AllowedShapeColorsIndex = (buttonData.AllowedShapeColorsIndex + 1) % _data.AllowedShapeColors.Count;
+            }
+            // Change Shape (If Possible)
+            else if (e.button == 0 && e.alt)
+            {
+                if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
+                    buttonData.AllowedShapesIndex = (buttonData.AllowedShapesIndex + 1) % _data.AllowedShapes.Count;
+            }
+            // Change Solidity (If Possible)
+            else if (e.button == 0 && e.control)
+            {
+                if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
+                    buttonData.Solidity = (buttonData.Solidity % 4) + 1;
+            }
             // Change Type
-            if (e.button == 0)
+            else if (e.button == 0)
             {
                 buttonData.Type = (GridObjectType)(((int)buttonData.Type + 1) % Enum.GetValues(typeof(GridObjectType)).Length);
             }
-            // Change Color (If Possible)
-            else if (e.button == 1 && (buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
-            {
-                buttonData.AllowedShapeColorsIndex = (buttonData.AllowedShapeColorsIndex + 1) % _data.AllowedShapeColors.Count;
-            }
-            // Change Shape (If Possible)
-            else if (e.button == 2 && (buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
-            {
-                buttonData.AllowedShapesIndex = (buttonData.AllowedShapesIndex + 1) % _data.AllowedShapes.Count;
-            }
             
-            _gridObjectsData[j, i] = buttonData;
+            _gridObjectsData[i * _data.Width + j] = new GridObjectData(buttonData);
             
             e.Use();
         }
@@ -151,4 +190,5 @@ public class GameGridDataEditor : Editor
     
 
     private string GetButtonTextIndex(GridObjectData buttonData) => buttonData.AllowedShapesIndex.ToString();
+    private string GetButtonSolidity(GridObjectData buttonData) => buttonData.Solidity.ToString();
 }
