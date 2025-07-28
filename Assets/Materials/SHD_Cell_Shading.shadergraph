@@ -148,20 +148,6 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "085b905274424126b83bd1ae4a979ce9"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "e123a233d50145c59113af50b8e770aa"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
                     "m_Id": "10775d3c77d84b5e8804cc813885277f"
                 },
                 "m_SlotId": 2
@@ -505,6 +491,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "085b905274424126b83bd1ae4a979ce9"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "9e07f6f36ab64993a7fc0f6aa7bbb5d5"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "e123a233d50145c59113af50b8e770aa"
                 },
                 "m_SlotId": 0
             }
