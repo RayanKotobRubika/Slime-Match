@@ -59,7 +59,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Range: 1.45
-    - _shade: -0.15
+    - _shade: -0.22
     - _smooth: 0.6
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
