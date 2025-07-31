@@ -65,7 +65,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Shade: -1.26
+    - _Shade: -1.4
     - _Smooth: 0.6
     - _range: 1.45
     m_Colors:
