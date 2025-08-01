@@ -54,10 +54,10 @@ Material:
     - _QueueOffset: 0
     - _Thickness: 1
     m_Colors:
-    - _Color: {r: 0.9245283, g: 0.8155037, b: 0.9130521, a: 1}
+    - _Color: {r: 0.9254902, g: 0.8156863, b: 0.8258427, a: 1}
     - _TileGrid: {r: 5, g: 5, b: 0, a: 0}
     - _TileScale: {r: 0.9, g: 0.9, b: 0, a: 0}
-    - _Tiling: {r: 1, g: 1, b: 0, a: 0}
+    - _Tiling: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _speed: {r: -0.1, g: -0.05, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

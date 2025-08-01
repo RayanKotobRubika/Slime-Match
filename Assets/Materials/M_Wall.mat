@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Texture2D:
-        m_Texture: {fileID: 2800000, guid: 75d2caf01eeb0814386ff4e363cb1831, type: 3}
+        m_Texture: {fileID: 2800000, guid: 70ded8ad237b5b34285d416d0ae82333, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture2DAsset_1aba19c80e474f8aa9e73923c4f0219d_Out_0_Texture2D:
@@ -46,6 +46,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _gradient:
+        m_Texture: {fileID: 2800000, guid: 50f72b92fbcd49a4cb7e177ebe1cf2a4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _gradient_1:
         m_Texture: {fileID: 2800000, guid: 50f72b92fbcd49a4cb7e177ebe1cf2a4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -65,10 +69,12 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Shade: -5
+    - _Shade: -1.4
     - _Smooth: 0.6
-    - _range: 1.45
+    - _range: 1.4
+    - _smooth: 0.97
     m_Colors:
     - _Color_Cell_Shading: {r: 1, g: 0.39611703, b: 0.25, a: 1}
+    - _gradient: {r: 1, g: 1, b: 0.91372555, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
