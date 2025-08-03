@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_Slime_Tortue
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 89ff3557579d3ac4a97504d82c996331, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

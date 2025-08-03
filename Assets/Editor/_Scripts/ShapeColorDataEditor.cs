@@ -35,7 +35,6 @@ public class ShapeColorDataEditor : Editor
 
                 shaderColor.BaseColor = EditorGUILayout.ColorField("Base Color", shaderColor.BaseColor);
                 shaderColor.CellShadingColor = EditorGUILayout.ColorField("Cell Shading", shaderColor.CellShadingColor);
-                shaderColor.Shade = EditorGUILayout.FloatField("Shade", shaderColor.Shade);
 
                 _data.Colors[i] = shaderColor;
             }
@@ -44,8 +43,7 @@ public class ShapeColorDataEditor : Editor
                 _data.Colors.Add(new ShaderColors
                 {
                     BaseColor = Color.white,
-                    CellShadingColor = Color.gray,
-                    Shade = 0
+                    CellShadingColor = Color.gray
                 });
             }
 

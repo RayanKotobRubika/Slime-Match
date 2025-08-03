@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_Slime_CubeEmboite
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c1e9d07db3168b44834c63df5cd415b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

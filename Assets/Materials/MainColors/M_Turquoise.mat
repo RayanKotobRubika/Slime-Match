@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Blue
+  m_Name: M_Turquoise
   m_Shader: {fileID: -6465566751694194690, guid: d5aa5f4e6182c7a42844860bfd29bff0, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -63,8 +63,7 @@ Material:
     - _smooth: 0.6
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
-    - _Color_Base: {r: 0, g: 0.39009285, b: 1, a: 0}
-    - _Color_Cell_Shading: {r: 0.37254906, g: 1, b: 0.9677889, a: 1}
-    - _Vector3: {r: 0, g: 0, b: 0, a: 0}
+    - _Color_Base: {r: 0.05882353, g: 0.9529412, b: 0.9529412, a: 0}
+    - _Color_Cell_Shading: {r: 0.3764706, g: 1, b: 0.46666667, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

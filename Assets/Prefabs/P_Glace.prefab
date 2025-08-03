@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a4063aa7dcb682e4184db48648325142, type: 2}
     - target: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_Name
-      value: SM_Grid
+      value: P_Glace
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_Layer
@@ -71,5 +71,27 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3055059316284171253}
   m_SourcePrefab: {fileID: 100100000, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
+--- !u!1 &1225636352756878412 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
+  m_PrefabInstance: {fileID: 2144623908482724125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-3055059316284171253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225636352756878412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed37a8cabb77e1f4190dd0f0945b8f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Solidity: 1
+  InnerShape: {fileID: 0}

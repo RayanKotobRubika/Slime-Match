@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Yellow
+  m_Name: M_Red
   m_Shader: {fileID: -6465566751694194690, guid: d5aa5f4e6182c7a42844860bfd29bff0, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -63,7 +63,7 @@ Material:
     - _smooth: 0.6
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
-    - _Color_Base: {r: 1, g: 0.6745098, b: 0, a: 0}
-    - _Color_Cell_Shading: {r: 0.9289482, g: 1, b: 0.37647057, a: 0}
+    - _Color_Base: {r: 1, g: 0.38431373, b: 0.1764706, a: 0}
+    - _Color_Cell_Shading: {r: 1, g: 0.65882355, b: 0.3764706, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

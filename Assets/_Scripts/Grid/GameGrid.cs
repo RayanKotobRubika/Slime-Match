@@ -76,6 +76,8 @@ public class GameGrid : MonoBehaviour
                 }
             }
         }
+        
+        transform.rotation = Quaternion.Euler(-90f, 0, 0);
     }
 
     private Shape GenerateShape(Vector3 pos, GridObjectData data)
