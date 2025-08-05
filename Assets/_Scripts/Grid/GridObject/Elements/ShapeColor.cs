@@ -4,5 +4,7 @@ public enum ShapeColor
     Blue,
     Yellow,
     Cyan,
-    Pink
+    Pink,
+    Orange,
+    White
 }

@@ -6,9 +6,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ShapeColorMap", menuName = "VACSummerProject/Shape Color")]
 public class ShapeColorData : ScriptableObject
 {
-    public List<ShapeColor> ShapeColors { get; private set; }
-    public List<ShaderColors> Colors { get; private set; }
-    public List<Material> Materials { get; private set; }
+    [field:SerializeField] public List<ShapeColor> ShapeColors { get; private set; }
+    [field:SerializeField] public List<ShaderColors> Colors { get; private set; }
+    [field:SerializeField] public List<Material> Materials { get; private set; }
 
     private void Awake()
     {

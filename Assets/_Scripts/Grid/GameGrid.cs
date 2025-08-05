@@ -10,6 +10,10 @@ public class GameGrid : MonoBehaviour
     public GridObjectData[,] GridObjectsData { get; private set; }
     
     public GridObject[,] GridObjects { get; private set; }
+
+    [Header("Grid Transform")] 
+    [SerializeField] private float _gridXRot = -75f;
+    [SerializeField] private Vector3 _gridOffset;
     
     [Header("Tile Layout")]
     [SerializeField] private GameObject _tilesParent;
@@ -77,7 +81,8 @@ public class GameGrid : MonoBehaviour
             }
         }
         
-        transform.rotation = Quaternion.Euler(-90f, 0, 0);
+        transform.position += _gridOffset;
+        transform.rotation = Quaternion.Euler(_gridXRot, 0, 0);
     }
 
     private Shape GenerateShape(Vector3 pos, GridObjectData data)
