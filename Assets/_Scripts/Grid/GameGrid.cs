@@ -22,6 +22,7 @@ public class GameGrid : MonoBehaviour
     
     [Header("Grid Objects Layout")]
     [SerializeField] private GameObject _gridObjectsParent;
+    [SerializeField] private GameObject _nullObjectsParent;
     [SerializeField] private Vector3 _gridObjectOffset;
 
     private void Start()
@@ -44,13 +45,8 @@ public class GameGrid : MonoBehaviour
             }
         }
     }
-
-    private void GenerateGrid()
-    {
-        BuildGridLayout();
-    }
     
-    private void BuildGridLayout()
+    private void GenerateGrid()
     {
         for (int x = 0; x < _gridData.Height; x++)
         {
@@ -59,30 +55,41 @@ public class GameGrid : MonoBehaviour
                 Vector3 pos = new Vector3((0.5f - _gridData.Width * 0.5f + y) * (_tileSpacing + _tileScale), 
                     0, 
                     (_gridData.Height * 0.5f - 0.5f - x) * (_tileSpacing + _tileScale));
-                
-                Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
 
                 switch (GridObjectsData[x, y].Type)
                 {
                     case GridObjectType.Null:
+                        GridObjects[x,y] = GenerateNull(pos);
                         break;
                     case GridObjectType.Shape:
+                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateShape(pos, GridObjectsData[x, y]);
                         break;
                     case GridObjectType.Wall:
+                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateWall(pos);
                         break;
                     case GridObjectType.Glass:
+                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateGlass(pos, GridObjectsData[x, y]);
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
+                
+                GridObjects[x,y].gridX = x;
+                GridObjects[x,y].gridY = y;
             }
         }
         
         transform.position += _gridOffset;
         transform.rotation = Quaternion.Euler(_gridXRot, 0, 0);
+    }
+
+    private GridObject GenerateNull(Vector3 pos)
+    {
+        GridObject gridObject = Instantiate(new GameObject("Null"), pos, Quaternion.identity, _nullObjectsParent.transform).AddComponent<GridObject>();
+        return gridObject;
     }
 
     private Shape GenerateShape(Vector3 pos, GridObjectData data)
