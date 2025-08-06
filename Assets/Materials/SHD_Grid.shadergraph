@@ -763,7 +763,7 @@
         "m_Id": "2bdb156bfb334b3c881e265a05c2d37b"
     },
     "m_AllowMaterialOverride": false,
-    "m_SurfaceType": 0,
+    "m_SurfaceType": 1,
     "m_ZTestMode": 4,
     "m_ZWriteControl": 0,
     "m_AlphaMode": 0,
