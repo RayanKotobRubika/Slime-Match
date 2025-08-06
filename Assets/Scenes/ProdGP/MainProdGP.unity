@@ -443,7 +443,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gridData: {fileID: 11400000, guid: f4cbf4690a32f1945968047492247729, type: 2}
   _shapeColorData: {fileID: 11400000, guid: 95d82b205c3994941b683fdde6e1abe7, type: 2}
-  _gridXRot: -75
+  _gridXRot: -85
   _gridOffset: {x: 0, y: -0.5, z: 0}
   _tilesParent: {fileID: 899095949}
   _tileScale: 1
@@ -3937,7 +3937,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1982482082}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1982482085
 Camera:
   m_ObjectHideFlags: 0
@@ -3977,7 +3977,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 456
+    m_Bits: 328
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -4335,11 +4335,11 @@ Camera:
   far clip plane: 1000
   field of view: 4
   orthographic: 1
-  orthographic size: 9.2
+  orthographic size: 9
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 183
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -4413,7 +4413,7 @@ Transform:
   m_GameObject: {fileID: 2126878841}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.39, y: -0.69, z: -20}
+  m_LocalPosition: {x: 0, y: 0, z: -20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
