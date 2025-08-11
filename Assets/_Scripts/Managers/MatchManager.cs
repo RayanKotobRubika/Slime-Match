@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework.Constraints;
 using UnityEngine;
 
 public class MatchManager : MonoBehaviour
@@ -11,9 +12,13 @@ public class MatchManager : MonoBehaviour
     [SerializeField] private InputReader _input;
 
     private Shape _selectedShape = null;
+    
+    public MatchData LastMatchData { get; private set; }
 
     private void Start()
     {
+        LastMatchData = new MatchData();
+        
         _input.Touch += touched =>
         {
             if (!touched) return;
@@ -43,112 +48,193 @@ public class MatchManager : MonoBehaviour
         }
     }
 
-    private void TryMatchShapes(Shape shape)
+    private void TryMatchShapes(Shape shape2)
     {
         Shape shape1 = _selectedShape;
-        Shape shape2 = shape;
         
-        Debug.Log(shape1.ToString() + ", " + shape2.ToString());
+        LastMatchData = new MatchData();
 
         if (shape1.Color != shape2.Color) return;
-        
-        if (AlignmentCheckX(shape1, shape2)) MatchShapes(shape1, shape2);
-        if (AlignmentCheckY(shape1, shape2)) MatchShapes(shape1, shape2);
 
-        List<Vector2> shape1Col = GetFreeCellsInColumn(shape1);
-        List<Vector2> shape1Row = GetFreeCellsInRow(shape1);
-        List<Vector2> shape2Col = GetFreeCellsInColumn(shape2);
-        List<Vector2> shape2Row = GetFreeCellsInRow(shape2);
+        // Checks if shapes are on the same Row / Column
+        if (IsLineFree(shape1.Coords, shape2.Coords))
+        {
+            MatchShapes(shape1, shape2);
+            return;
+        }
+
+        List<Vector2Int> shape1Col = GetFreeCellsInColumn(shape1);
+        List<Vector2Int> shape1Row = GetFreeCellsInRow(shape1);
         
-        if (CheckRowColIntersection(shape1Col, shape2Row)) MatchShapes(shape1, shape2);
-        if (CheckRowColIntersection(shape2Col, shape1Row)) MatchShapes(shape1, shape2);
+        List<Vector2Int> shape2Col = GetFreeCellsInColumn(shape2);
+        List<Vector2Int> shape2Row = GetFreeCellsInRow(shape2);
+        
+        // Checks for a single angle path between the shapes
+        if (CheckRowColIntersection(shape1Col, shape2Row))
+        {
+            MatchShapes(shape1, shape2);
+            return;
+        }
+
+        if (CheckRowColIntersection(shape2Col, shape1Row))
+        {
+            MatchShapes(shape1, shape2);
+            return;
+        }
+        
+        // Checks for "inner" connections between the shapes
+        
         
         _selectedShape = null;
     }
 
-    private List<Vector2> GetFreeCellsInColumn(Shape shape)
+    private List<Vector2Int> GetFreeCellsInColumn(Shape shape)
     {
-        List<Vector2> freeCells = new List<Vector2> { new Vector2(shape.gridX, shape.gridY) };
+        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
 
         for (int x = shape.gridX - 1; x > 0; x--)
         {
             if (_gameGrid.GridObjects[x, shape.gridY] != null) break;
                 
-            freeCells.Insert(0, new Vector2(x, shape.gridY));
+            freeCells.Insert(0, new Vector2Int(x, shape.gridY));
         }
         
         for (int x = shape.gridX + 1; x < _gameGrid.GridObjects.GetLength(0); x++)
         {
             if (_gameGrid.GridObjects[x, shape.gridY] != null) break;
                 
-            freeCells.Add(new Vector2(x, shape.gridY));
+            freeCells.Add(new Vector2Int(x, shape.gridY));
         }
 
         return freeCells;
     }
     
-    private List<Vector2> GetFreeCellsInRow(Shape shape)
+    private List<Vector2Int> GetFreeCellsInRow(Shape shape)
     {
-        List<Vector2> freeCells = new List<Vector2> { new Vector2(shape.gridX, shape.gridY) };
+        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
         
         for (int y = shape.gridY - 1; y > 0; y--)
         {
             if (_gameGrid.GridObjects[shape.gridX, y] != null) break;
                 
-            freeCells.Insert(0, new Vector2(shape.gridX, y));
+            freeCells.Insert(0, new Vector2Int(shape.gridX, y));
         }
         
         for (int y = shape.gridY + 1; y < _gameGrid.GridObjects.GetLength(0); y++)
         {
             if (_gameGrid.GridObjects[shape.gridX, y] != null) break;
                 
-            freeCells.Insert(0, new Vector2(shape.gridX, y));
+            freeCells.Insert(0, new Vector2Int(shape.gridX, y));
         }
 
         return freeCells;
     }
 
-    private bool AlignmentCheckX(Shape shape1, Shape shape2)
+    private bool IsLineFree(Vector2Int cell1, Vector2Int cell2)
     {
-        if (shape1.gridX != shape2.gridX) return false;
-
-        int minY = Math.Min(shape1.gridY, shape2.gridY);
-        int maxY = Math.Max(shape1.gridY, shape2.gridY);
-
-        for (int y = minY + 1; y < maxY; y++)
+        if (cell1.x == cell2.x)
         {
-            if (_gameGrid.GridObjects[shape1.gridX, y] != null) return false;
-        }
+            int minY = Math.Min(cell1.y, cell2.y);
+            int maxY = Math.Max(cell1.y, cell2.y);
 
-        return true;
+            for (int y = minY + 1; y < maxY; y++)
+            {
+                if (_gameGrid.GridObjects[cell1.x, y] != null)
+                    return false;
+            }
+
+            return true;
+        }
+        if (cell1.y == cell2.y)
+        {
+            int minX = Math.Min(cell1.x, cell2.x);
+            int maxX = Math.Max(cell1.x, cell2.x);
+
+            for (int x = minX + 1; x < maxX; x++)
+            {
+                if (_gameGrid.GridObjects[x, cell1.y] != null)
+                    return false;
+            }
+
+            return true;
+        }
+        
+        return false;
     }
     
-    private bool AlignmentCheckY(Shape shape1, Shape shape2)
+    private bool CheckRowColIntersection(List<Vector2Int> col1, List<Vector2Int> row2)
     {
-        if (shape1.gridY != shape2.gridY) return false;
-
-        int minX = Math.Min(shape1.gridX, shape2.gridX);
-        int maxX = Math.Max(shape1.gridX, shape2.gridX);
-
-        for (int x = minX + 1; x < maxX; x++)
+        foreach (Vector2Int cell in col1.Where(row2.Contains))
         {
-            if (_gameGrid.GridObjects[x, shape1.gridY] != null) return false;
+            LastMatchData.Angle1 = cell;
+            return true;
         }
 
-        return true;
+        return false;
     }
 
+    private bool CheckInnerPaths(List<Vector2Int> col1, List<Vector2Int> col2, List<Vector2Int> row1, List<Vector2Int> row2, Shape shape1, Shape shape2)
+    {
+        // Check for inner x allowed coords
+        int minX = Math.Min(shape1.gridX, shape2.gridX) + 1;
+        int maxX = Math.Max(shape1.gridX, shape2.gridX);
+
+        for (int x = minX; x < maxX; x++)
+        {
+            if (!TryGetCommonX(col1, col2, x, out Vector2Int p1, out Vector2Int p2)) continue;
+
+            if (!IsLineFree(p1, p2)) continue;
+            
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
+        
+        // Check for inner y allowed coords
+        int minY = Math.Min(shape1.gridY, shape2.gridY) + 1;
+        int maxY = Math.Max(shape1.gridY, shape2.gridY);
+
+        for (int y = minY; y < maxY; y++)
+        {
+            if (!TryGetCommonY(col1, col2, y, out Vector2Int p1, out Vector2Int p2)) continue;
+
+            if (!IsLineFree(p1, p2)) continue;
+            
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
+        
+        return false;
+    }
+    
+    private bool TryGetCommonX(List<Vector2Int> array1, List<Vector2Int> array2, int x, out Vector2Int a, out Vector2Int b)
+    {
+        a = array1.FirstOrDefault(v => v.x == x);
+        b = array2.FirstOrDefault(v => v.x == x);
+
+        return array1.Any(v => v.x == x) && array2.Any(v => v.x == x);
+    }
+    
+    private bool TryGetCommonY(List<Vector2Int> array1, List<Vector2Int> array2, int y, out Vector2Int a, out Vector2Int b)
+    {
+        a = array1.FirstOrDefault(v => v.y == y);
+        b = array2.FirstOrDefault(v => v.y == y);
+
+        return array1.Any(v => v.y == y) && array2.Any(v => v.y == y);
+    }
+    
     private void MatchShapes(Shape shape1, Shape shape2)
     {
         _gameGrid.GridObjects[shape1.gridX, shape1.gridY] = null;
         _gameGrid.GridObjects[shape2.gridX, shape2.gridY] = null;
         
+        LastMatchData.Shape1 = shape1;
+        LastMatchData.Shape2 = shape2;
+        
+        Debug.Log("");
+        
         shape1.gameObject.SetActive(false);
         shape2.gameObject.SetActive(false);
-    }
-    
-    private bool CheckRowColIntersection(List<Vector2> col1, List<Vector2> row2)
-    {
-        return col1.Any(v1 => row2.Contains(v1));
     }
 }
