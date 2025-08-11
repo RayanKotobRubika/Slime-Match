@@ -58,12 +58,12 @@ Material:
     - _Edge_Step: 0.5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Range: 1.45
+    - _Range: -0.8
     - _shade: -0.22
-    - _smooth: 0.6
+    - _smooth: 0.9
     m_Colors:
     - _Color: {r: 1, g: 0, b: 0, a: 0}
-    - _Color_Base: {r: 0.98039216, g: 0.90588236, b: 0.827451, a: 0}
-    - _Color_Cell_Shading: {r: 1, g: 0.8862745, b: 0.60784316, a: 0}
+    - _Color_Base: {r: 0.9811321, g: 0.90412104, b: 0.8284087, a: 0}
+    - _Color_Cell_Shading: {r: 1, g: 0.8050537, b: 0.23113209, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
