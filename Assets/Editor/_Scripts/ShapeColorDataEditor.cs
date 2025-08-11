@@ -4,53 +4,58 @@ using UnityEngine;
 [CustomEditor(typeof(ShapeColorData))]
 public class ShapeColorDataEditor : Editor
 {
-    private ShapeColorData _data;
+    private SerializedProperty shapeColorsProp;
+    private SerializedProperty colorsProp;
+    private SerializedProperty materialsProp;
 
     private void OnEnable()
     {
-        _data = (ShapeColorData)target;
+        shapeColorsProp = serializedObject.FindProperty("<ShapeColors>k__BackingField");
+        colorsProp = serializedObject.FindProperty("<Colors>k__BackingField");
+        materialsProp = serializedObject.FindProperty("<Materials>k__BackingField");
     }
 
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
 
-        if (_data.ShapeColors == null || _data.Colors == null || _data.Materials == null)
+        if (shapeColorsProp == null || colorsProp == null || materialsProp == null)
         {
             EditorGUILayout.HelpBox("Lists not initialized", MessageType.Warning);
             return;
         }
 
-        int count = _data.ShapeColors.Count;
+        int count = shapeColorsProp.arraySize;
 
         for (int i = 0; i < count; i++)
         {
             EditorGUILayout.BeginVertical("box");
 
-            EditorGUILayout.LabelField(_data.ShapeColors[i].ToString(), EditorStyles.boldLabel);
+            SerializedProperty shapeColor = shapeColorsProp.GetArrayElementAtIndex(i);
+            SerializedProperty shaderColor = colorsProp.GetArrayElementAtIndex(i);
+            SerializedProperty material = materialsProp.GetArrayElementAtIndex(i);
 
-            if (i < _data.Colors.Count)
+            EditorGUILayout.LabelField(shapeColor.enumDisplayNames[shapeColor.enumValueIndex], EditorStyles.boldLabel);
+
+            if (i < colorsProp.arraySize)
             {
-                ShaderColors shaderColor = _data.Colors[i];
-
-                shaderColor.BaseColor = EditorGUILayout.ColorField("Base Color", shaderColor.BaseColor);
-                shaderColor.CellShadingColor = EditorGUILayout.ColorField("Cell Shading", shaderColor.CellShadingColor);
-
-                _data.Colors[i] = shaderColor;
+                EditorGUILayout.PropertyField(shaderColor.FindPropertyRelative("BaseColor"));
             }
             else
             {
-                _data.Colors.Add(new ShaderColors
-                {
-                    BaseColor = Color.white,
-                    CellShadingColor = Color.gray
-                });
+                colorsProp.InsertArrayElementAtIndex(i);
+                SerializedProperty newShaderColor = colorsProp.GetArrayElementAtIndex(i);
+                newShaderColor.FindPropertyRelative("BaseColor").colorValue = Color.white;
             }
 
-            if (i < _data.Materials.Count)
-                _data.Materials[i] = (Material)EditorGUILayout.ObjectField(_data.Materials[i], typeof(Material), false);
+            if (i < materialsProp.arraySize)
+            {
+                EditorGUILayout.PropertyField(material, GUIContent.none);
+            }
             else
-                _data.Materials.Add(null);
+            {
+                materialsProp.InsertArrayElementAtIndex(i);
+            }
 
             EditorGUILayout.EndVertical();
         }
@@ -59,9 +64,9 @@ public class ShapeColorDataEditor : Editor
 
         if (GUILayout.Button("Save"))
         {
-            _data.SaveData();
-            
-            EditorUtility.SetDirty(_data);
+            serializedObject.ApplyModifiedProperties();
+            ((ShapeColorData)target).SaveData();
+            EditorUtility.SetDirty(target);
             AssetDatabase.SaveAssets();
         }
 

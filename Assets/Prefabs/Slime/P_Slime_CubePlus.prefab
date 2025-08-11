@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -6092116542360036766}
   - component: {fileID: 4700305884407795027}
   - component: {fileID: -1454535363585259651}
+  - component: {fileID: -4924522941785535784}
   m_Layer: 3
   m_Name: P_Slime_CubePlus
   m_TagString: Untagged
@@ -5005,3 +5006,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-4924522941785535784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806664305165167441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0

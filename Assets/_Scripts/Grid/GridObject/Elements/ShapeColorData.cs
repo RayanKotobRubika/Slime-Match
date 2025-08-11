@@ -40,7 +40,6 @@ public class ShapeColorData : ScriptableObject
             if (Materials[i] == null) continue;
 
             Materials[i].SetColor("_Color_Base", Colors[i].BaseColor);
-            Materials[i].SetColor("_Color_Cell_Shading", Colors[i].CellShadingColor);
         }
     }
 
@@ -69,5 +68,4 @@ public class ShapeColorData : ScriptableObject
 public struct ShaderColors
 {
     public Color BaseColor;
-    public Color CellShadingColor;
 }

@@ -16,9 +16,9 @@ MonoBehaviour:
   <Height>k__BackingField: 10
   <ColorMap>k__BackingField: {fileID: 11400000, guid: 95d82b205c3994941b683fdde6e1abe7, type: 2}
   <AllowedShapes>k__BackingField:
-  - {fileID: 6595363497455113178, guid: 1acdb26f7e3acb544b61382da2479926, type: 3}
-  - {fileID: 5475768343470784693, guid: fccf9f6dbc5ecee42b502d8ba4990076, type: 3}
-  - {fileID: 530870912491408190, guid: a5934a526b12a9540a29426bb8e4daf2, type: 3}
+  - {fileID: 1344514149183007870, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
+  - {fileID: 7720922004530988713, guid: 86ade689e244cfc459d48f2f576d2717, type: 3}
+  - {fileID: -8043023810692253311, guid: 1acdb26f7e3acb544b61382da2479926, type: 3}
   <AllowedShapeColors>k__BackingField: 00000000010000000200000003000000040000000500000006000000
   <WallPrefab>k__BackingField: {fileID: -2251920785920874641, guid: 4638f19bb68870742851fd246996466c, type: 3}
   <GlassPrefab>k__BackingField: {fileID: -3055059316284171253, guid: 972e4bcf59f209a45935ef581687a152, type: 3}
@@ -112,7 +112,7 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 1
+  - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -132,7 +132,7 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 5
     Solidity: 1
-  - Type: 1
+  - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -204,7 +204,7 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 1
+  - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -244,14 +244,14 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 0
+  - Type: 1
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 1
     Solidity: 1
   - Type: 2
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 6
-    Solidity: 1
+    Solidity: 3
   - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 3
@@ -312,7 +312,7 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 1
     Solidity: 1
-  - Type: 1
+  - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -332,7 +332,7 @@ MonoBehaviour:
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 1
+  - Type: 0
     AllowedShapesIndex: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -362,7 +362,7 @@ MonoBehaviour:
     Solidity: 1
   - Type: 0
     AllowedShapesIndex: 0
-    AllowedShapeColorsIndex: 1
+    AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 0
     AllowedShapesIndex: 0

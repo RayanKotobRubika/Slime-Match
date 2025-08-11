@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 164362196555895009}
+  - component: {fileID: 2806204660528364819}
   m_Layer: 0
   m_Name: P_Slime_Laine
   m_TagString: Untagged
@@ -32,6 +33,21 @@ Transform:
   - {fileID: 4958181989582053599}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2806204660528364819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526127837826027605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0
 --- !u!1 &5994794742527930885
 GameObject:
   m_ObjectHideFlags: 0

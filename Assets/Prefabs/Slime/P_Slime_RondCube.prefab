@@ -4960,6 +4960,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4747482583431832093}
   - component: {fileID: 5794665542116730314}
+  - component: {fileID: 8635341874176806434}
   m_Layer: 0
   m_Name: P_Slime_RondCube
   m_TagString: Untagged
@@ -5006,6 +5007,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8635341874176806434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814406688048848538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0
 --- !u!1 &5405281866980456076
 GameObject:
   m_ObjectHideFlags: 0

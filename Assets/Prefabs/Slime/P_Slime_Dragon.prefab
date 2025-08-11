@@ -5046,6 +5046,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3412867420248474046}
   - component: {fileID: 46225687546635014}
+  - component: {fileID: -5164637464902979595}
   m_Layer: 0
   m_Name: P_Slime_Dragon
   m_TagString: Untagged
@@ -5092,3 +5093,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-5164637464902979595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8916171136511788258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0

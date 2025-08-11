@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 655071565774958708}
   - component: {fileID: -486515993369028124}
   - component: {fileID: 62153912942479145}
+  - component: {fileID: -6345711553529369414}
   m_Layer: 3
   m_Name: P_Slime_Croix
   m_TagString: Untagged
@@ -5005,3 +5006,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-6345711553529369414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5709375333795584108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0

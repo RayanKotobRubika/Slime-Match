@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using Random = Unity.Mathematics.Random;
 
 public class GameGrid : MonoBehaviour
 {
@@ -101,7 +104,9 @@ public class GameGrid : MonoBehaviour
 
         shape.Color = shapeColor;
         
-        if (!shape.TryGetComponent(out MeshRenderer shapeMeshRenderer)) return shape;
+        MeshRenderer shapeMeshRenderer = shape.GetComponentInChildren<MeshRenderer>();
+        
+        if (shapeMeshRenderer == null) return shape;
         
         Material[] mats = shapeMeshRenderer.materials;
         mats[0] = _gridData.ColorMap.GetMaterial(shapeColor);
@@ -129,8 +134,10 @@ public class GameGrid : MonoBehaviour
             pos + _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
 
         shape.Color = shapeColor;
-
-        if (shape.TryGetComponent(out MeshRenderer shapeMeshRenderer))
+        
+        MeshRenderer shapeMeshRenderer = shape.GetComponentInChildren<MeshRenderer>();
+        
+        if (shapeMeshRenderer != null)
         {
             Material[] mats = shapeMeshRenderer.materials;
             mats[0] = _gridData.ColorMap.GetMaterial(shapeColor);
@@ -140,5 +147,89 @@ public class GameGrid : MonoBehaviour
         glass.InnerShape = shape;
 
         return glass;
+    }
+
+    public void CheckForBrokenGlass()
+    {
+        for (int x = 0; x < _gridData.Height; x++)
+        {
+            for (int y = 0; y < _gridData.Width; y++)
+            {
+                if (GridObjects[x, y] == null) continue;
+                
+                if (!GridObjects[x, y].gameObject.TryGetComponent<Glass>(out Glass glass)) continue;
+
+                if (glass.Solidity > 0) continue;
+                
+                Shape shape = glass.InnerShape;
+                shape.gridX = x;
+                shape.gridY = y;
+                GridObjects[x, y] = shape;
+                
+                Destroy(glass.gameObject);
+            }
+        }
+    }
+
+    public void ShuffleGrid()
+    {
+        Debug.Log("Shuffling...");
+        
+        List<Vector2Int> movablePositions = new List<Vector2Int>();
+        List<GridObject> movableObjects = new List<GridObject>();
+
+        int rows = GridObjects.GetLength(0);
+        int cols = GridObjects.GetLength(1);
+
+        // Storing objects in temp lists
+        for (int x = 0; x < rows; x++)
+        {
+            for (int y = 0; y < cols; y++)
+            {
+                var obj = GridObjects[x, y];
+                if (obj == null || obj is Shape || obj is Glass)
+                {
+                    movablePositions.Add(new Vector2Int(x, y));
+                    movableObjects.Add(obj);
+                }
+            }
+        }
+
+        // Shuffle handling
+        for (int i = movableObjects.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (movableObjects[i], movableObjects[j]) = (movableObjects[j], movableObjects[i]);
+        }
+
+        // Positioning and coordinates update
+        for (int i = 0; i < movablePositions.Count; i++)
+        {
+            Vector2Int pos = movablePositions[i];
+            GridObject obj = movableObjects[i];
+            GridObjects[pos.x, pos.y] = obj;
+
+            if (obj == null) continue;
+            Vector3 localPos = new Vector3(
+                (0.5f - _gridData.Width * 0.5f + pos.y) * (_tileSpacing + _tileScale),
+                0,
+                (_gridData.Height * 0.5f - 0.5f - pos.x) * (_tileSpacing + _tileScale)
+            );
+
+            Vector3 offset = (obj is GridObject && !(obj is null)) ? _gridObjectOffset : Vector3.zero;
+
+            obj.transform.localPosition = localPos + offset;
+            obj.gridX = pos.x;
+            obj.gridY = pos.y;
+
+            if (obj is not Glass glass || glass.InnerShape == null) continue;
+            
+            // Glass inner shape handling
+            glass.InnerShape.transform.localPosition = localPos + offset;
+            glass.InnerShape.gridX = pos.x;
+            glass.InnerShape.gridY = pos.y;
+        }
+        
+        Debug.Log("Shuffled !");
     }
 }

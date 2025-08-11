@@ -4960,6 +4960,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1837377396113505873}
   - component: {fileID: 922114572368259942}
+  - component: {fileID: 3626183336821472492}
   m_Layer: 0
   m_Name: P_Slime_Tele
   m_TagString: Untagged
@@ -5006,6 +5007,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3626183336821472492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6132152018240090811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0
 --- !u!1 &6814419913469013837
 GameObject:
   m_ObjectHideFlags: 0

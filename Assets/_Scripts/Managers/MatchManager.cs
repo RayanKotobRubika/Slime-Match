@@ -12,6 +12,7 @@ public class MatchManager : MonoBehaviour
     [SerializeField] private InputReader _input;
 
     private Shape _selectedShape = null;
+    private int _currentMatchPossibilities = 0;
     
     public MatchData LastMatchData { get; private set; }
 
@@ -26,6 +27,8 @@ public class MatchManager : MonoBehaviour
             TrySelectShape();
         };
         _input.EnablePlayerActions();
+        
+        CheckGridPossibilities();
     }
 
     private void TrySelectShape()
@@ -83,9 +86,46 @@ public class MatchManager : MonoBehaviour
         }
         
         // Checks for "inner" connections between the shapes
+        if (CheckInnerPaths(shape1Col, shape2Col, shape1Row, shape2Row, shape1, shape2))
+        {
+            MatchShapes(shape1, shape2);
+            return;
+        }
         
+        // Checks for "outer" connections between the shapes
+        if (CheckOuterPaths(shape1Col, shape2Col, shape1Row, shape2Row, shape1, shape2))
+        {
+            MatchShapes(shape1, shape2);
+            return;
+        }
         
         _selectedShape = null;
+    }
+    
+    private bool CheckMatchPossibility(Shape shape1, Shape shape2)
+    {
+        if (shape1.Color != shape2.Color) return false;
+
+        // Checks if shapes are on the same Row / Column
+        if (IsLineFree(shape1.Coords, shape2.Coords)) return true;
+
+        List<Vector2Int> shape1Col = GetFreeCellsInColumn(shape1);
+        List<Vector2Int> shape1Row = GetFreeCellsInRow(shape1);
+        
+        List<Vector2Int> shape2Col = GetFreeCellsInColumn(shape2);
+        List<Vector2Int> shape2Row = GetFreeCellsInRow(shape2);
+        
+        // Checks for a single angle path between the shapes
+        if (CheckRowColIntersection(shape1Col, shape2Row)) return true;
+        if (CheckRowColIntersection(shape2Col, shape1Row)) return true;
+        
+        // Checks for "inner" connections between the shapes
+        if (CheckInnerPaths(shape1Col, shape2Col, shape1Row, shape2Row, shape1, shape2)) return true;
+        
+        // Checks for "outer" connections between the shapes
+        if (CheckOuterPaths(shape1Col, shape2Col, shape1Row, shape2Row, shape1, shape2)) return true;
+
+        return false;
     }
 
     private List<Vector2Int> GetFreeCellsInColumn(Shape shape)
@@ -173,7 +213,8 @@ public class MatchManager : MonoBehaviour
         return false;
     }
 
-    private bool CheckInnerPaths(List<Vector2Int> col1, List<Vector2Int> col2, List<Vector2Int> row1, List<Vector2Int> row2, Shape shape1, Shape shape2)
+    private bool CheckInnerPaths(List<Vector2Int> col1, List<Vector2Int> col2, List<Vector2Int> row1, 
+        List<Vector2Int> row2, Shape shape1, Shape shape2)
     {
         // Check for inner x allowed coords
         int minX = Math.Min(shape1.gridX, shape2.gridX) + 1;
@@ -196,7 +237,7 @@ public class MatchManager : MonoBehaviour
 
         for (int y = minY; y < maxY; y++)
         {
-            if (!TryGetCommonY(col1, col2, y, out Vector2Int p1, out Vector2Int p2)) continue;
+            if (!TryGetCommonY(row1, row2, y, out Vector2Int p1, out Vector2Int p2)) continue;
 
             if (!IsLineFree(p1, p2)) continue;
             
@@ -204,6 +245,49 @@ public class MatchManager : MonoBehaviour
             LastMatchData.Angle2 = p2;
             return true;
         }
+        
+        return false;
+    }
+
+    private bool CheckOuterPaths(List<Vector2Int> col1, List<Vector2Int> col2, List<Vector2Int> row1,
+        List<Vector2Int> row2, Shape shape1, Shape shape2)
+    {
+        
+        // Check for outer x allowed coords
+        int minX = Math.Min(shape1.gridX, shape2.gridX);
+        int maxX = Math.Max(shape1.gridX, shape2.gridX);
+
+        for (int x = 0; x < _gameGrid.GridObjects.GetLength(1); x++)
+        {
+            if (x >= minX && x <= maxX) continue;
+            
+            if (!TryGetCommonX(col1, col2, x, out Vector2Int p1, out Vector2Int p2)) continue;
+
+            if (!IsLineFree(p1, p2)) continue;
+            
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
+        
+        
+        // Check for inner y allowed coords
+        int minY = Math.Min(shape1.gridY, shape2.gridY);
+        int maxY = Math.Max(shape1.gridY, shape2.gridY);
+
+        for (int y = 0; y < _gameGrid.GridObjects.GetLength(0); y++)
+        {
+            if (y >= minY && y <= maxY) continue;
+            
+            if (!TryGetCommonY(row1, row2, y, out Vector2Int p1, out Vector2Int p2)) continue;
+
+            if (!IsLineFree(p1, p2)) continue;
+            
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
+        
         
         return false;
     }
@@ -226,15 +310,95 @@ public class MatchManager : MonoBehaviour
     
     private void MatchShapes(Shape shape1, Shape shape2)
     {
+        Debug.Log(LastMatchData.Angle1);
+        Debug.Log(LastMatchData.Angle2);
+
+        BreakAdjacentGlass(shape1, shape2);
+        _gameGrid.CheckForBrokenGlass();
+        
         _gameGrid.GridObjects[shape1.gridX, shape1.gridY] = null;
         _gameGrid.GridObjects[shape2.gridX, shape2.gridY] = null;
         
         LastMatchData.Shape1 = shape1;
         LastMatchData.Shape2 = shape2;
         
-        Debug.Log("");
-        
         shape1.gameObject.SetActive(false);
         shape2.gameObject.SetActive(false);
+        
+        _selectedShape = null;
+        
+        CheckGridPossibilities();
+    }
+
+    private void BreakAdjacentGlass(Shape shape1, Shape shape2)
+    {
+        if (_gameGrid.GridObjects[shape1.gridX + 1, shape1.gridY] != null)
+            if (_gameGrid.GridObjects[shape1.gridX + 1, shape1.gridY].TryGetComponent<Glass>(out Glass rightGlass1)) rightGlass1.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape1.gridX - 1, shape1.gridY] != null)
+            if (_gameGrid.GridObjects[shape1.gridX - 1, shape1.gridY].TryGetComponent<Glass>(out Glass leftGlass1)) leftGlass1.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY + 1] != null)
+            if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY + 1].TryGetComponent<Glass>(out Glass bottomGlass1)) bottomGlass1.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY - 1] != null)
+            if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY - 1].TryGetComponent<Glass>(out Glass topGlass1)) topGlass1.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape2.gridX + 1, shape2.gridY] != null)
+            if (_gameGrid.GridObjects[shape2.gridX + 1, shape2.gridY].TryGetComponent<Glass>(out Glass rightGlass2)) rightGlass2.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape2.gridX - 1, shape2.gridY] != null)
+            if (_gameGrid.GridObjects[shape2.gridX - 1, shape2.gridY].TryGetComponent<Glass>(out Glass leftGlass2)) leftGlass2.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY + 1] != null)
+            if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY + 1].TryGetComponent<Glass>(out Glass bottomGlass2)) bottomGlass2.BreakGlass();
+        
+        if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY - 1] != null)
+            if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY - 1].TryGetComponent<Glass>(out Glass topGlass2)) topGlass2.BreakGlass();
+    }
+
+    private void CheckGridPossibilities()
+    {
+        Debug.Log("Checking...");
+        
+        Dictionary<ShapeColor, List<Shape>> shapeColorsDictionary = new Dictionary<ShapeColor, List<Shape>>();
+
+        foreach (ShapeColor color in Enum.GetValues(typeof(ShapeColor)))
+        {
+            shapeColorsDictionary[color] = new List<Shape>();
+        }
+
+        bool isShapeRemaining = false;
+        
+        for (int x = 0; x < _gameGrid.GridObjects.GetLength(1); x++)
+        {
+            for (int y = 0; y < _gameGrid.GridObjects.GetLength(0); y++)
+            {
+                if (_gameGrid.GridObjects[x, y] == null) continue;
+                
+                if (!_gameGrid.GridObjects[x, y].gameObject.TryGetComponent<Shape>(out Shape shape)) continue;
+
+                shapeColorsDictionary[shape.Color].Add(shape);
+                isShapeRemaining = true;
+            }
+        }
+
+        if (!isShapeRemaining) return;
+        
+        _currentMatchPossibilities = shapeColorsDictionary
+            .Sum(shapeList => 
+                shapeList.Value
+                    .Sum(shape1 => 
+                        shapeList.Value
+                            .Where(shape2 => shape1 != shape2)
+                            .Count(shape2 => CheckMatchPossibility(shape1, shape2))
+                    )
+            );
+
+        Debug.Log(_currentMatchPossibilities);
+        if (_currentMatchPossibilities == 0) _gameGrid.ShuffleGrid();
+        else return;
+        
+        CheckGridPossibilities();
     }
 }

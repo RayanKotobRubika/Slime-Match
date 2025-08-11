@@ -4960,6 +4960,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5189433644424472547}
   - component: {fileID: 2708949191307922859}
+  - component: {fileID: 5108907808054620808}
   m_Layer: 0
   m_Name: P_Slime_Myrtille
   m_TagString: Untagged
@@ -5006,6 +5007,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5108907808054620808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941092298430907716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Color: 0
 --- !u!1 &8606100584245225454
 GameObject:
   m_ObjectHideFlags: 0
