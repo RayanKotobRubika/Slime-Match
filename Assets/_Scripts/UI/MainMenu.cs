@@ -35,7 +35,5 @@ public class MainMenu : MonoBehaviour
         _selectorIndicator.transform.position = 
             _selectorIndicator.transform.position.y * Vector3.up + _selectedButton.transform.position.x * Vector3.right; 
         
-        if (_selectedButton == _playMenuButton)
-            
     }
 }
