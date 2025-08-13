@@ -13,8 +13,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private float _upMovementDistance = 50f;
     private Button _selectedButton;
 
-    [Header("Main Menu Panels")] 
-    [SerializeField] private GameObject _mainMenu;
+    [Header("Main Menu Panels")]
     [SerializeField] private GameObject _shopPanel;
     [SerializeField] private GameObject _playPanel;
     [SerializeField] private GameObject _collectionPanel;
@@ -27,7 +26,14 @@ public class MainMenu : MonoBehaviour
         _currentPanelIndex = 0;
     }
 
-    public void SwitchPanel(Button selectedButton)
+    private void Start()
+    {
+        _shopMenuButton.onClick.AddListener(() => SwitchPanel(_shopMenuButton, -1));
+        _playMenuButton.onClick.AddListener(() => SwitchPanel(_playMenuButton,0));
+        _collectionMenuButton.onClick.AddListener(() => SwitchPanel(_collectionMenuButton, 1));
+    }
+
+    private void SwitchPanel(Button selectedButton, int index)
     {
         _selectedButton.transform.position -= Vector3.up * _upMovementDistance;
         _selectedButton.transform.localScale = Vector3.one;
@@ -37,6 +43,7 @@ public class MainMenu : MonoBehaviour
         _selectedButton.transform.localScale *= _iconScaleFactor;
         _selectorIndicator.transform.position = 
             _selectorIndicator.transform.position.y * Vector3.up + _selectedButton.transform.position.x * Vector3.right; 
+        
         
     }
 }

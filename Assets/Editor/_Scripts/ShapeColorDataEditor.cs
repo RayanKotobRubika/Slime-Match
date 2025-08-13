@@ -1,75 +1,78 @@
-using UnityEditor;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEditor;
 
 [CustomEditor(typeof(ShapeColorData))]
 public class ShapeColorDataEditor : Editor
 {
-    private SerializedProperty shapeColorsProp;
-    private SerializedProperty colorsProp;
-    private SerializedProperty materialsProp;
+    private ShapeColorData _data;
 
     private void OnEnable()
     {
-        shapeColorsProp = serializedObject.FindProperty("<ShapeColors>k__BackingField");
-        colorsProp = serializedObject.FindProperty("<Colors>k__BackingField");
-        materialsProp = serializedObject.FindProperty("<Materials>k__BackingField");
+        _data = (ShapeColorData)target;
+
+        int enumCount = System.Enum.GetValues(typeof(ShapeColor)).Length;
+
+        _data.ShapeColors ??= new List<ShapeColor>();
+        _data.Colors ??= new List<Color>();
+        _data.Materials ??= new List<Material>();
+
+        if (_data.ShapeColors.Count == enumCount && _data.Colors.Count == enumCount && _data.Materials.Count == enumCount) return;
+        
+        _data.ShapeColors.Clear();
+        _data.Colors.Clear();
+        _data.Materials.Clear();
+
+        foreach (ShapeColor shapeColor in System.Enum.GetValues(typeof(ShapeColor)))
+        {
+            _data.ShapeColors.Add(shapeColor);
+            _data.Colors.Add(Color.white);
+            _data.Materials.Add(null);
+        }
+
+        EditorUtility.SetDirty(_data);
     }
 
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
 
-        if (shapeColorsProp == null || colorsProp == null || materialsProp == null)
-        {
-            EditorGUILayout.HelpBox("Lists not initialized", MessageType.Warning);
-            return;
-        }
+        EditorGUILayout.LabelField("Shape Color Settings", EditorStyles.boldLabel);
+        EditorGUILayout.Space();
 
-        int count = shapeColorsProp.arraySize;
-
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < _data.ShapeColors.Count; i++)
         {
             EditorGUILayout.BeginVertical("box");
+            EditorGUILayout.LabelField(_data.ShapeColors[i].ToString(), EditorStyles.boldLabel);
 
-            SerializedProperty shapeColor = shapeColorsProp.GetArrayElementAtIndex(i);
-            SerializedProperty shaderColor = colorsProp.GetArrayElementAtIndex(i);
-            SerializedProperty material = materialsProp.GetArrayElementAtIndex(i);
-
-            EditorGUILayout.LabelField(shapeColor.enumDisplayNames[shapeColor.enumValueIndex], EditorStyles.boldLabel);
-
-            if (i < colorsProp.arraySize)
-            {
-                EditorGUILayout.PropertyField(shaderColor.FindPropertyRelative("BaseColor"));
-            }
-            else
-            {
-                colorsProp.InsertArrayElementAtIndex(i);
-                SerializedProperty newShaderColor = colorsProp.GetArrayElementAtIndex(i);
-                newShaderColor.FindPropertyRelative("BaseColor").colorValue = Color.white;
-            }
-
-            if (i < materialsProp.arraySize)
-            {
-                EditorGUILayout.PropertyField(material, GUIContent.none);
-            }
-            else
-            {
-                materialsProp.InsertArrayElementAtIndex(i);
-            }
+            _data.Colors[i] = EditorGUILayout.ColorField("Color", _data.Colors[i]);
+            _data.Materials[i] = (Material)EditorGUILayout.ObjectField("Material", _data.Materials[i], typeof(Material), false);
 
             EditorGUILayout.EndVertical();
         }
 
-        EditorGUILayout.Space(10);
+        EditorGUILayout.Space();
 
         if (GUILayout.Button("Save"))
         {
-            serializedObject.ApplyModifiedProperties();
-            ((ShapeColorData)target).SaveData();
-            EditorUtility.SetDirty(target);
+            ApplyColorsToMaterials();
+            EditorUtility.SetDirty(_data);
             AssetDatabase.SaveAssets();
         }
 
         serializedObject.ApplyModifiedProperties();
+    }
+
+    private void ApplyColorsToMaterials()
+    {
+        for (int i = 0; i < _data.Materials.Count; i++)
+        {
+            if (_data.Materials[i] == null) continue;
+            
+            Undo.RecordObject(_data.Materials[i], "Change Material Color");
+            _data.Materials[i].SetColor("_Color_Base", _data.Colors[i]);
+            EditorUtility.SetDirty(_data.Materials[i]);
+        }
     }
 }
