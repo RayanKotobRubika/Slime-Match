@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1244354382352163190}
   - component: {fileID: 2956618382542752380}
   m_Layer: 3
-  m_Name: P_Slime_Fruit
+  m_Name: P_Slime_Marche
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -114,7 +114,7 @@ Transform:
   m_GameObject: {fileID: 4191156945807496002}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5081,7 +5081,7 @@ Animator:
   m_GameObject: {fileID: 8619523329790728535}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5bd202bfa60e53345a30e8bd8485a624, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3eaf269e2d7bef445940c42bd791916f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
