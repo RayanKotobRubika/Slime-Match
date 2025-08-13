@@ -45,7 +45,7 @@ Animator:
   m_GameObject: {fileID: 812189986058330845}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5bd202bfa60e53345a30e8bd8485a624, type: 2}
+  m_Controller: {fileID: 9100000, guid: f3d41eeb616a79145a09f793ffde4e19, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -100,7 +100,7 @@ Transform:
   m_GameObject: {fileID: 3681466293495841111}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5034,7 +5034,7 @@ GameObject:
   - component: {fileID: 8733431724073875189}
   - component: {fileID: 3814237104030286652}
   m_Layer: 3
-  m_Name: P_Slime_Fruit
+  m_Name: Slime_Bond
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5062,7 +5062,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6523583795152701795}
-  m_Mesh: {fileID: -5076798556035486163, guid: 2e6f101c3442c474eac16a9ab09bfc68, type: 3}
+  m_Mesh: {fileID: 5846713539403681106, guid: 2e6f101c3442c474eac16a9ab09bfc68, type: 3}
 --- !u!23 &3814237104030286652
 MeshRenderer:
   m_ObjectHideFlags: 0
