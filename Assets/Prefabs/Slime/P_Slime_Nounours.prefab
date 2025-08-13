@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5074204460395578987}
+  - component: {fileID: 2272079918948582820}
   m_Layer: 0
   m_Name: P_Slime_Nounours
   m_TagString: Untagged
@@ -33,6 +34,28 @@ Transform:
   - {fileID: 6524990640696671025}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2272079918948582820
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2347993200213593726}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f3d41eeb616a79145a09f793ffde4e19, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8319354743914774222
 GameObject:
   m_ObjectHideFlags: 0
@@ -5037,7 +5060,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: ae09b11da4de1c74a824f862777c62a2, type: 2}
     - target: {fileID: 919132149155446097, guid: e41b4a2a4dc3bf543bbbd2dda3cd6193, type: 3}
       propertyPath: m_Name
-      value: SM_Slime_Nounours
+      value: Slime_Bond
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e41b4a2a4dc3bf543bbbd2dda3cd6193, type: 3}
       propertyPath: m_Layer
