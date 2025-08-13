@@ -21574,6 +21574,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1245128665971167067, guid: 6fea8c5b7d2e40f4dbecf56a92ff4138, type: 3}
+      propertyPath: m_Name
+      value: Slime_Bond
+      objectReference: {fileID: 0}
+    - target: {fileID: 4554466512174790662, guid: 6fea8c5b7d2e40f4dbecf56a92ff4138, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f3d41eeb616a79145a09f793ffde4e19, type: 2}
     - target: {fileID: 9063538346833679013, guid: 6fea8c5b7d2e40f4dbecf56a92ff4138, type: 3}
       propertyPath: m_Name
       value: P_Slime_Raisin
@@ -22007,6 +22015,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 575431436}
     m_Modifications:
+    - target: {fileID: 2837278975008694662, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d180ed2c6fd5e7340b44c26ec8754325, type: 2}
     - target: {fileID: 4674067872155611939, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
@@ -22046,6 +22058,10 @@ PrefabInstance:
     - target: {fileID: 4674067872155611939, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806115553864393079, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
+      propertyPath: m_Name
+      value: Slime_Fruit
       objectReference: {fileID: 0}
     - target: {fileID: 6989734200422113769, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
       propertyPath: m_Name
@@ -22971,6 +22987,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 575431436}
     m_Modifications:
+    - target: {fileID: 2708949191307922859, guid: 3fadb56bcf67c024994c7ff92f88c640, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d180ed2c6fd5e7340b44c26ec8754325, type: 2}
     - target: {fileID: 4941092298430907716, guid: 3fadb56bcf67c024994c7ff92f88c640, type: 3}
       propertyPath: m_Name
       value: P_Slime_Myrtille
@@ -23014,6 +23034,10 @@ PrefabInstance:
     - target: {fileID: 5189433644424472547, guid: 3fadb56bcf67c024994c7ff92f88c640, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606100584245225454, guid: 3fadb56bcf67c024994c7ff92f88c640, type: 3}
+      propertyPath: m_Name
+      value: Slime_Fruit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
