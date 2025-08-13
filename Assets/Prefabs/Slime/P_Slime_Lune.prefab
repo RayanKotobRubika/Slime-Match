@@ -44,7 +44,7 @@ Animator:
   m_GameObject: {fileID: 812189986058330845}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7c508cbe528d00440a3e91e936d7befe, type: 2}
+  m_Controller: {fileID: 9100000, guid: f3d41eeb616a79145a09f793ffde4e19, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -84,7 +84,7 @@ Transform:
   m_GameObject: {fileID: 3681466293495841111}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
