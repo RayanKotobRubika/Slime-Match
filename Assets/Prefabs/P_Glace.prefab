@@ -93,5 +93,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed37a8cabb77e1f4190dd0f0945b8f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gridX: 0
+  gridY: 0
+  Type: 3
   Solidity: 1
   InnerShape: {fileID: 0}
+  _shapeAnimationSlowFactor: 0.2

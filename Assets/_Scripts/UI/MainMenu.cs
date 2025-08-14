@@ -31,6 +31,8 @@ public class MainMenu : MonoBehaviour
         _shopMenuButton.onClick.AddListener(() => SwitchPanel(_shopMenuButton, -1));
         _playMenuButton.onClick.AddListener(() => SwitchPanel(_playMenuButton,0));
         _collectionMenuButton.onClick.AddListener(() => SwitchPanel(_collectionMenuButton, 1));
+        
+        _currentPanelIndex = 0;
     }
 
     private void SwitchPanel(Button selectedButton, int index)
@@ -42,8 +44,17 @@ public class MainMenu : MonoBehaviour
         _selectedButton.transform.position += Vector3.up * _upMovementDistance;
         _selectedButton.transform.localScale *= _iconScaleFactor;
         _selectorIndicator.transform.position = 
-            _selectorIndicator.transform.position.y * Vector3.up + _selectedButton.transform.position.x * Vector3.right; 
+            _selectorIndicator.transform.position.y * Vector3.up + _selectedButton.transform.position.x * Vector3.right;
+
+        MovePanels(index - _currentPanelIndex);
         
-        
+        _currentPanelIndex = index;
+    }
+
+    private void MovePanels(int difference)
+    {
+        _playPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
+        _shopPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
+        _collectionPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
     }
 }

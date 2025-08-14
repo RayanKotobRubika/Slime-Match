@@ -132,16 +132,16 @@ public class MatchManager : MonoBehaviour
     {
         List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
 
-        for (int x = shape.gridX - 1; x > 0; x--)
+        for (int x = shape.gridX - 1; x >= 0; x--)
         {
-            if (_gameGrid.GridObjects[x, shape.gridY] != null) break;
+            if (_gameGrid.GridObjects[x, shape.gridY] != null && _gameGrid.GridObjects[x, shape.gridY].Type != GridObjectType.Null) break;
                 
             freeCells.Insert(0, new Vector2Int(x, shape.gridY));
         }
         
         for (int x = shape.gridX + 1; x < _gameGrid.GridObjects.GetLength(0); x++)
         {
-            if (_gameGrid.GridObjects[x, shape.gridY] != null) break;
+            if (_gameGrid.GridObjects[x, shape.gridY] != null && _gameGrid.GridObjects[x, shape.gridY].Type != GridObjectType.Null) break;
                 
             freeCells.Add(new Vector2Int(x, shape.gridY));
         }
@@ -153,16 +153,16 @@ public class MatchManager : MonoBehaviour
     {
         List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
         
-        for (int y = shape.gridY - 1; y > 0; y--)
+        for (int y = shape.gridY - 1; y >= 0; y--)
         {
-            if (_gameGrid.GridObjects[shape.gridX, y] != null) break;
+            if (_gameGrid.GridObjects[shape.gridX, y] != null && _gameGrid.GridObjects[shape.gridX, y].Type != GridObjectType.Null) break;
                 
             freeCells.Insert(0, new Vector2Int(shape.gridX, y));
         }
         
         for (int y = shape.gridY + 1; y < _gameGrid.GridObjects.GetLength(0); y++)
         {
-            if (_gameGrid.GridObjects[shape.gridX, y] != null) break;
+            if (_gameGrid.GridObjects[shape.gridX, y] != null && _gameGrid.GridObjects[shape.gridX, y].Type != GridObjectType.Null) break;
                 
             freeCells.Insert(0, new Vector2Int(shape.gridX, y));
         }
@@ -179,7 +179,7 @@ public class MatchManager : MonoBehaviour
 
             for (int y = minY + 1; y < maxY; y++)
             {
-                if (_gameGrid.GridObjects[cell1.x, y] != null)
+                if (_gameGrid.GridObjects[cell1.x, y] != null && _gameGrid.GridObjects[cell1.x, y].Type != GridObjectType.Null)
                     return false;
             }
 
@@ -192,7 +192,7 @@ public class MatchManager : MonoBehaviour
 
             for (int x = minX + 1; x < maxX; x++)
             {
-                if (_gameGrid.GridObjects[x, cell1.y] != null)
+                if (_gameGrid.GridObjects[x, cell1.y] != null && _gameGrid.GridObjects[x, cell1.y].Type != GridObjectType.Null)
                     return false;
             }
 
