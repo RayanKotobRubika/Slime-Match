@@ -450,7 +450,7 @@ MonoBehaviour:
   _tileSpacing: 0
   _gridObjectsParent: {fileID: 287510953}
   _nullObjectsParent: {fileID: 1550752552}
-  _gridObjectOffset: {x: 0, y: 2, z: 0}
+  _gridObjectOffset: {x: 0, y: 1.5, z: 0}
 --- !u!4 &156623713
 Transform:
   m_ObjectHideFlags: 0
