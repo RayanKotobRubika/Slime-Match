@@ -24,6 +24,11 @@ public class InputReader : ScriptableObject, ITouchActions, IInputReader
         }
         InputActions.Enable();
     }
+
+    public void DisablePlayerActions()
+    {
+        InputActions?.Disable();
+    }
     
     public void OnTouchPress(InputAction.CallbackContext context)
     {

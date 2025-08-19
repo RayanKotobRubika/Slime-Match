@@ -383,7 +383,11 @@ public class MatchManager : MonoBehaviour
             }
         }
 
-        if (!isShapeRemaining) return;
+        if (!isShapeRemaining)
+        {
+            GameManager.Instance.WinGame();
+            return;
+        }
         
         _currentMatchPossibilities = shapeColorsDictionary
             .Sum(shapeList => 
