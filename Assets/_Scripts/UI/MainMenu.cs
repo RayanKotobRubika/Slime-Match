@@ -53,8 +53,8 @@ public class MainMenu : MonoBehaviour
 
     private void MovePanels(int difference)
     {
-        _playPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
-        _shopPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
-        _collectionPanel.GetComponent<RectTransform>().anchoredPosition += Vector2.right * difference * _panelSize;
+        _playPanel.GetComponent<RectTransform>().anchoredPosition -= Vector2.right * difference * _panelSize;
+        _shopPanel.GetComponent<RectTransform>().anchoredPosition -= Vector2.right * difference * _panelSize;
+        _collectionPanel.GetComponent<RectTransform>().anchoredPosition -= Vector2.right * difference * _panelSize;
     }
 }

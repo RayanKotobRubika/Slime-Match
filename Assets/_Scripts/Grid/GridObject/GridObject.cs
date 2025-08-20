@@ -3,10 +3,12 @@ using UnityEngine;
 
 public class GridObject : MonoBehaviour
 {
-    public int gridX;
-    public int gridY;
+    public int GridX;
+    public int GridY;
     
-    public Vector2Int Coords => new Vector2Int(gridX, gridY);
+    public GameGrid CurrentGrid;
+    
+    public Vector2Int Coords => new Vector2Int(GridX, GridY);
     
     public GridObjectType Type = GridObjectType.Null;
 

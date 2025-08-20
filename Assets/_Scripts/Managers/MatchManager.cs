@@ -130,20 +130,20 @@ public class MatchManager : MonoBehaviour
 
     private List<Vector2Int> GetFreeCellsInColumn(Shape shape)
     {
-        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
+        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.GridX, shape.GridY) };
 
-        for (int x = shape.gridX - 1; x >= 0; x--)
+        for (int x = shape.GridX - 1; x >= 0; x--)
         {
-            if (_gameGrid.GridObjects[x, shape.gridY] != null && _gameGrid.GridObjects[x, shape.gridY].Type != GridObjectType.Null) break;
+            if (_gameGrid.GridObjects[x, shape.GridY] != null && _gameGrid.GridObjects[x, shape.GridY].Type != GridObjectType.Null) break;
                 
-            freeCells.Insert(0, new Vector2Int(x, shape.gridY));
+            freeCells.Insert(0, new Vector2Int(x, shape.GridY));
         }
         
-        for (int x = shape.gridX + 1; x < _gameGrid.GridObjects.GetLength(0); x++)
+        for (int x = shape.GridX + 1; x < _gameGrid.GridObjects.GetLength(0); x++)
         {
-            if (_gameGrid.GridObjects[x, shape.gridY] != null && _gameGrid.GridObjects[x, shape.gridY].Type != GridObjectType.Null) break;
+            if (_gameGrid.GridObjects[x, shape.GridY] != null && _gameGrid.GridObjects[x, shape.GridY].Type != GridObjectType.Null) break;
                 
-            freeCells.Add(new Vector2Int(x, shape.gridY));
+            freeCells.Add(new Vector2Int(x, shape.GridY));
         }
 
         return freeCells;
@@ -151,20 +151,20 @@ public class MatchManager : MonoBehaviour
     
     private List<Vector2Int> GetFreeCellsInRow(Shape shape)
     {
-        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.gridX, shape.gridY) };
+        List<Vector2Int> freeCells = new List<Vector2Int> { new Vector2Int(shape.GridX, shape.GridY) };
         
-        for (int y = shape.gridY - 1; y >= 0; y--)
+        for (int y = shape.GridY - 1; y >= 0; y--)
         {
-            if (_gameGrid.GridObjects[shape.gridX, y] != null && _gameGrid.GridObjects[shape.gridX, y].Type != GridObjectType.Null) break;
+            if (_gameGrid.GridObjects[shape.GridX, y] != null && _gameGrid.GridObjects[shape.GridX, y].Type != GridObjectType.Null) break;
                 
-            freeCells.Insert(0, new Vector2Int(shape.gridX, y));
+            freeCells.Insert(0, new Vector2Int(shape.GridX, y));
         }
         
-        for (int y = shape.gridY + 1; y < _gameGrid.GridObjects.GetLength(0); y++)
+        for (int y = shape.GridY + 1; y < _gameGrid.GridObjects.GetLength(0); y++)
         {
-            if (_gameGrid.GridObjects[shape.gridX, y] != null && _gameGrid.GridObjects[shape.gridX, y].Type != GridObjectType.Null) break;
+            if (_gameGrid.GridObjects[shape.GridX, y] != null && _gameGrid.GridObjects[shape.GridX, y].Type != GridObjectType.Null) break;
                 
-            freeCells.Insert(0, new Vector2Int(shape.gridX, y));
+            freeCells.Insert(0, new Vector2Int(shape.GridX, y));
         }
 
         return freeCells;
@@ -217,8 +217,8 @@ public class MatchManager : MonoBehaviour
         List<Vector2Int> row2, Shape shape1, Shape shape2)
     {
         // Check for inner x allowed coords
-        int minX = Math.Min(shape1.gridX, shape2.gridX) + 1;
-        int maxX = Math.Max(shape1.gridX, shape2.gridX);
+        int minX = Math.Min(shape1.GridX, shape2.GridX) + 1;
+        int maxX = Math.Max(shape1.GridX, shape2.GridX);
 
         for (int x = minX; x < maxX; x++)
         {
@@ -232,8 +232,8 @@ public class MatchManager : MonoBehaviour
         }
         
         // Check for inner y allowed coords
-        int minY = Math.Min(shape1.gridY, shape2.gridY) + 1;
-        int maxY = Math.Max(shape1.gridY, shape2.gridY);
+        int minY = Math.Min(shape1.GridY, shape2.GridY) + 1;
+        int maxY = Math.Max(shape1.GridY, shape2.GridY);
 
         for (int y = minY; y < maxY; y++)
         {
@@ -254,8 +254,8 @@ public class MatchManager : MonoBehaviour
     {
         
         // Check for outer x allowed coords
-        int minX = Math.Min(shape1.gridX, shape2.gridX);
-        int maxX = Math.Max(shape1.gridX, shape2.gridX);
+        int minX = Math.Min(shape1.GridX, shape2.GridX);
+        int maxX = Math.Max(shape1.GridX, shape2.GridX);
 
         for (int x = 0; x < _gameGrid.GridObjects.GetLength(1); x++)
         {
@@ -272,8 +272,8 @@ public class MatchManager : MonoBehaviour
         
         
         // Check for inner y allowed coords
-        int minY = Math.Min(shape1.gridY, shape2.gridY);
-        int maxY = Math.Max(shape1.gridY, shape2.gridY);
+        int minY = Math.Min(shape1.GridY, shape2.GridY);
+        int maxY = Math.Max(shape1.GridY, shape2.GridY);
 
         for (int y = 0; y < _gameGrid.GridObjects.GetLength(0); y++)
         {
@@ -316,8 +316,8 @@ public class MatchManager : MonoBehaviour
         BreakAdjacentGlass(shape1, shape2);
         _gameGrid.CheckForBrokenGlass();
         
-        _gameGrid.GridObjects[shape1.gridX, shape1.gridY] = null;
-        _gameGrid.GridObjects[shape2.gridX, shape2.gridY] = null;
+        _gameGrid.GridObjects[shape1.GridX, shape1.GridY] = null;
+        _gameGrid.GridObjects[shape2.GridX, shape2.GridY] = null;
         
         LastMatchData.Shape1 = shape1;
         LastMatchData.Shape2 = shape2;
@@ -332,29 +332,29 @@ public class MatchManager : MonoBehaviour
 
     private void BreakAdjacentGlass(Shape shape1, Shape shape2)
     {
-        if (_gameGrid.GridObjects[shape1.gridX + 1, shape1.gridY] != null)
-            if (_gameGrid.GridObjects[shape1.gridX + 1, shape1.gridY].TryGetComponent<Glass>(out Glass rightGlass1)) rightGlass1.BreakGlass();
+        if (_gameGrid.GridObjects[shape1.GridX + 1, shape1.GridY] != null)
+            if (_gameGrid.GridObjects[shape1.GridX + 1, shape1.GridY].TryGetComponent<Glass>(out Glass rightGlass1)) rightGlass1.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape1.gridX - 1, shape1.gridY] != null)
-            if (_gameGrid.GridObjects[shape1.gridX - 1, shape1.gridY].TryGetComponent<Glass>(out Glass leftGlass1)) leftGlass1.BreakGlass();
+        if (_gameGrid.GridObjects[shape1.GridX - 1, shape1.GridY] != null)
+            if (_gameGrid.GridObjects[shape1.GridX - 1, shape1.GridY].TryGetComponent<Glass>(out Glass leftGlass1)) leftGlass1.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY + 1] != null)
-            if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY + 1].TryGetComponent<Glass>(out Glass bottomGlass1)) bottomGlass1.BreakGlass();
+        if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY + 1] != null)
+            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass1)) bottomGlass1.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY - 1] != null)
-            if (_gameGrid.GridObjects[shape1.gridX, shape1.gridY - 1].TryGetComponent<Glass>(out Glass topGlass1)) topGlass1.BreakGlass();
+        if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY - 1] != null)
+            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY - 1].TryGetComponent<Glass>(out Glass topGlass1)) topGlass1.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape2.gridX + 1, shape2.gridY] != null)
-            if (_gameGrid.GridObjects[shape2.gridX + 1, shape2.gridY].TryGetComponent<Glass>(out Glass rightGlass2)) rightGlass2.BreakGlass();
+        if (_gameGrid.GridObjects[shape2.GridX + 1, shape2.GridY] != null)
+            if (_gameGrid.GridObjects[shape2.GridX + 1, shape2.GridY].TryGetComponent<Glass>(out Glass rightGlass2)) rightGlass2.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape2.gridX - 1, shape2.gridY] != null)
-            if (_gameGrid.GridObjects[shape2.gridX - 1, shape2.gridY].TryGetComponent<Glass>(out Glass leftGlass2)) leftGlass2.BreakGlass();
+        if (_gameGrid.GridObjects[shape2.GridX - 1, shape2.GridY] != null)
+            if (_gameGrid.GridObjects[shape2.GridX - 1, shape2.GridY].TryGetComponent<Glass>(out Glass leftGlass2)) leftGlass2.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY + 1] != null)
-            if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY + 1].TryGetComponent<Glass>(out Glass bottomGlass2)) bottomGlass2.BreakGlass();
+        if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY + 1] != null)
+            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass2)) bottomGlass2.BreakGlass();
         
-        if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY - 1] != null)
-            if (_gameGrid.GridObjects[shape2.gridX, shape2.gridY - 1].TryGetComponent<Glass>(out Glass topGlass2)) topGlass2.BreakGlass();
+        if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY - 1] != null)
+            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY - 1].TryGetComponent<Glass>(out Glass topGlass2)) topGlass2.BreakGlass();
     }
 
     private void CheckGridPossibilities()

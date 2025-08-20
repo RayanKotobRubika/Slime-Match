@@ -55,9 +55,7 @@ public class GameGrid : MonoBehaviour
         {
             for (int y = 0; y < _gridData.Width; y++)
             {
-                Vector3 pos = new Vector3((0.5f - _gridData.Width * 0.5f + y) * (_tileSpacing + _tileScale), 
-                    0, 
-                    (_gridData.Height * 0.5f - 0.5f - x) * (_tileSpacing + _tileScale));
+                Vector3 pos = GetPosWithCoords(x, y);
 
                 switch (GridObjectsData[x, y].Type)
                 {
@@ -80,13 +78,21 @@ public class GameGrid : MonoBehaviour
                         throw new ArgumentOutOfRangeException();
                 }
                 
-                GridObjects[x,y].gridX = x;
-                GridObjects[x,y].gridY = y;
+                GridObjects[x,y].GridX = x;
+                GridObjects[x,y].GridY = y;
+                GridObjects[x,y].CurrentGrid = this;
             }
         }
         
         transform.position += _gridOffset;
         transform.rotation = Quaternion.Euler(_gridXRot, 0, 0);
+    }
+
+    public Vector3 GetPosWithCoords(int x, int y)
+    {
+        return new Vector3((0.5f - _gridData.Width * 0.5f + y) * (_tileSpacing + _tileScale), 
+            0, 
+            (_gridData.Height * 0.5f - 0.5f - x) * (_tileSpacing + _tileScale));
     }
 
     private GridObject GenerateNull(Vector3 pos)
@@ -168,8 +174,8 @@ public class GameGrid : MonoBehaviour
                 if (glass.Solidity > 0) continue;
                 
                 Shape shape = glass.InnerShape;
-                shape.gridX = x;
-                shape.gridY = y;
+                shape.GridX = x;
+                shape.GridY = y;
                 GridObjects[x, y] = shape;
                 
                 Destroy(glass.gameObject);
@@ -225,15 +231,15 @@ public class GameGrid : MonoBehaviour
             Vector3 offset = (obj is GridObject && !(obj is null)) ? _gridObjectOffset : Vector3.zero;
 
             obj.transform.localPosition = localPos + offset;
-            obj.gridX = pos.x;
-            obj.gridY = pos.y;
+            obj.GridX = pos.x;
+            obj.GridY = pos.y;
 
             if (obj is not Glass glass || glass.InnerShape == null) continue;
             
             // Glass inner shape handling
             glass.InnerShape.transform.localPosition = localPos + offset;
-            glass.InnerShape.gridX = pos.x;
-            glass.InnerShape.gridY = pos.y;
+            glass.InnerShape.GridX = pos.x;
+            glass.InnerShape.GridY = pos.y;
         }
         
         Debug.Log("Shuffled !");
