@@ -7,9 +7,6 @@
             "m_Id": "74bf79e189fd4725a57fa3718d0ad662"
         },
         {
-            "m_Id": "ac64c914ffce43559463db0fc2d6c3e3"
-        },
-        {
             "m_Id": "619f01841c6c415d9669c3289e8d241c"
         }
     ],
@@ -490,9 +487,6 @@
     "m_ChildObjectList": [
         {
             "m_Id": "74bf79e189fd4725a57fa3718d0ad662"
-        },
-        {
-            "m_Id": "ac64c914ffce43559463db0fc2d6c3e3"
         },
         {
             "m_Id": "619f01841c6c415d9669c3289e8d241c"
@@ -1164,34 +1158,6 @@
         "y": 0.0,
         "z": 0.0,
         "w": 0.0
-    }
-}
-
-{
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "ac64c914ffce43559463db0fc2d6c3e3",
-    "m_Guid": {
-        "m_GuidSerialized": "34e081ec-3920-4788-ae64-727fa1d28a0d"
-    },
-    "m_Name": "Fade Distance",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Fade Distance",
-    "m_DefaultReferenceName": "_Fade_Distance",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_Value": 75.0,
-    "m_FloatType": 0,
-    "m_RangeValues": {
-        "x": 0.0,
-        "y": 1.0
     }
 }
 
