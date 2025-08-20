@@ -58,7 +58,7 @@ Material:
     - _Cull: 1
     - _DstBlend: 0
     - _Fade_Distance: 145
-    - _Outline_Thickness: 0.1
+    - _Outline_Thickness: 0.05
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 1
@@ -67,6 +67,6 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Outline_Color: {r: 0.97647065, g: 0.9333334, b: 0.78823537, a: 0}
+    - _Outline_Color: {r: 1, g: 0.20779672, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
