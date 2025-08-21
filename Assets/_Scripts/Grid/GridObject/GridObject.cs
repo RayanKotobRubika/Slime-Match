@@ -12,13 +12,13 @@ public class GridObject : MonoBehaviour
     
     public GridObjectType Type = GridObjectType.Null;
 
-    protected Animator _animator;
+    public Animator AnimationController { get; private set; }
 
     private void Awake()
     {
         if (TryGetComponent(out Animator animator))
         {
-            _animator = animator;
+            AnimationController = animator;
         }
     }
 }
