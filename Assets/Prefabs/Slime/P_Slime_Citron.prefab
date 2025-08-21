@@ -99,8 +99,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 3
   Color: 0
 --- !u!1 &7365935659078570066
 GameObject:
@@ -5121,6 +5123,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 3
   Color: 0

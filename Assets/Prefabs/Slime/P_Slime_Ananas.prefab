@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 833607081706886053}
   - component: {fileID: 6272481616692216838}
   m_Layer: 3
-  m_Name: Slime_Bond
+  m_Name: Slime_Fruit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5082,7 +5082,7 @@ Animator:
   m_GameObject: {fileID: 6989734200422113769}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f3d41eeb616a79145a09f793ffde4e19, type: 2}
+  m_Controller: {fileID: 9100000, guid: d180ed2c6fd5e7340b44c26ec8754325, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
