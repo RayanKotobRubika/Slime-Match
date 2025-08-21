@@ -8,9 +8,6 @@
         },
         {
             "m_Id": "619f01841c6c415d9669c3289e8d241c"
-        },
-        {
-            "m_Id": "28ab0d08e1044aecbac69b1c776d4a56"
         }
     ],
     "m_Keywords": [],
@@ -435,34 +432,6 @@
 }
 
 {
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "28ab0d08e1044aecbac69b1c776d4a56",
-    "m_Guid": {
-        "m_GuidSerialized": "925a357d-ed66-465e-a36a-791d0bb77297"
-    },
-    "m_Name": "Dissolved",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Dissolved",
-    "m_DefaultReferenceName": "_Dissolved",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_Value": 0.0,
-    "m_FloatType": 1,
-    "m_RangeValues": {
-        "x": -4.0,
-        "y": 4.0
-    }
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "2e6d7283d11b4da8b59cceac62999686",
@@ -521,9 +490,6 @@
         },
         {
             "m_Id": "619f01841c6c415d9669c3289e8d241c"
-        },
-        {
-            "m_Id": "28ab0d08e1044aecbac69b1c776d4a56"
         }
     ]
 }

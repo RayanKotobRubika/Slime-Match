@@ -60,10 +60,10 @@ Material:
     - _Blend: 0
     - _CastShadows: 1
     - _Cull: 1
-    - _Dissolved: 3.26
+    - _Dissolved: 2.66
     - _DstBlend: 0
     - _Fade_Distance: 145
-    - _Outline_Thickness: 0
+    - _Outline_Thickness: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 1
