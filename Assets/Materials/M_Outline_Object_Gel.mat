@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Outline_Object_Gel
-  m_Shader: {fileID: -6465566751694194690, guid: b0c9372065f316f4eabf15ba9580ac7e, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: ad7d627c0d8d5ca45bd5340c62f50a5c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -37,6 +37,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Ice_Gel:
+        m_Texture: {fileID: 2800000, guid: 991e2bc39355dd74aa22369ff8b253ce, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -56,10 +60,10 @@ Material:
     - _Blend: 0
     - _CastShadows: 1
     - _Cull: 1
-    - _Dissolved: 0.4
+    - _Dissolved: 3.26
     - _DstBlend: 0
     - _Fade_Distance: 145
-    - _Outline_Thickness: 0.025
+    - _Outline_Thickness: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 1
@@ -67,7 +71,9 @@ Material:
     - _ZTest: 2
     - _ZWrite: 1
     - _ZWriteControl: 0
+    - _range: 1.24
+    - _smooth: -0.81
     m_Colors:
-    - _Outline_Color: {r: 0.7236116, g: 0.9528302, b: 0.94842213, a: 0}
+    - _Outline_Color: {r: 0.7960785, g: 1, b: 0.9960785, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
