@@ -22740,6 +22740,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2581046646549625038, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 640
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581046646549625038, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 73
+      objectReference: {fileID: 0}
     - target: {fileID: 3134485952189210306, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Name
       value: Ui_InGame
@@ -22748,17 +22756,37 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4081843423797986489, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081843423797986489, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8431373
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081843423797986489, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_Color.g
+      value: 0.94117653
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081843423797986489, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_Color.r
+      value: 0.98823535
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081843423797986489, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: d422eaccf3ec0014e9ae8bc7172e4452, type: 2}
     - target: {fileID: 4534267182788588768, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Color.b
-      value: 0.08627451
+      value: 0.20000002
       objectReference: {fileID: 0}
     - target: {fileID: 4534267182788588768, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Color.g
-      value: 0.21960786
+      value: 0.41960788
       objectReference: {fileID: 0}
     - target: {fileID: 4534267182788588768, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Color.r
-      value: 0.98823535
+      value: 0.9921569
       objectReference: {fileID: 0}
     - target: {fileID: 4534267182788588768, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Material

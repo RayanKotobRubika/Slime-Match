@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Sprite
+  m_Name: Sprite_Menu
   m_Shader: {fileID: -6465566751694194690, guid: 2dd97f05bb820b749b1b8ae6a1a8c77f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -52,12 +52,12 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Rotate: 216
+    - _Rotate: 200
     m_Colors:
-    - _Color: {r: 0.7735849, g: 0.52910286, b: 0.52910286, a: 0}
-    - _Color2: {r: 0.8584906, g: 0.20652366, b: 0.20652366, a: 0}
-    - _Tiling: {r: 5, g: 5, b: 0, a: 0}
-    - _speed: {r: 1, g: 0, b: 0, a: 0}
+    - _Color: {r: 1, g: 1, b: 1, a: 0}
+    - _Color2: {r: 0.43137258, g: 0.31764707, b: 0.39607847, a: 1}
+    - _Tiling: {r: 2, g: 2, b: 0, a: 0}
+    - _speed: {r: 0.1, g: 0.05, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &8484359333586292556

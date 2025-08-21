@@ -3856,6 +3856,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 2428195583467005169, guid: a4746a77438de5a4287a7ac8813a78cd, type: 3}
+      propertyPath: m_Color.b
+      value: 0.49803925
+      objectReference: {fileID: 0}
+    - target: {fileID: 2428195583467005169, guid: a4746a77438de5a4287a7ac8813a78cd, type: 3}
+      propertyPath: m_Color.g
+      value: 0.4431373
+      objectReference: {fileID: 0}
+    - target: {fileID: 2428195583467005169, guid: a4746a77438de5a4287a7ac8813a78cd, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5019608
+      objectReference: {fileID: 0}
     - target: {fileID: 6548188705704740624, guid: a4746a77438de5a4287a7ac8813a78cd, type: 3}
       propertyPath: m_SizeDelta.x
       value: 525
@@ -4542,7 +4554,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2618917909328130756, guid: 171b126e16fa88f4c9db53463402049e, type: 3}
-      insertIndex: 1
+      insertIndex: 2
       addedObject: {fileID: 7569072009284763859}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2028356286745576093, guid: 171b126e16fa88f4c9db53463402049e, type: 3}
