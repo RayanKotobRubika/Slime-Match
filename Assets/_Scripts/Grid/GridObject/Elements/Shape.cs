@@ -55,7 +55,7 @@ public class Shape : GridObject
 
         if (_movementTimer == 0 && _targetDestinations.Count == 2)
         {
-            AnimationController.SetTrigger("Tr_Match");
+            AnimationController.SetTrigger("Tr_Jump");
             AnimationController.speed = _matchAnimationDuration / _moveDuration;
             _targetShape.AnimationController.SetTrigger("Tr_Match");
             _targetShape.AnimationController.speed = _matchAnimationDuration / _moveDuration;
