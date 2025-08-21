@@ -63,15 +63,14 @@ public class GameGrid : MonoBehaviour
                         GridObjects[x,y] = GenerateNull(pos);
                         break;
                     case GridObjectType.Shape:
-                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
+                        Instantiate(_gridData.TilePrefab, pos - _gridObjectOffset, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateShape(pos, GridObjectsData[x, y]);
                         break;
                     case GridObjectType.Wall:
-                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateWall(pos);
                         break;
                     case GridObjectType.Glass:
-                        Instantiate(_gridData.TilePrefab, pos, Quaternion.identity, _tilesParent.transform);
+                        Instantiate(_gridData.TilePrefab, pos - _gridObjectOffset, Quaternion.identity, _tilesParent.transform);
                         GridObjects[x,y] = GenerateGlass(pos, GridObjectsData[x, y]);
                         break;
                     default:
@@ -90,9 +89,10 @@ public class GameGrid : MonoBehaviour
 
     public Vector3 GetPosWithCoords(int x, int y)
     {
-        return new Vector3((0.5f - _gridData.Width * 0.5f + y) * (_tileSpacing + _tileScale), 
-            0, 
+        Vector3 pos = new Vector3((0.5f - _gridData.Width * 0.5f + y) * (_tileSpacing + _tileScale),
+            0,
             (_gridData.Height * 0.5f - 0.5f - x) * (_tileSpacing + _tileScale));
+        return pos + _gridObjectOffset;
     }
 
     private GridObject GenerateNull(Vector3 pos)
@@ -107,7 +107,7 @@ public class GameGrid : MonoBehaviour
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
         
         Shape shape = Instantiate(_gridData.AllowedShapes[data.AllowedShapesIndex], 
-            pos + _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
+            pos, Quaternion.identity, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
         shape.Color = shapeColor;
@@ -126,7 +126,7 @@ public class GameGrid : MonoBehaviour
     private Wall GenerateWall(Vector3 pos)
     {
         Wall wall = Instantiate(_gridData.WallPrefab, 
-            pos + _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
+            pos - _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
         wall.Type = GridObjectType.Wall;
         return wall;
     }
@@ -134,7 +134,7 @@ public class GameGrid : MonoBehaviour
     private Glass GenerateGlass(Vector3 pos, GridObjectData data)
     {
         Glass glass = Instantiate(_gridData.GlassPrefab, 
-            pos + _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
+            pos, Quaternion.identity, _gridObjectsParent.transform);
         
         glass.Type = GridObjectType.Glass;
         glass.Solidity = data.Solidity;
@@ -142,7 +142,7 @@ public class GameGrid : MonoBehaviour
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
         
         Shape shape = Instantiate(_gridData.AllowedShapes[data.AllowedShapesIndex], 
-            pos + _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
+            pos, Quaternion.identity, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
         shape.Color = shapeColor;

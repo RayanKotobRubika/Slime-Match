@@ -6,16 +6,25 @@ using UnityEngine;
 
 public class MatchManager : MonoBehaviour
 {
+    public static MatchManager Instance;
+    
     [SerializeField] private Camera _gridCamera;
     [SerializeField] private GameGrid _gameGrid;
     
     [SerializeField] private InputReader _input;
 
+    [SerializeField] private float _shapeTravelDuration;
+
     private Shape _selectedShape = null;
     private int _currentMatchPossibilities = 0;
     
     public MatchData LastMatchData { get; private set; }
-
+    
+    private void Awake()
+    {
+        InitializeSingleton();
+    }
+    
     private void Start()
     {
         LastMatchData = new MatchData();
@@ -29,6 +38,18 @@ public class MatchManager : MonoBehaviour
         _input.EnablePlayerActions();
         
         CheckGridPossibilities();
+    }
+
+    private void InitializeSingleton()
+    {
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        }
     }
 
     private void TrySelectShape()
@@ -321,9 +342,15 @@ public class MatchManager : MonoBehaviour
         
         LastMatchData.Shape1 = shape1;
         LastMatchData.Shape2 = shape2;
+
+        LastMatchData.TravelDuration = _shapeTravelDuration;
         
-        shape1.gameObject.SetActive(false);
-        shape2.gameObject.SetActive(false);
+        LastMatchData.GetPath();
+        
+        // shape1.gameObject.SetActive(false);
+        // shape2.gameObject.SetActive(false);
+        
+        shape1.MoveToMatch(LastMatchData);
         
         _selectedShape = null;
         
