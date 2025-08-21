@@ -288,7 +288,7 @@ MonoBehaviour:
   _gridCamera: {fileID: 1982482085}
   _gameGrid: {fileID: 156623712}
   _input: {fileID: 11400000, guid: e8c0426b5e6766740ab266a8006f1cdf, type: 2}
-  _shapeTravelDuration: 0.4
+  _shapeTravelDuration: 10
 --- !u!1 &899095949
 GameObject:
   m_ObjectHideFlags: 0

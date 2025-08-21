@@ -32,10 +32,12 @@ public class MatchData
     {
         Path = new List<Vector2Int>();
         Vector2Int lastPoint = new Vector2Int(Shape1.GridX, Shape1.GridY);
+        
+        Path.Add(lastPoint);
 
         if (Angle1 != Vector2Int.one * -1)
         {
-            Path.AddRange(GetLine(lastPoint ,Angle1, true, true));
+            Path.AddRange(GetLine(lastPoint ,Angle1, false, true));
             lastPoint = Angle1;
         }
 
@@ -46,9 +48,11 @@ public class MatchData
         }
         
         Path.AddRange(GetLine(lastPoint, new Vector2Int(Shape2.GridX, Shape2.GridY), false, true));
+        
+        Debug.Log(Path.Count);
     }
     
-    public List<Vector2Int> GetLine(Vector2Int a, Vector2Int b, bool includeA, bool includeB)
+    private List<Vector2Int> GetLine(Vector2Int a, Vector2Int b, bool includeA, bool includeB)
     {
         List<Vector2Int> line = new List<Vector2Int>();
 

@@ -72,6 +72,7 @@ public class Shape : GridObject
         }
         else
         {
+            Debug.Log("Removed :"+_targetDestinations[0]);
             _movementTimer = 0f;
             _targetDestinations.RemoveAt(0);
         }
@@ -88,6 +89,7 @@ public class Shape : GridObject
         
         _isMoving = true;
         _moveDuration = matchData.TravelDuration;
+        _movementTimer = 0f;
         AnimationController.speed = _moveAnimationDuration / _moveDuration;
         _targetShape = matchData.Shape2;
     }
