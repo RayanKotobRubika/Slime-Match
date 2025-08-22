@@ -28,6 +28,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 52734c6e40eeb974397212de6f36e3cb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Ice_Gel:
+        m_Texture: {fileID: 2800000, guid: 991e2bc39355dd74aa22369ff8b253ce, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _TextureGradient:
         m_Texture: {fileID: 2800000, guid: 50f72b92fbcd49a4cb7e177ebe1cf2a4, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -49,17 +53,18 @@ Material:
     - _DisolveAmount: 0
     - _Metalic: 0
     - _Normal: -0.05
-    - _Outline_Thickness: 0.061
+    - _Outline_Thickness: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Refraction: 0.06
     - _Smoothness: 0.5
+    - _dissolve: -2.13
     - _normal: 3
-    - _range: 1.59
-    - _smooth: -0.26
+    - _range: 1.73
+    - _smooth: -1.3
     m_Colors:
     - _Color: {r: 0.7971698, g: 1, b: 0.9946341, a: 1}
-    - _Color_Outline: {r: 0.7960785, g: 1, b: 0.9960785, a: 1}
+    - _Color_Outline: {r: 0.759434, g: 0.9633731, b: 1, a: 1}
     - _Speed: {r: 0, g: 0, b: 0, a: 0}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
     - _gradient: {r: 0.4292453, g: 0.73059225, b: 1, a: 1}
