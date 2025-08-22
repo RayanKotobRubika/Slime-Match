@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2830318933263677261}
   - component: {fileID: 5495727333423314357}
   - component: {fileID: 3542871771216108901}
+  - component: {fileID: 7282742273746767242}
   m_Layer: 0
   m_Name: P_Slime_Lune
   m_TagString: Untagged
@@ -69,9 +70,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
-  Color: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 0
+  Color: 6
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &7282742273746767242
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812189986058330845}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3681466293495841111
 GameObject:
   m_ObjectHideFlags: 0

@@ -4961,6 +4961,7 @@ GameObject:
   - component: {fileID: 1837377396113505873}
   - component: {fileID: 922114572368259942}
   - component: {fileID: 3626183336821472492}
+  - component: {fileID: 6967167095065593565}
   m_Layer: 0
   m_Name: P_Slime_Tele
   m_TagString: Untagged
@@ -5019,9 +5020,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
-  Color: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 0
+  Color: 5
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &6967167095065593565
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6132152018240090811}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6814419913469013837
 GameObject:
   m_ObjectHideFlags: 0

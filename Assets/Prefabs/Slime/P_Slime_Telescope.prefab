@@ -5047,6 +5047,7 @@ GameObject:
   - component: {fileID: 2257217375620282425}
   - component: {fileID: 8791987294711305203}
   - component: {fileID: 3033525039843557225}
+  - component: {fileID: 6325691706314311779}
   m_Layer: 0
   m_Name: P_Slime_Telescope
   m_TagString: Untagged
@@ -5105,6 +5106,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 0
   Color: 0
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &6325691706314311779
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8773578470447019279}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}

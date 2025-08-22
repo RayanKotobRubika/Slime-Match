@@ -5047,6 +5047,7 @@ GameObject:
   - component: {fileID: 6439328002159646672}
   - component: {fileID: 425867387868755816}
   - component: {fileID: 3004681203267965920}
+  - component: {fileID: 6497947410454234769}
   m_Layer: 0
   m_Name: P_Slime_Pomme
   m_TagString: Untagged
@@ -5108,5 +5109,28 @@ MonoBehaviour:
   GridX: 0
   GridY: 0
   CurrentGrid: {fileID: 0}
-  Type: 3
+  Type: 0
   Color: 0
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &6497947410454234769
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8498606448491789353}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
