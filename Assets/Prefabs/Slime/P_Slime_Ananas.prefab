@@ -5047,7 +5047,7 @@ GameObject:
   - component: {fileID: 4674067872155611939}
   - component: {fileID: 2837278975008694662}
   - component: {fileID: 1344514149183007870}
-  - component: {fileID: 9186963521335048901}
+  - component: {fileID: -8075224288592653302}
   m_Layer: 0
   m_Name: P_Slime_Ananas
   m_TagString: Untagged
@@ -5109,9 +5109,11 @@ MonoBehaviour:
   GridX: 0
   GridY: 0
   CurrentGrid: {fileID: 0}
-  Type: 3
-  Color: 0
---- !u!135 &9186963521335048901
+  Type: 0
+  Color: 5
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &-8075224288592653302
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5131,4 +5133,4 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.4
-  m_Center: {x: 0, y: 0.4, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}

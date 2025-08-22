@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 7543146555188480217}
   - component: {fileID: 3788884525507268074}
   - component: {fileID: -2672704317323434651}
+  - component: {fileID: -2131696971580849935}
   m_Layer: 0
   m_Name: P_Slime_Planete
   m_TagString: Untagged
@@ -155,9 +156,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4edd27d2d203cea4487d375ba51401f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
-  Color: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
+  Type: 0
+  Color: 4
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &-2131696971580849935
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6855303097674443551}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7711813425039293997
 GameObject:
   m_ObjectHideFlags: 0

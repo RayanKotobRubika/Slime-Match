@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7341853044629052943}
   - component: {fileID: 4352128184002073465}
   - component: {fileID: 6384689991659334936}
-  - component: {fileID: 6303245019495109861}
+  - component: {fileID: 2945182591566176728}
   m_Layer: 0
   m_Name: P_Slime_Cube5
   m_TagString: Untagged
@@ -73,11 +73,11 @@ MonoBehaviour:
   GridX: 0
   GridY: 0
   CurrentGrid: {fileID: 0}
-  Type: 3
-  Color: 0
+  Type: 0
+  Color: 1
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
---- !u!135 &6303245019495109861
+--- !u!135 &2945182591566176728
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

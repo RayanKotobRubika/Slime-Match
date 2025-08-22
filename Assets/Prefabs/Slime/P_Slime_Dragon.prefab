@@ -5047,6 +5047,7 @@ GameObject:
   - component: {fileID: 3412867420248474046}
   - component: {fileID: 46225687546635014}
   - component: {fileID: -5164637464902979595}
+  - component: {fileID: 7457280507372313136}
   m_Layer: 0
   m_Name: P_Slime_Dragon
   m_TagString: Untagged
@@ -5108,5 +5109,28 @@ MonoBehaviour:
   GridX: 0
   GridY: 0
   CurrentGrid: {fileID: 0}
-  Type: 3
-  Color: 0
+  Type: 0
+  Color: 3
+  _moveAnimationDuration: 2
+  _matchAnimationDuration: 1
+--- !u!135 &7457280507372313136
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8916171136511788258}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
