@@ -37,8 +37,8 @@ public class GameGrid : MonoBehaviour
 
     private void CopyGridData()
     {
-        GridObjectsData = new GridObjectData[_gridData.Width, _gridData.Height];
-        GridObjects = new GridObject[_gridData.Width, _gridData.Height];
+        GridObjectsData = new GridObjectData[_gridData.Height, _gridData.Width];
+        GridObjects = new GridObject[_gridData.Height, _gridData.Width];
 
         for (int x = 0; x < _gridData.Height; x++)
         {

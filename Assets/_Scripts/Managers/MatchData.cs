@@ -48,8 +48,6 @@ public class MatchData
         }
         
         Path.AddRange(GetLine(lastPoint, new Vector2Int(Shape2.GridX, Shape2.GridY), false, true));
-        
-        Debug.Log(Path.Count);
     }
     
     private List<Vector2Int> GetLine(Vector2Int a, Vector2Int b, bool includeA, bool includeB)

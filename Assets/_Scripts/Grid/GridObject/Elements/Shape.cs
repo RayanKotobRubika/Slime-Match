@@ -72,7 +72,6 @@ public class Shape : GridObject
         }
         else
         {
-            Debug.Log("Removed :"+_targetDestinations[0]);
             _movementTimer = 0f;
             _targetDestinations.RemoveAt(0);
         }
