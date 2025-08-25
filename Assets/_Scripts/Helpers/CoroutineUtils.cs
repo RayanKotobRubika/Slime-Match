@@ -5,6 +5,8 @@ public static class CoroutineUtils
 {
     public static IEnumerator BouncyScale(Transform target, float scaleFactor, float duration, bool playSound)
     {
+        if (playSound) AudioManager.Instance.PlaySFX("Pop1");
+        
         Vector3 originalScale = target.localScale;
         Vector3 targetScale = originalScale * scaleFactor;
         float halfDuration = duration / 2f;
@@ -56,7 +58,7 @@ public static class CoroutineUtils
         {
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / duration;
-            t = t * t * (3f - 2f * t);
+            t = t * t * (3f - 2f * t); // Smoothstep easing (ease in-out)
             rectTransform.anchoredPosition = Vector2.Lerp(startPos, endPos, t);
             yield return null;
         }
@@ -169,7 +171,7 @@ public static class CoroutineUtils
             while (elapsedTime < moveDuration)
             {
                 elapsedTime += Time.deltaTime;
-                float t = Mathf.SmoothStep(0, 1, elapsedTime / moveDuration); 
+                float t = Mathf.SmoothStep(0, 1, elapsedTime / moveDuration); // Ease in-out
                 target.anchoredPosition = Vector2.Lerp(startPosition, endPosition, t);
                 yield return null;
             }

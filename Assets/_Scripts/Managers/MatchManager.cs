@@ -181,7 +181,7 @@ public class MatchManager : MonoBehaviour
             freeCells.Insert(0, new Vector2Int(shape.GridX, y));
         }
         
-        for (int y = shape.GridY + 1; y < _gameGrid.GridObjects.GetLength(0); y++)
+        for (int y = shape.GridY + 1; y < _gameGrid.GridObjects.GetLength(1); y++)
         {
             if (_gameGrid.GridObjects[shape.GridX, y] != null && _gameGrid.GridObjects[shape.GridX, y].Type != GridObjectType.Null) break;
                 
@@ -278,7 +278,7 @@ public class MatchManager : MonoBehaviour
         int minX = Math.Min(shape1.GridX, shape2.GridX);
         int maxX = Math.Max(shape1.GridX, shape2.GridX);
 
-        for (int x = 0; x < _gameGrid.GridObjects.GetLength(1); x++)
+        for (int x = 0; x < _gameGrid.GridObjects.GetLength(0); x++)
         {
             if (x >= minX && x <= maxX) continue;
             
@@ -296,7 +296,7 @@ public class MatchManager : MonoBehaviour
         int minY = Math.Min(shape1.GridY, shape2.GridY);
         int maxY = Math.Max(shape1.GridY, shape2.GridY);
 
-        for (int y = 0; y < _gameGrid.GridObjects.GetLength(0); y++)
+        for (int y = 0; y < _gameGrid.GridObjects.GetLength(1); y++)
         {
             if (y >= minY && y <= maxY) continue;
             
@@ -331,9 +331,6 @@ public class MatchManager : MonoBehaviour
     
     private void MatchShapes(Shape shape1, Shape shape2)
     {
-        Debug.Log(LastMatchData.Angle1);
-        Debug.Log(LastMatchData.Angle2);
-
         BreakAdjacentGlass(shape1, shape2);
         _gameGrid.CheckForBrokenGlass();
         
@@ -386,8 +383,6 @@ public class MatchManager : MonoBehaviour
 
     private void CheckGridPossibilities()
     {
-        Debug.Log("Checking...");
-        
         Dictionary<ShapeColor, List<Shape>> shapeColorsDictionary = new Dictionary<ShapeColor, List<Shape>>();
 
         foreach (ShapeColor color in Enum.GetValues(typeof(ShapeColor)))
@@ -397,9 +392,9 @@ public class MatchManager : MonoBehaviour
 
         bool isShapeRemaining = false;
         
-        for (int x = 0; x < _gameGrid.GridObjects.GetLength(1); x++)
+        for (int x = 0; x < _gameGrid.GridObjects.GetLength(0); x++)
         {
-            for (int y = 0; y < _gameGrid.GridObjects.GetLength(0); y++)
+            for (int y = 0; y < _gameGrid.GridObjects.GetLength(1); y++)
             {
                 if (_gameGrid.GridObjects[x, y] == null) continue;
                 
@@ -426,7 +421,6 @@ public class MatchManager : MonoBehaviour
                     )
             );
 
-        Debug.Log(_currentMatchPossibilities);
         if (_currentMatchPossibilities == 0) _gameGrid.ShuffleGrid();
         else return;
         

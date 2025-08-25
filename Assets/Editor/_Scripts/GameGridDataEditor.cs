@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
-// ReSharper disable All
-
 
 [CustomEditor(typeof(GameGridData))]
 public class GameGridDataEditor : Editor
