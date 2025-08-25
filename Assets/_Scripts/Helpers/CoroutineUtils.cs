@@ -5,6 +5,8 @@ public static class CoroutineUtils
 {
     public static IEnumerator BouncyScale(Transform target, float scaleFactor, float duration, bool playSound)
     {
+        if (playSound) AudioManager.Instance.PlaySFX("Pop1");
+        
         Vector3 originalScale = target.localScale;
         Vector3 targetScale = originalScale * scaleFactor;
         float halfDuration = duration / 2f;
@@ -17,8 +19,6 @@ public static class CoroutineUtils
             yield return null;
         }
         target.localScale = targetScale;
-        
-        if (playSound) AudioManager.Instance.PlaySFX("Pop1");
 
         elapsed = 0f;
         while (elapsed < halfDuration)
