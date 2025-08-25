@@ -56,15 +56,15 @@ Material:
     - _Outline_Thickness: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Refraction: 0.62
+    - _Refraction: 0.15
     - _Smoothness: 0.5
-    - _dissolve: -0.25
+    - _dissolve: -1
     - _normal: 3
     - _range: 1.5
     - _scale: 13
     - _smooth: -0.07
     m_Colors:
-    - _Color: {r: 0.7971698, g: 1, b: 0.9946341, a: 1}
+    - _Color: {r: 1, g: 0.9068851, b: 0.79607844, a: 1}
     - _Color_Outline: {r: 0.759434, g: 0.9633731, b: 1, a: 1}
     - _Speed: {r: 0, g: 0, b: 0, a: 0}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
