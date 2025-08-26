@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.305
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_LocalRotation.w
@@ -78,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a4063aa7dcb682e4184db48648325142, type: 2}
     - target: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_Name
-      value: P_Glace
+      value: P_Gel
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 240b10a2dc35c694fae71e85481fe289, type: 3}
       propertyPath: m_Layer
@@ -109,8 +109,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed37a8cabb77e1f4190dd0f0945b8f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridX: 0
-  gridY: 0
+  GridX: 0
+  GridY: 0
+  CurrentGrid: {fileID: 0}
   Type: 3
   Solidity: 1
   InnerShape: {fileID: 0}
