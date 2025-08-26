@@ -28,6 +28,6 @@ public class BouncyButton : MonoBehaviour
             StopCoroutine(_scaleCoroutine);
             transform.localScale = _originalScale;
         }
-        _scaleCoroutine = StartCoroutine(CoroutineUtils.BouncyScale(transform, 1.2f, 0.3f, true));
+        _scaleCoroutine = StartCoroutine(CoroutineUtils.BouncyScale(transform, _bScaleFactor, _bDuration, true));
     }
 }

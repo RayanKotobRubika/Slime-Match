@@ -22,8 +22,9 @@ public class GameGrid : MonoBehaviour
     [SerializeField] private GameObject _tilesParent;
     [SerializeField] private float _tileScale;
     [SerializeField] private float _tileSpacing;
-    
-    [Header("Grid Objects Layout")]
+
+    [Header("Grid Objects Layout")] 
+    [SerializeField] private GridObject _nullObjectPrefab;
     [SerializeField] private GameObject _gridObjectsParent;
     [SerializeField] private GameObject _nullObjectsParent;
     [SerializeField] private Vector3 _gridObjectOffset;
@@ -97,7 +98,7 @@ public class GameGrid : MonoBehaviour
 
     private GridObject GenerateNull(Vector3 pos)
     {
-        GridObject gridObject = Instantiate(new GameObject("Null"), pos, Quaternion.identity, _nullObjectsParent.transform).AddComponent<GridObject>();
+        GridObject gridObject = Instantiate(_nullObjectPrefab, pos, Quaternion.identity, _nullObjectsParent.transform);
         gridObject.Type = GridObjectType.Null;
         return gridObject;
     }

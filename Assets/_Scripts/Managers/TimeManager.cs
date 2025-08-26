@@ -8,7 +8,7 @@ public class TimeManager : MonoBehaviour
     [field:SerializeField] public float LevelTime { get; private set; }
     public float LevelTimer { get; private set; }
 
-    [SerializeField] private Slider _timeBar;
+    [SerializeField] private Image _timeBar;
 
     private bool _stopTimer = false;
     
@@ -41,7 +41,7 @@ public class TimeManager : MonoBehaviour
         if (LevelTimer <= 0) return;
         
         LevelTimer -= Time.deltaTime;
-        _timeBar.value = LevelTimer / LevelTime;
+        _timeBar.fillAmount = LevelTimer / LevelTime;
 
         if (LevelTimer <= 0)
         {
@@ -52,7 +52,7 @@ public class TimeManager : MonoBehaviour
     public void StartTimer()
     {
         LevelTimer = LevelTime;
-        _timeBar.value = 1;
+        _timeBar.fillAmount = 1;
     }
 
     public void StopTimer()
