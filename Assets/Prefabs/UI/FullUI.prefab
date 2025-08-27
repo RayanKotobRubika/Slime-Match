@@ -769,6 +769,11 @@ MonoBehaviour:
   _playPanel: {fileID: 1797741632619472787}
   _collectionPanel: {fileID: 5582409539009917051}
   _panelSize: 1080
+  _slideDuration: 0.2
+  _waves:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1662589579281083307
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,7 +1361,7 @@ GameObject:
   - component: {fileID: 1045384210432224835}
   - component: {fileID: 5738096210998834934}
   - component: {fileID: 2738869861983905365}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3685,6 +3690,18 @@ PrefabInstance:
     - target: {fileID: 54220001066620291, guid: 5edeb02f416e6514dbee31bca93ea47e, type: 3}
       propertyPath: m_Name
       value: UI_Icone_Coeur
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339526417746684619, guid: 5edeb02f416e6514dbee31bca93ea47e, type: 3}
+      propertyPath: m_Color.b
+      value: 0.64705884
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339526417746684619, guid: 5edeb02f416e6514dbee31bca93ea47e, type: 3}
+      propertyPath: m_Color.g
+      value: 0.60784316
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339526417746684619, guid: 5edeb02f416e6514dbee31bca93ea47e, type: 3}
+      propertyPath: m_Color.r
+      value: 0.6509804
       objectReference: {fileID: 0}
     - target: {fileID: 7825756531712105673, guid: 5edeb02f416e6514dbee31bca93ea47e, type: 3}
       propertyPath: m_Pivot.x

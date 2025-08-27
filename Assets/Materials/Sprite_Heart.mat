@@ -55,7 +55,7 @@ Material:
     - _Rotate: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 0}
-    - _Color2: {r: 0.6698113, g: 0.57818615, b: 0.6526316, a: 1}
+    - _Color2: {r: 0.6156863, g: 0.57254905, b: 0.6156863, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
     - _speed: {r: -0.1, g: -0.05, b: 0, a: 0}
   m_BuildTextureStacks: []
