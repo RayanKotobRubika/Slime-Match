@@ -751,6 +751,10 @@ PrefabInstance:
       propertyPath: m_Colors.m_HighlightedColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3516524559351569359, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4041848800585225715, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
       propertyPath: m_Colors.m_PressedColor.b
       value: 1
@@ -806,6 +810,18 @@ PrefabInstance:
     - target: {fileID: 6236206611489952868, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: _iconScaleFactor
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: _waves.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: _upMovementDistance
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
