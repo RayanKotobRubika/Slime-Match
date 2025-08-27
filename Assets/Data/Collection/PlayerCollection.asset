@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e0df3502c2ce9245906d0ba58b25add, type: 3}
+  m_Name: PlayerCollection
+  m_EditorClassIdentifier: 
+  ShapeColors: 00000000010000000200000003000000040000000500000006000000
+  Shapes:
+  - {fileID: -1638074368778315448, guid: 48bef73be6192ba408a0db46b757259d, type: 3}
+  - {fileID: 3765089772763148299, guid: 3cda568a21046d648a22b9c5a2ad9e81, type: 3}
+  - {fileID: -8043023810692253311, guid: 1acdb26f7e3acb544b61382da2479926, type: 3}
+  - {fileID: -6576670929960635854, guid: d55f7e263a8e9ee4db7d73b89d6cb2d7, type: 3}
+  - {fileID: -821682940134993557, guid: 0356e3db63688c64383856666cdaf39f, type: 3}
+  - {fileID: 1344514149183007870, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
+  - {fileID: -6750286831990557811, guid: 70b973ac2af9606439a66152c534157e, type: 3}
