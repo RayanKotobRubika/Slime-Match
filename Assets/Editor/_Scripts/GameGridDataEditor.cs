@@ -111,14 +111,14 @@ public class GameGridDataEditor : Editor
                 DrawButton(gridObjectData, Color.grey, "", buttonSize, i, j);
                 break;
             case GridObjectType.Shape:
-                DrawButton(gridObjectData, GetButtonColor(gridObjectData), GetButtonTextIndex(gridObjectData), buttonSize, i, j);
+                DrawButton(gridObjectData, GetButtonColor(gridObjectData), "", buttonSize, i, j);
                 break;
             case GridObjectType.Wall:
                 DrawButton(gridObjectData, Color.black, "W", buttonSize, i, j);
                 break;
             case GridObjectType.Glass:
                 DrawButton(gridObjectData, GetButtonColor(gridObjectData), 
-                    $"{GetButtonTextIndex(gridObjectData)}G{GetButtonSolidity(gridObjectData)}", buttonSize, i, j);
+                    $"{GetButtonSolidity(gridObjectData)}", buttonSize, i, j);
                 break;
         }
     }
@@ -149,36 +149,33 @@ public class GameGridDataEditor : Editor
 
         Event e = Event.current;
 
-        if (e.type == EventType.MouseUp && rect.Contains(e.mousePosition))
+        if (e.type != EventType.MouseUp || !rect.Contains(e.mousePosition)) return;
+
+        switch (e.button)
         {
             // Change Color (If Possible)
-            if (e.button == 0 && e.shift)
+            case 0 when e.shift:
             {
                 if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
                     buttonData.AllowedShapeColorsIndex = (buttonData.AllowedShapeColorsIndex + 1) % _data.AllowedShapeColors.Count;
-            }
-            // Change Shape (If Possible)
-            else if (e.button == 0 && e.alt)
-            {
-                if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
-                    buttonData.AllowedShapesIndex = (buttonData.AllowedShapesIndex + 1) % _data.AllowedShapes.Count;
+                break;
             }
             // Change Solidity (If Possible)
-            else if (e.button == 0 && e.control)
+            case 0 when e.control:
             {
                 if ((buttonData.Type == GridObjectType.Shape || buttonData.Type == GridObjectType.Glass))
                     buttonData.Solidity = (buttonData.Solidity % 4) + 1;
+                break;
             }
             // Change Type
-            else if (e.button == 0)
-            {
+            case 0:
                 buttonData.Type = (GridObjectType)(((int)buttonData.Type + 1) % Enum.GetValues(typeof(GridObjectType)).Length);
-            }
-            
-            _gridObjectsData[i * _data.Width + j] = new GridObjectData(buttonData);
-            
-            e.Use();
+                break;
         }
+            
+        _gridObjectsData[i * _data.Width + j] = new GridObjectData(buttonData);
+            
+        e.Use();
     }
 
     private Color GetButtonColor(GridObjectData buttonData)
@@ -186,7 +183,5 @@ public class GameGridDataEditor : Editor
         return _data.ColorMap == null ? Color.white : _data.ColorMap.GetColor(_data.AllowedShapeColors[buttonData.AllowedShapeColorsIndex]);
     }
     
-
-    private string GetButtonTextIndex(GridObjectData buttonData) => buttonData.AllowedShapesIndex.ToString();
     private string GetButtonSolidity(GridObjectData buttonData) => buttonData.Solidity.ToString();
 }

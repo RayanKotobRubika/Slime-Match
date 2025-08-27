@@ -155,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gridData: {fileID: 11400000, guid: f4cbf4690a32f1945968047492247729, type: 2}
   _shapeColorData: {fileID: 11400000, guid: 95d82b205c3994941b683fdde6e1abe7, type: 2}
+  _playerCollection: {fileID: 11400000, guid: e0a0ce79e91e6ba48874a073dc7661b8, type: 2}
   _gridXRot: -85
   _gridOffset: {x: 0, y: -0.5, z: 0}
   _tilesParent: {fileID: 899095949}
@@ -681,7 +682,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <LevelTime>k__BackingField: 60
-  _timeBar: {fileID: 0}
+  _timeBar: {fileID: 1935388727}
+--- !u!114 &1935388727 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4534267182788588768, guid: f9b7cec7e3edd8545a77ffb33f58abac, type: 3}
+  m_PrefabInstance: {fileID: 1586641354}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1982482082
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,7 @@ public class GameGrid : MonoBehaviour
     [Header("Data")]
     [SerializeField] private GameGridData _gridData;
     [SerializeField] private ShapeColorData _shapeColorData;
+    [SerializeField] private PlayerCollection _playerCollection;
     
     public GridObjectData[,] GridObjectsData { get; private set; }
     
@@ -107,19 +108,10 @@ public class GameGrid : MonoBehaviour
     {
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
         
-        Shape shape = Instantiate(_gridData.AllowedShapes[data.AllowedShapesIndex], 
+        Shape shape = Instantiate(_playerCollection.GetShape(shapeColor), 
             pos, Quaternion.identity, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
-        shape.Color = shapeColor;
-        
-        MeshRenderer shapeMeshRenderer = shape.GetComponentInChildren<MeshRenderer>();
-        
-        if (shapeMeshRenderer == null) return shape;
-        
-        Material[] mats = shapeMeshRenderer.materials;
-        mats[0] = _gridData.ColorMap.GetMaterial(shapeColor);
-        shapeMeshRenderer.materials = mats;
 
         return shape;
     }
@@ -142,20 +134,10 @@ public class GameGrid : MonoBehaviour
         
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
         
-        Shape shape = Instantiate(_gridData.AllowedShapes[data.AllowedShapesIndex], 
+        Shape shape = Instantiate(_playerCollection.GetShape(shapeColor), 
             pos, Quaternion.identity, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
-        shape.Color = shapeColor;
-        
-        MeshRenderer shapeMeshRenderer = shape.GetComponentInChildren<MeshRenderer>();
-        
-        if (shapeMeshRenderer != null)
-        {
-            Material[] mats = shapeMeshRenderer.materials;
-            mats[0] = _gridData.ColorMap.GetMaterial(shapeColor);
-            shapeMeshRenderer.materials = mats;
-        }
         
         glass.InnerShape = shape;
 
@@ -175,8 +157,8 @@ public class GameGrid : MonoBehaviour
                 if (glass.Solidity > 0) continue;
                 
                 Shape shape = glass.InnerShape;
-                shape.GridX = x;
-                shape.GridY = y;
+                shape.GridX = glass.GridX;
+                shape.GridY = glass.GridY;
                 GridObjects[x, y] = shape;
                 
                 Destroy(glass.gameObject);
