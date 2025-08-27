@@ -3306,10 +3306,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 959334307}
     m_Modifications:
-    - target: {fileID: 624951932408070788, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 762
-      objectReference: {fileID: 0}
     - target: {fileID: 1186444602686859218, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3390,29 +3386,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2020847835991980198, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 762
-      objectReference: {fileID: 0}
     - target: {fileID: 3134485952189210306, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
       propertyPath: m_Name
       value: Ui_InGame
-      objectReference: {fileID: 0}
-    - target: {fileID: 3134485952189210306, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3936548313761838122, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 472
-      objectReference: {fileID: 0}
-    - target: {fileID: 4534267182788588768, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_FillAmount
-      value: 0.583
-      objectReference: {fileID: 0}
-    - target: {fileID: 7718726263741510047, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 697
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
