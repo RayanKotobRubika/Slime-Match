@@ -425,8 +425,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 53857861807544001, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 53857861807544001, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1549055651607496245, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2130202696298509154, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -436,6 +444,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -350
       objectReference: {fileID: 0}
+    - target: {fileID: 2284830666152183760, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2809247689410983094, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 2018106263}
     - target: {fileID: 2850920341020555182, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -533,16 +549,36 @@ PrefabInstance:
       value: -528
       objectReference: {fileID: 0}
     - target: {fileID: 4223598837902743287, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223598837902743287, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5003014935825240162, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5092498104461855195, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_Name
       value: Background_MAinMenu
       objectReference: {fileID: 0}
     - target: {fileID: 5092498104461855195, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
-      propertyPath: m_IsActive
+      propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5092498104461855195, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5474799331279793891, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5690345453607019406, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5690345453607019406, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_IsActive
@@ -552,9 +588,25 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6764518869458734698, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7140763931271530057, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7140763931271530057, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7700387648241370910, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7833161844595026189, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7833161844595026189, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_IsActive
