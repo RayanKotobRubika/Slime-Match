@@ -3390,6 +3390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ui_InGame
       objectReference: {fileID: 0}
+    - target: {fileID: 3134485952189210306, guid: e57e6f7f849fdb8458dd8b4024f895f9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
