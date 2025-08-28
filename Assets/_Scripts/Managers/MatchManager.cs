@@ -344,9 +344,6 @@ public class MatchManager : MonoBehaviour
         
         LastMatchData.GetPath();
         
-        // shape1.gameObject.SetActive(false);
-        // shape2.gameObject.SetActive(false);
-        
         shape1.MoveToMatch(LastMatchData);
         
         _selectedShape = null;
@@ -425,5 +422,42 @@ public class MatchManager : MonoBehaviour
         else return;
         
         CheckGridPossibilities();
+    }
+    
+    public void MatchFirstFoundPair()
+    {
+        Dictionary<ShapeColor, List<Shape>> shapeColorsDictionary = new Dictionary<ShapeColor, List<Shape>>();
+
+        foreach (ShapeColor color in Enum.GetValues(typeof(ShapeColor)))
+        {
+            shapeColorsDictionary[color] = new List<Shape>();
+        }
+
+        for (int x = 0; x < _gameGrid.GridObjects.GetLength(0); x++)
+        {
+            for (int y = 0; y < _gameGrid.GridObjects.GetLength(1); y++)
+            {
+                if (_gameGrid.GridObjects[x, y] == null) continue;
+                if (!_gameGrid.GridObjects[x, y].gameObject.TryGetComponent<Shape>(out Shape shape)) continue;
+
+                shapeColorsDictionary[shape.Color].Add(shape);
+            }
+        }
+
+        foreach (List<Shape> shapeList in shapeColorsDictionary.Values)
+        {
+            for (int i = 0; i < shapeList.Count; i++)
+            {
+                for (int j = i + 1; j < shapeList.Count; j++)
+                {
+                    LastMatchData = new MatchData();
+                    
+                    if (!CheckMatchPossibility(shapeList[i], shapeList[j])) continue;
+                    
+                    MatchShapes(shapeList[i], shapeList[j]);
+                    return;
+                }
+            }
+        }
     }
 }
