@@ -357,28 +357,28 @@ public class MatchManager : MonoBehaviour
     private void BreakAdjacentGlass(Shape shape1, Shape shape2)
     {
         if (_gameGrid.GridObjects[shape1.GridX + 1, shape1.GridY] != null)
-            if (_gameGrid.GridObjects[shape1.GridX + 1, shape1.GridY].TryGetComponent<Glass>(out Glass rightGlass1)) rightGlass1.BreakGlass();
+            if (_gameGrid.GridObjects[shape1.GridX + 1, shape1.GridY].TryGetComponent<Glass>(out Glass rightGlass1)) rightGlass1.HitGlass();
         
         if (_gameGrid.GridObjects[shape1.GridX - 1, shape1.GridY] != null)
-            if (_gameGrid.GridObjects[shape1.GridX - 1, shape1.GridY].TryGetComponent<Glass>(out Glass leftGlass1)) leftGlass1.BreakGlass();
+            if (_gameGrid.GridObjects[shape1.GridX - 1, shape1.GridY].TryGetComponent<Glass>(out Glass leftGlass1)) leftGlass1.HitGlass();
         
         if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY + 1] != null)
-            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass1)) bottomGlass1.BreakGlass();
+            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass1)) bottomGlass1.HitGlass();
         
         if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY - 1] != null)
-            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY - 1].TryGetComponent<Glass>(out Glass topGlass1)) topGlass1.BreakGlass();
+            if (_gameGrid.GridObjects[shape1.GridX, shape1.GridY - 1].TryGetComponent<Glass>(out Glass topGlass1)) topGlass1.HitGlass();
         
         if (_gameGrid.GridObjects[shape2.GridX + 1, shape2.GridY] != null)
-            if (_gameGrid.GridObjects[shape2.GridX + 1, shape2.GridY].TryGetComponent<Glass>(out Glass rightGlass2)) rightGlass2.BreakGlass();
+            if (_gameGrid.GridObjects[shape2.GridX + 1, shape2.GridY].TryGetComponent<Glass>(out Glass rightGlass2)) rightGlass2.HitGlass();
         
         if (_gameGrid.GridObjects[shape2.GridX - 1, shape2.GridY] != null)
-            if (_gameGrid.GridObjects[shape2.GridX - 1, shape2.GridY].TryGetComponent<Glass>(out Glass leftGlass2)) leftGlass2.BreakGlass();
+            if (_gameGrid.GridObjects[shape2.GridX - 1, shape2.GridY].TryGetComponent<Glass>(out Glass leftGlass2)) leftGlass2.HitGlass();
         
         if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY + 1] != null)
-            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass2)) bottomGlass2.BreakGlass();
+            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY + 1].TryGetComponent<Glass>(out Glass bottomGlass2)) bottomGlass2.HitGlass();
         
         if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY - 1] != null)
-            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY - 1].TryGetComponent<Glass>(out Glass topGlass2)) topGlass2.BreakGlass();
+            if (_gameGrid.GridObjects[shape2.GridX, shape2.GridY - 1].TryGetComponent<Glass>(out Glass topGlass2)) topGlass2.HitGlass();
     }
 
     private void CheckGridPossibilities()

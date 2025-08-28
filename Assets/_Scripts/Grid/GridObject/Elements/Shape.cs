@@ -10,35 +10,12 @@ public class Shape : GridObject
 
     [SerializeField] private float _moveAnimationDuration = 2f;
     [SerializeField] private float _matchAnimationDuration = 1f;
+    [SerializeField] private ParticleSystem _matchVFX;
     
     private float _moveDuration;
     private bool _isMoving = false;
     private float _movementTimer = 0f;
     private Shape _targetShape;
-
-    // public void MoveToMatch(MatchData matchData)
-    // {
-    //     GetComponent<Collider>().enabled = false;
-    //     
-    //     Vector2Int lastAngle = new Vector2Int(GridX, GridY);
-    //     
-    //     if (matchData.Angle1 != Vector2.one * -1)
-    //     {
-    //         _targetDestinations.Add(CurrentGrid.GetPosWithCoords(matchData.Angle1.x, matchData.Angle1.y));
-    //         lastAngle = new Vector2Int(matchData.Angle1.x, matchData.Angle1.y);
-    //     }
-    //
-    //     if (matchData.Angle2 != Vector2.one * -1)
-    //     {
-    //         Vector2Int angle2Coords = new Vector2Int(matchData.Angle2.x, matchData.Angle2.y);
-    //         lastAngle = new Vector2Int(matchData.Angle2.x, matchData.Angle2.y);
-    //     }
-    //     
-    //     Vector2Int lastCellCoords = GetCellBefore(lastAngle, new Vector2Int(matchData.Shape2.GridX, matchData.Shape2.GridY));
-    //     
-    //     if (lastCellCoords != lastAngle)
-    //         _targetDestinations.Add(CurrentGrid.GetPosWithCoords(lastCellCoords.x, lastCellCoords.y));
-    // }
 
     private void Update()
     {
@@ -68,6 +45,9 @@ public class Shape : GridObject
             Vector3 direction = (_targetDestinations[1] - _targetDestinations[0]).normalized;
             Quaternion targetRot = Quaternion.LookRotation(direction, Vector3.up);
             transform.localRotation = targetRot;
+            Vector3 shapeVector = transform.localPosition - _targetShape.transform.localPosition;
+            Quaternion targetShapeTargetRot = Quaternion.LookRotation(shapeVector, Vector3.up);
+            _targetShape.transform.localRotation = targetShapeTargetRot;
             transform.localPosition = Vector3.Lerp(_targetDestinations[0], _targetDestinations[1], t);
         }
         else

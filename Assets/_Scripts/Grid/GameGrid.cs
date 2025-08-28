@@ -107,9 +107,10 @@ public class GameGrid : MonoBehaviour
     private Shape GenerateShape(Vector3 pos, GridObjectData data)
     {
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
+        Shape currentShape = _playerCollection.GetShape(shapeColor);
         
-        Shape shape = Instantiate(_playerCollection.GetShape(shapeColor), 
-            pos, Quaternion.identity, _gridObjectsParent.transform);
+        Shape shape = Instantiate(currentShape, 
+            pos, currentShape.transform.rotation, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
 
@@ -127,15 +128,16 @@ public class GameGrid : MonoBehaviour
     private Glass GenerateGlass(Vector3 pos, GridObjectData data)
     {
         Glass glass = Instantiate(_gridData.GlassPrefab, 
-            pos, Quaternion.identity, _gridObjectsParent.transform);
+            pos - Vector3.up * 0.25f, Quaternion.identity, _gridObjectsParent.transform);
         
         glass.Type = GridObjectType.Glass;
         glass.Solidity = data.Solidity;
         
         ShapeColor shapeColor = _gridData.AllowedShapeColors[data.AllowedShapeColorsIndex];
+        Shape currentShape = _playerCollection.GetShape(shapeColor);
         
-        Shape shape = Instantiate(_playerCollection.GetShape(shapeColor), 
-            pos, Quaternion.identity, _gridObjectsParent.transform);
+        Shape shape = Instantiate(currentShape, 
+            pos, currentShape.transform.rotation, _gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
         
@@ -156,10 +158,7 @@ public class GameGrid : MonoBehaviour
 
                 if (glass.Solidity > 0) continue;
                 
-                Shape shape = glass.InnerShape;
-                shape.GridX = glass.GridX;
-                shape.GridY = glass.GridY;
-                GridObjects[x, y] = shape;
+                GridObjects[x, y] = glass.BreakGlass();
                 
                 Destroy(glass.gameObject);
             }

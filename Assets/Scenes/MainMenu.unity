@@ -119,6 +119,24 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &50934507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5690345453607019406, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+  m_PrefabInstance: {fileID: 1610954811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &50934511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50934507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268442b18eed4f94bb3ae9894f76d00e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _movementDistance: 450
 --- !u!1 &211142600
 GameObject:
   m_ObjectHideFlags: 0
@@ -309,6 +327,42 @@ Transform:
   - {fileID: 608251578}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &827672079 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4223598837902743287, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+  m_PrefabInstance: {fileID: 1610954811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &827672083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827672079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268442b18eed4f94bb3ae9894f76d00e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _movementDistance: 250
+--- !u!1 &1229439996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 53857861807544001, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+  m_PrefabInstance: {fileID: 1610954811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1229440000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229439996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268442b18eed4f94bb3ae9894f76d00e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _movementDistance: 650
 --- !u!1 &1371419895
 GameObject:
   m_ObjectHideFlags: 0
@@ -440,7 +494,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4223598837902743287, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 827672083}
+    - targetCorrespondingSourceObject: {fileID: 5690345453607019406, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 50934511}
+    - targetCorrespondingSourceObject: {fileID: 53857861807544001, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1229440000}
   m_SourcePrefab: {fileID: 100100000, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
 --- !u!1 &2018106261
 GameObject:
@@ -639,6 +702,22 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: _waves.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: '_waves.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1229440000}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: '_waves.Array.data[1]'
+      value: 
+      objectReference: {fileID: 50934511}
+    - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: '_waves.Array.data[2]'
+      value: 
+      objectReference: {fileID: 827672083}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
