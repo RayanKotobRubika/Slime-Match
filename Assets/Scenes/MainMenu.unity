@@ -702,6 +702,10 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8554983401640333629, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9017428308710033216, guid: 1696a232814ac60419aa3ce489abcf3a, type: 3}
       propertyPath: _waves.Array.size
       value: 3
