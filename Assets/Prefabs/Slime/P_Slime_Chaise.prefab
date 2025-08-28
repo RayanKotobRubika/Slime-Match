@@ -79,7 +79,7 @@ TrailRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Time: 0.3
+  m_Time: 2
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
@@ -5056,6 +5056,7 @@ MonoBehaviour:
   Color: 0
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
+  _matchVFX: {fileID: 0}
 --- !u!1 &8838647535626518553
 GameObject:
   m_ObjectHideFlags: 0
@@ -5133,6 +5134,7 @@ MonoBehaviour:
   Color: 4
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
+  _matchVFX: {fileID: 0}
 --- !u!135 &2910185382842474623
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -77,6 +77,7 @@ MonoBehaviour:
   Color: 1
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
+  _matchVFX: {fileID: 0}
 --- !u!135 &2945182591566176728
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -177,7 +178,7 @@ TrailRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Time: 0.3
+  m_Time: 2
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
