@@ -5027,6 +5027,8 @@ MonoBehaviour:
   Color: 2
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
+  _matchVFX: {fileID: 5566511164542443739, guid: 8593a0ec4ea02b340a2f91fe23be8017, type: 3}
+  _particleOffset: {x: 0, y: 0, z: 0}
 --- !u!135 &828807928979961142
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5154,3 +5156,5 @@ MonoBehaviour:
   Color: 0
   _moveAnimationDuration: 2
   _matchAnimationDuration: 1
+  _matchVFX: {fileID: 0}
+  _particleOffset: {x: 0, y: 0, z: 0}

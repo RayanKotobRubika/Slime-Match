@@ -8,6 +8,7 @@ public class Glass : GridObject
 
     [SerializeField] private float _shapeAnimationSlowFactor;
     [SerializeField] private ParticleSystem _glassBreakVFX;
+    [SerializeField] private Vector3 _particleOffset;
 
     private void Start()
     {
@@ -32,9 +33,8 @@ public class Glass : GridObject
 
     private void PlayVFX()
     {
-        Vector3 dirToCam = Camera.main.transform.position - transform.position;
-        Quaternion rotation = Quaternion.LookRotation(dirToCam);
-        ParticleSystem ps = Instantiate(_glassBreakVFX, transform.position + Vector3.up, rotation);
+        Quaternion rotation = Quaternion.LookRotation(Camera.main.transform.forward, Vector3.up);
+        ParticleSystem ps = Instantiate(_glassBreakVFX, transform.position + _particleOffset, rotation);
         ps.Play();
         Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
     }

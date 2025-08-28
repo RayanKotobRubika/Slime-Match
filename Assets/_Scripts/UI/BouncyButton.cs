@@ -10,7 +10,7 @@ public class BouncyButton : MonoBehaviour
     private Vector3 _originalScale;
     private Coroutine _scaleCoroutine;
     
-    void Awake()
+    private void Awake()
     {
         _originalScale = transform.localScale;
         
@@ -21,7 +21,7 @@ public class BouncyButton : MonoBehaviour
         }
     }
 
-    void OnButtonClick()
+    private void OnButtonClick()
     {
         if (_scaleCoroutine != null)
         {

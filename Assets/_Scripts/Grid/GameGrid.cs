@@ -159,6 +159,7 @@ public class GameGrid : MonoBehaviour
                 if (glass.Solidity > 0) continue;
                 
                 GridObjects[x, y] = glass.BreakGlass();
+                GridObjects[x, y].CurrentGrid = this;
                 
                 Destroy(glass.gameObject);
             }

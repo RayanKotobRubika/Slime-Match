@@ -11,6 +11,7 @@ public class Shape : GridObject
     [SerializeField] private float _moveAnimationDuration = 2f;
     [SerializeField] private float _matchAnimationDuration = 1f;
     [SerializeField] private ParticleSystem _matchVFX;
+    [SerializeField] private Vector3 _particleOffset;
     
     private float _moveDuration;
     private bool _isMoving = false;
@@ -75,6 +76,7 @@ public class Shape : GridObject
 
     private void Match()
     {
+        PlayVFX();
         _targetShape.gameObject.SetActive(false);
         gameObject.SetActive(false);
     }
@@ -93,5 +95,13 @@ public class Shape : GridObject
     public void ChangeAnimationSpeed(float value)
     {
         AnimationController.speed = value;
+    }
+
+    private void PlayVFX()
+    {
+        Quaternion rotation = Quaternion.LookRotation(Camera.main.transform.forward, Vector3.up);
+        ParticleSystem ps = Instantiate(_matchVFX, transform.position + _particleOffset, rotation);
+        ps.Play();
+        Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
     }
 }

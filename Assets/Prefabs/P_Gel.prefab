@@ -117,3 +117,4 @@ MonoBehaviour:
   InnerShape: {fileID: 0}
   _shapeAnimationSlowFactor: 0.2
   _glassBreakVFX: {fileID: 3366603236877597117, guid: 3454c636c6ccec14f92d0ea539a55a98, type: 3}
+  _particleOffset: {x: 0, y: 0, z: 0}
