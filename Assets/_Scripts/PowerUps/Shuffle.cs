@@ -2,15 +2,10 @@ using UnityEngine;
 
 public class Shuffle : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private GameGrid _gameGrid;
+    
+    protected override void UseEffect()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        _gameGrid.ShuffleGrid();
     }
 }

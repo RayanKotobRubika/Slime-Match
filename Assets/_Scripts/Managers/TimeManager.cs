@@ -9,12 +9,15 @@ public class TimeManager : MonoBehaviour
     public float LevelTimer { get; private set; }
 
     [SerializeField] private Image _timeBar;
+    [SerializeField] private Color _freezedColor;
+    private Color _regularColor;
 
     private bool _stopTimer = false;
     
     private void Awake()
     {
         InitializeSingleton();
+        _regularColor = _timeBar.color;
     }
 
     private void InitializeSingleton()
@@ -49,7 +52,7 @@ public class TimeManager : MonoBehaviour
         }
     }
 
-    public void StartTimer()
+    private void StartTimer()
     {
         LevelTimer = LevelTime;
         _timeBar.fillAmount = 1;
@@ -58,10 +61,12 @@ public class TimeManager : MonoBehaviour
     public void StopTimer()
     {
         _stopTimer = true;
+        _timeBar.color = _freezedColor;
     }
 
-    public void ReseumeTimer()
+    public void ResumeTimer()
     {
         _stopTimer = false;
+        _timeBar.color = _regularColor;
     }
 }

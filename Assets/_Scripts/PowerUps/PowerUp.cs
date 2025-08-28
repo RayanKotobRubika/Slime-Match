@@ -5,15 +5,17 @@ public class PowerUp : MonoBehaviour
 {
     [SerializeField] private ParticleSystem _selectionVFX;
     [SerializeField] private Vector3 _particleOffset;
-    protected Button _button;
+    [SerializeField] private PlayerData _playerData;
+    private Button _button;
     
     private void Awake()
     {
         _button = GetComponent<Button>();
-        if (_button != null)
-        {
-            _button.onClick.AddListener(PlayVFX);
-        }
+        
+        if (_button == null) return;
+        
+        _button.onClick.AddListener(PlayVFX);
+        _button.onClick.AddListener(UseEffect);
     }
     
     private void PlayVFX()
@@ -25,4 +27,7 @@ public class PowerUp : MonoBehaviour
         ps.Play();
         Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
     }
+
+    protected virtual void UseEffect()
+    {}
 }

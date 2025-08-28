@@ -2,15 +2,10 @@ using UnityEngine;
 
 public class MagicWand : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private MatchManager _matchManager;
+    
+    protected override void UseEffect()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        _matchManager.MatchFirstFoundPair();
     }
 }

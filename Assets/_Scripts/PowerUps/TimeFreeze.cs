@@ -1,16 +1,24 @@
+using System;
 using UnityEngine;
 
 public class TimeFreeze : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private TimeManager _timeManager;
+    [SerializeField] private float _freezeDuration;
+    private float _freezeTimer = 0f;
+    
+    private void Update()
     {
+        if (_freezeTimer <= 0) return;
         
+        _freezeTimer -= Time.deltaTime;
+        
+        if (_freezeTimer <= 0) _timeManager.ResumeTimer();
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void UseEffect()
     {
-        
+        _timeManager.StopTimer();
+        _freezeTimer = _freezeDuration;
     }
 }

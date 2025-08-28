@@ -7,9 +7,10 @@ using Random = Unity.Mathematics.Random;
 public class GameGrid : MonoBehaviour
 {
     [Header("Data")]
-    [SerializeField] private GameGridData _gridData;
+    [SerializeField] private PlayerData _playerData;
     [SerializeField] private ShapeColorData _shapeColorData;
     [SerializeField] private PlayerCollection _playerCollection;
+    [SerializeField] private GameGridData _gridData;
     
     public GridObjectData[,] GridObjectsData { get; private set; }
     
@@ -29,6 +30,11 @@ public class GameGrid : MonoBehaviour
     [SerializeField] private GameObject _gridObjectsParent;
     [SerializeField] private GameObject _nullObjectsParent;
     [SerializeField] private Vector3 _gridObjectOffset;
+
+    private void Awake()
+    {
+        _gridData = _playerData.Levels[_playerData.CurrentLevel];
+    }
 
     private void Start()
     {
