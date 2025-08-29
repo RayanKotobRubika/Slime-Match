@@ -41,7 +41,7 @@ public class Glass : GridObject
         Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
     }
 
-    private void UpdateVisual()
+    public void UpdateVisual()
     {
         MeshRenderer renderer = GetComponent<MeshRenderer>();
         Material gel = renderer.materials[0];

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,7 +6,8 @@ public class PowerUp : MonoBehaviour
 {
     [SerializeField] private ParticleSystem _selectionVFX;
     [SerializeField] private Vector3 _particleOffset;
-    [SerializeField] private PlayerData _playerData;
+    [SerializeField] protected PlayerData _playerData;
+    [SerializeField] protected TextMeshProUGUI _chargesText;
     private Button _button;
     
     private void Awake()
@@ -29,5 +31,8 @@ public class PowerUp : MonoBehaviour
     }
 
     protected virtual void UseEffect()
+    {}
+
+    protected virtual void UpdateChargesText()
     {}
 }

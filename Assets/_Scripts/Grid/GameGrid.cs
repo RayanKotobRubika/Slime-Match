@@ -224,11 +224,30 @@ public class GameGrid : MonoBehaviour
             obj.GridY = pos.y;
 
             if (obj is not Glass glass || glass.InnerShape == null) continue;
-            
+
+            obj.transform.localPosition -= Vector3.up * 0.25f;
             // Glass inner shape handling
             glass.InnerShape.transform.localPosition = localPos + offset;
             glass.InnerShape.GridX = pos.x;
             glass.InnerShape.GridY = pos.y;
+        }
+        
+        for (int x = 0; x < rows; x++)
+        {
+            for (int y = 0; y < cols; y++)
+            {
+                if (GridObjects[x, y] is not Glass glass) continue;
+                
+                int solidity = 0;
+
+                if (x > 0 && GridObjects[x - 1, y] is Shape) solidity++;
+                if (x < rows - 1 && GridObjects[x + 1, y] is Shape) solidity++;
+                if (y > 0 && GridObjects[x, y - 1] is Shape) solidity++;
+                if (y < cols - 1 && GridObjects[x, y + 1] is Shape) solidity++;
+
+                glass.Solidity = solidity;
+                glass.UpdateVisual();
+            }
         }
         
         Debug.Log("Shuffled !");

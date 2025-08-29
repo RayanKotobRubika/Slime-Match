@@ -18,6 +18,6 @@ public class PlayerData : ScriptableObject
     
     [Header("PowerUps")]
     [SerializeField] public int MagicWands;
-    [SerializeField] public int Shuffle;
-    [SerializeField] public int TimeFreeze;
+    [SerializeField] public int Shuffles;
+    [SerializeField] public int TimeFreezes;
 }

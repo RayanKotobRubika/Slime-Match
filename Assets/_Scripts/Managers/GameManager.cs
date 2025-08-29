@@ -11,6 +11,9 @@ public class GameManager : MonoBehaviour
     
     [SerializeField] private InputReader _input;
     [SerializeField] private PlayerData _playerData;
+    [SerializeField] private RewardManager _rewardManager;
+    [SerializeField] private TimeManager _timeManager;
+    [SerializeField] private GameObject _pauseScreen;
     [SerializeField] private GameObject _winScreen;
     [SerializeField] private GameObject _loseScreen;
 
@@ -37,6 +40,7 @@ public class GameManager : MonoBehaviour
         
         TimeManager.Instance.StopTimer();
         
+        _rewardManager.EndGameReward(true);
         _winScreen.SetActive(true);
 
         if (_playerData.CurrentLevel + 1 < _playerData.Levels.Count) _playerData.CurrentLevel++;
@@ -46,6 +50,19 @@ public class GameManager : MonoBehaviour
     {
         _input.DisablePlayerActions();
         
+        _rewardManager.EndGameReward(false);
         _loseScreen.SetActive(true);
+    }
+
+    public void PauseGame()
+    {
+        _timeManager.StopTimer();
+        _pauseScreen.SetActive(true);
+    }
+
+    public void UnpauseGame()
+    {
+        _pauseScreen.SetActive(false);
+        _timeManager.ResumeTimer();
     }
 }
