@@ -176,7 +176,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MusicSounds: []
-  SFXSounds: []
+  SFXSounds:
+  - Name: Match
+    Clip: {fileID: 8300000, guid: cc760eff64f99ed4ba93a3aedfb84d10, type: 3}
+  - Name: Button_Grave
+    Clip: {fileID: 8300000, guid: 1e993eb00b9dca147b5216123abc4072, type: 3}
+  - Name: Button_Aigue
+    Clip: {fileID: 8300000, guid: be9698b0d704c6444a9dccb738ad6c63, type: 3}
   MusicSource: {fileID: 1892908257675277864}
   SFXSource: {fileID: 566449777195720074}
 --- !u!1 &5087668139195520405
