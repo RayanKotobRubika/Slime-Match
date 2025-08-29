@@ -1511,9 +1511,17 @@ PrefabInstance:
       value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: cc90d1a55d9caec4fbf9baa177572566, type: 2}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_fontSizeBase
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2147374, guid: cc90d1a55d9caec4fbf9baa177572566, type: 2}
     - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_VerticalAlignment
       value: 512
@@ -1522,10 +1530,30 @@ PrefabInstance:
       propertyPath: m_HorizontalAlignment
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7870170105227093763, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_Name
       value: LoadingScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_Color.b
+      value: 0.043137256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_Color.r
+      value: 0.75294125
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 5f40cf85e141570489b718b0199ff9d8, type: 2}
     - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 300

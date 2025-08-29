@@ -52,7 +52,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Rotate: 22.5
+    - _Rotate: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 0}
     - _Color2: {r: 0.45882356, g: 0.34901962, b: 0.42352945, a: 1}
