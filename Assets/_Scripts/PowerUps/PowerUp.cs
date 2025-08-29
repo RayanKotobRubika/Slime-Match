@@ -8,6 +8,9 @@ public class PowerUp : MonoBehaviour
     [SerializeField] private Vector3 _particleOffset;
     [SerializeField] protected PlayerData _playerData;
     [SerializeField] protected TextMeshProUGUI _chargesText;
+    [SerializeField] protected GameObject _priceDisplay;
+    [SerializeField] protected TextMeshProUGUI _priceText;
+    [SerializeField] protected int _powerUpPrice;
     private Button _button;
     
     private void Awake()
@@ -33,6 +36,9 @@ public class PowerUp : MonoBehaviour
     protected virtual void UseEffect()
     {}
 
-    protected virtual void UpdateChargesText()
+    protected virtual void UpdateDisplay()
+    {}
+    
+    public virtual void BuyPowerUp()
     {}
 }

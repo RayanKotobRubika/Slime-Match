@@ -10,7 +10,7 @@ public class TimeFreeze : PowerUp
     
     private void Start()
     {
-        UpdateChargesText();
+        UpdateDisplay();
     }
     
     private void Update()
@@ -27,13 +27,24 @@ public class TimeFreeze : PowerUp
         if (_playerData.TimeFreezes <= 0) return;
         
         _playerData.TimeFreezes--;
-        UpdateChargesText();
+        UpdateDisplay();
         _timeManager.StopTimer();
         _freezeTimer = _freezeDuration;
     }
 
-    protected override void UpdateChargesText()
+    protected override void UpdateDisplay()
     {
         _chargesText.text = _playerData.TimeFreezes.ToString();
+        _priceText.text = _powerUpPrice.ToString();
+        _priceDisplay.SetActive(_playerData.TimeFreezes <= 0);
+    }
+
+    public override void BuyPowerUp()
+    {
+        if (_playerData.CurrencyAmount < _powerUpPrice) return;
+        
+        _playerData.CurrencyAmount -= _powerUpPrice;
+        _playerData.TimeFreezes++;
+        UpdateDisplay();
     }
 }

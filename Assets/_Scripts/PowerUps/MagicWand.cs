@@ -7,7 +7,7 @@ public class MagicWand : PowerUp
 
     private void Start()
     {
-        UpdateChargesText();
+        UpdateDisplay();
     }
 
     protected override void UseEffect()
@@ -15,12 +15,23 @@ public class MagicWand : PowerUp
         if (_playerData.MagicWands <= 0) return;
         
         _playerData.MagicWands--;
-        UpdateChargesText();
+        UpdateDisplay();
         _matchManager.MatchFirstFoundPair();
     }
 
-    protected override void UpdateChargesText()
+    protected override void UpdateDisplay()
     {
         _chargesText.text = _playerData.MagicWands.ToString();
+        _priceText.text = _powerUpPrice.ToString();
+        _priceDisplay.SetActive(_playerData.MagicWands <= 0);
+    }
+
+    public override void BuyPowerUp()
+    {
+        if (_playerData.CurrencyAmount < _powerUpPrice) return;
+        
+        _playerData.CurrencyAmount -= _powerUpPrice;
+        _playerData.MagicWands++;
+        UpdateDisplay();
     }
 }

@@ -18,10 +18,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7cfbb4808a9a7194d86e11a4aaa8727e, type: 2}
   - {fileID: 11400000, guid: cfb93506c7cf71442be0c41d1dbdb7de, type: 2}
   - {fileID: 11400000, guid: 91fdb3e149450d948bbd0b74544cd26b, type: 2}
-  CurrencyAmount: 130
+  CurrencyAmount: 8000000
   MaxHearts: 5
   CurrentHearts: 5
   HeartRecoveryTime: 900
-  MagicWands: 9999
+  MagicWands: 0
   Shuffles: 9999
   TimeFreezes: 9999

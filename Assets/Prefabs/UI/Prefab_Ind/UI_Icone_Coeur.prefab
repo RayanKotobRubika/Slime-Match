@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7825756531712105673}
   - component: {fileID: 8738991558570032939}
+  - component: {fileID: 8847571010912092098}
   m_Layer: 5
   m_Name: UI_Icone_Coeur
   m_TagString: Untagged
@@ -85,6 +86,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8847571010912092098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54220001066620291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e3fdadfbb88704a8d025dd9e0eee8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bScaleFactor: 1.1
+  _bDuration: 0.15
 --- !u!1 &215119442045229284
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,7 +594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 2100000, guid: 5f40cf85e141570489b718b0199ff9d8, type: 2}
-  m_Color: {r: 0.5921569, g: 0.54901963, b: 0.5921569, a: 1}
+  m_Color: {r: 0.6509804, g: 0.60784316, b: 0.64705884, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
