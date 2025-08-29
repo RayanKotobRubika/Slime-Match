@@ -1502,9 +1502,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5651156306049866697, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_fontSize
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7870170105227093763, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_Name
       value: LoadingScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 291.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 95
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
