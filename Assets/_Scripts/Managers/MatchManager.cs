@@ -1,60 +1,43 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using NUnit.Framework.Constraints;
 using UnityEngine;
 
 public class MatchManager : MonoBehaviour
 {
-    public static MatchManager Instance;
-    
-    [SerializeField] private Camera _gridCamera;
     [SerializeField] private GameGrid _gameGrid;
     
     [SerializeField] private InputReader _input;
 
     [SerializeField] private float _shapeTravelDuration;
+    
+    [SerializeField] private TimeManager _timeManager;
 
     private Shape _selectedShape = null;
     private int _currentMatchPossibilities = 0;
     
     public MatchData LastMatchData { get; private set; }
     
-    private void Awake()
-    {
-        InitializeSingleton();
-    }
-    
     private void Start()
     {
-        LastMatchData = new MatchData();
-        
-        _input.Touch += touched =>
-        {
-            if (!touched) return;
-
-            TrySelectShape();
-        };
+        _input.Touch += OnTouch;
         _input.EnablePlayerActions();
-        
-        CheckGridPossibilities();
     }
 
-    private void InitializeSingleton()
+    private void OnDestroy()
     {
-        if (Instance != null && Instance != this) 
-        { 
-            Destroy(this); 
-        } 
-        else 
-        { 
-            Instance = this; 
-        }
+        _input.Touch -= OnTouch;
+    }
+
+    private void OnTouch(bool touched)
+    {
+        if (!touched) return;
+        TrySelectShape();
     }
 
     private void TrySelectShape()
     {
-        Ray ray = _gridCamera.ScreenPointToRay(_input.CurrentFingerPosition);
+        Ray ray = GridCamera.Instance.Cam.ScreenPointToRay(_input.CurrentFingerPosition);
         
         Debug.DrawRay(ray.origin, ray.direction * 100, Color.red, 1f);
 
@@ -345,6 +328,8 @@ public class MatchManager : MonoBehaviour
         LastMatchData.GetPath();
         
         shape1.MoveToMatch(LastMatchData);
+        
+        _timeManager.AddBonusTime();
         
         _selectedShape = null;
         

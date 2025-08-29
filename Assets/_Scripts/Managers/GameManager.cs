@@ -10,6 +10,9 @@ public class GameManager : MonoBehaviour
     public bool IsWin { get; private set; } = false;
     
     [SerializeField] private InputReader _input;
+    [SerializeField] private PlayerData _playerData;
+    [SerializeField] private GameObject _winScreen;
+    [SerializeField] private GameObject _loseScreen;
 
     private void Awake()
     {
@@ -34,13 +37,15 @@ public class GameManager : MonoBehaviour
         
         TimeManager.Instance.StopTimer();
         
-        Debug.Log("You Win");
+        _winScreen.SetActive(true);
+
+        if (_playerData.CurrentLevel + 1 < _playerData.Levels.Count) _playerData.CurrentLevel++;
     }
 
     public void LoseGame()
     {
         _input.DisablePlayerActions();
         
-        Debug.Log("Game Over");
+        _loseScreen.SetActive(true);
     }
 }

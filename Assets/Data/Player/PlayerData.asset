@@ -21,6 +21,7 @@ MonoBehaviour:
   CurrencyAmount: 100
   MaxHearts: 5
   CurrentHearts: 5
+  HeartRecoveryTime: 900
   MagicWands: 1
   Shuffle: 1
   TimeFreeze: 1
