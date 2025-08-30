@@ -175,7 +175,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97610548d74f00042bca5a1290753b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MusicSounds: []
+  MusicSounds:
+  - Name: Musique_InGame
+    Clip: {fileID: 8300000, guid: d452252fa4bb475448196f2898567bcf, type: 3}
+  - Name: Musique_Menu
+    Clip: {fileID: 8300000, guid: 91698e342fc1fe3469567f9d7ae950ab, type: 3}
   SFXSounds:
   - Name: Match
     Clip: {fileID: 8300000, guid: cc760eff64f99ed4ba93a3aedfb84d10, type: 3}
