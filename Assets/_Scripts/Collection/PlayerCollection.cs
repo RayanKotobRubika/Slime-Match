@@ -25,6 +25,28 @@ public class PlayerCollection : ScriptableObject
         }
     }
 
+    public Shape GetShapeByColor(ShapeColor color)
+    {
+        for (int i = 0; i < ShapeColors.Count; i++)
+        {
+            if (color != ShapeColors[i]) continue;
+            
+            return EquippedShapes[i];
+        }
+
+        return null;
+    }
+
+    public bool IsShapeEquipped(Shape shape)
+    {
+        return EquippedShapes.Contains(shape);
+    }
+
+    public bool IsShapeUnlocked(Shape shape)
+    {
+        return UnlockedShapes.Contains(shape);
+    }
+
     public Shape GetShape(ShapeColor shapeColor)
     {
         Shape shape = null;

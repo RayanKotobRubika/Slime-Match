@@ -5117,7 +5117,7 @@ MonoBehaviour:
   _particleOffset: {x: 0, y: 0, z: 0}
   _selectionScaleFactor: 1.1
   _selectionScaleTime: 0.1
-  <Name>k__BackingField: 
+  <Name>k__BackingField: Nom De Slime
   <Sprite>k__BackingField: {fileID: 2118583051, guid: 272d483e10d743445b499e5ff8166a4e, type: 3}
   <ShapeType>k__BackingField: 6
   <Price>k__BackingField: 300
