@@ -1585,6 +1585,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1488491673278554444, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488491673278554444, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488491673278554444, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1892704321535244349, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.5
@@ -1683,6 +1695,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3455186796029758188, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034286219832532358, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4449868585720361950, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
