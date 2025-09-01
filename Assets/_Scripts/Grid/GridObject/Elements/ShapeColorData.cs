@@ -8,6 +8,7 @@ public class ShapeColorData : ScriptableObject
 {
     [field: SerializeField] public List<ShapeColor> ShapeColors;
     [field: SerializeField] public List<Color> Colors;
+    [field: SerializeField] public List<Color> BackgroundColors;
     [field: SerializeField] public List<Material> Materials;
 
     public Color GetColor(ShapeColor color)
@@ -16,6 +17,16 @@ public class ShapeColorData : ScriptableObject
         {
             if (ShapeColors[i] == color) 
                 return Colors[i];
+        }
+        return Color.red;
+    }
+    
+    public Color GetBackgroundColor(ShapeColor color)
+    {
+        for (int i = 0; i < ShapeColors.Count; i++)
+        {
+            if (ShapeColors[i] == color) 
+                return BackgroundColors[i];
         }
         return Color.red;
     }
