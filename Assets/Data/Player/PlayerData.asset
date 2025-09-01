@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ddb071959a03e64c90dd95deaa503b4, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: 
-  CurrentLevel: 46
+  CurrentLevel: 10
   Levels:
   - {fileID: 11400000, guid: 546b249f03ddafb4c997b65f76589292, type: 2}
   - {fileID: 11400000, guid: e0b58e9c82bc0c241a1af2e5d4956a9f, type: 2}
@@ -62,7 +62,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 400d6db8b1165684b9caf4442dd1efe4, type: 2}
   - {fileID: 11400000, guid: f8df2c5066a34124ab51c62895201df9, type: 2}
   - {fileID: 11400000, guid: 0b698f93c9f41a940b7121b5458f3390, type: 2}
-  CurrencyAmount: 8000860
+  CurrencyAmount: 8001010
   MaxHearts: 5
   CurrentHearts: 5
   HeartRecoveryTime: 900
