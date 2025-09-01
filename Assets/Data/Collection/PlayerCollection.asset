@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: PlayerCollection
   m_EditorClassIdentifier: 
   ShapeColors: 00000000010000000200000003000000040000000500000006000000
-  Shapes:
+  EquippedShapes:
   - {fileID: -1638074368778315448, guid: 48bef73be6192ba408a0db46b757259d, type: 3}
   - {fileID: 3765089772763148299, guid: 3cda568a21046d648a22b9c5a2ad9e81, type: 3}
   - {fileID: -8043023810692253311, guid: 1acdb26f7e3acb544b61382da2479926, type: 3}
-  - {fileID: -6576670929960635854, guid: d55f7e263a8e9ee4db7d73b89d6cb2d7, type: 3}
+  - {fileID: 7618029012134913691, guid: 6319d896737f1be409bdd0348a142365, type: 3}
   - {fileID: -821682940134993557, guid: 0356e3db63688c64383856666cdaf39f, type: 3}
-  - {fileID: 1344514149183007870, guid: 363002eec6e827e4397529fd9e6778f6, type: 3}
+  - {fileID: -4437385052138933312, guid: abcb37d560dd0b2499383ac7b31e932a, type: 3}
   - {fileID: -6750286831990557811, guid: 70b973ac2af9606439a66152c534157e, type: 3}
+  UnlockedShapes: []

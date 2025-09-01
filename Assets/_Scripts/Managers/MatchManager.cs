@@ -38,8 +38,6 @@ public class MatchManager : MonoBehaviour
     private void TrySelectShape(Vector2 touchPosition)
     {
         Ray ray = GridCamera.Instance.Cam.ScreenPointToRay(touchPosition);
-        
-        Debug.DrawRay(ray.origin, ray.direction * 100, Color.red, 1f);
 
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
         
@@ -264,37 +262,54 @@ public class MatchManager : MonoBehaviour
         int minX = Math.Min(shape1.GridX, shape2.GridX);
         int maxX = Math.Max(shape1.GridX, shape2.GridX);
 
-        for (int x = 0; x < _gameGrid.GridObjects.GetLength(0); x++)
+        // Loop before minX
+        for (int x = minX - 1; x >= 0; x--)
         {
-            if (x >= minX && x <= maxX) continue;
-            
             if (!TryGetCommonX(col1, col2, x, out Vector2Int p1, out Vector2Int p2)) continue;
-
             if (!IsLineFree(p1, p2)) continue;
-            
+
             LastMatchData.Angle1 = p1;
             LastMatchData.Angle2 = p2;
             return true;
         }
-        
+
+        // Loop after maxX
+        for (int x = maxX + 1; x < _gameGrid.GridObjects.GetLength(0); x++)
+        {
+            if (!TryGetCommonX(col1, col2, x, out Vector2Int p1, out Vector2Int p2)) continue;
+            if (!IsLineFree(p1, p2)) continue;
+
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
         
         // Check for inner y allowed coords
         int minY = Math.Min(shape1.GridY, shape2.GridY);
         int maxY = Math.Max(shape1.GridY, shape2.GridY);
 
-        for (int y = 0; y < _gameGrid.GridObjects.GetLength(1); y++)
+        // Loop before minY
+        for (int y = minY -1; y >= 0; y--)
         {
-            if (y >= minY && y <= maxY) continue;
-            
             if (!TryGetCommonY(row1, row2, y, out Vector2Int p1, out Vector2Int p2)) continue;
-
             if (!IsLineFree(p1, p2)) continue;
-            
+
             LastMatchData.Angle1 = p1;
             LastMatchData.Angle2 = p2;
             return true;
         }
-        
+
+        // Loop after maxY
+        for (int y = maxY + 1; y < _gameGrid.GridObjects.GetLength(1); y++)
+        {
+            if (!TryGetCommonY(row1, row2, y, out Vector2Int p1, out Vector2Int p2)) continue;
+            if (!IsLineFree(p1, p2)) continue;
+
+            LastMatchData.Angle1 = p1;
+            LastMatchData.Angle2 = p2;
+            return true;
+        }
+
         
         return false;
     }

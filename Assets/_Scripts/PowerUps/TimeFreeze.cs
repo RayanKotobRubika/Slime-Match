@@ -28,7 +28,7 @@ public class TimeFreeze : PowerUp
         
         _playerData.TimeFreezes--;
         UpdateDisplay();
-        _timeManager.StopTimer();
+        _timeManager.FreezeTimer();
         _freezeTimer = _freezeDuration;
     }
 

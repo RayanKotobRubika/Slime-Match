@@ -530,7 +530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5092498104461855195, guid: 72615a8cb3a2f8c468b0fc075aa80707, type: 3}
       propertyPath: m_Name
-      value: Background_MAinMenu
+      value: Background_MainMenu
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
