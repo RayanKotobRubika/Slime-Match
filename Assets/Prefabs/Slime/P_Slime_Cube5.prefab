@@ -82,7 +82,7 @@ MonoBehaviour:
   _selectionScaleFactor: 1.1
   _selectionScaleTime: 0.1
   <Name>k__BackingField: Nom De Slime
-  <Sprite>k__BackingField: {fileID: 1479128198, guid: 272d483e10d743445b499e5ff8166a4e, type: 3}
+  <Sprite>k__BackingField: {fileID: -864189965, guid: 9084913fad8079b4db647fca0efd603d, type: 3}
   <ShapeType>k__BackingField: 0
   <Price>k__BackingField: 0
   <IsUnlocked>k__BackingField: 1
