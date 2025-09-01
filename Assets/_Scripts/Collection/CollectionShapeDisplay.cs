@@ -36,6 +36,6 @@ public class CollectionShapeDisplay : MonoBehaviour
         if (!IsUnlocked) return;
         
         _collectionManager.ChangeSelectedShapeBorder(Border);
-        _playerCollection.ChangeShape(CurrentShape);
+        _playerCollection.EquipShape(CurrentShape);
     }
 }

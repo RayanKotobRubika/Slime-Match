@@ -27,8 +27,11 @@ public class UnlockShapeButton : MonoBehaviour
         
         _playerData.CurrencyAmount -= shape.Price;
         _playerCollection.UnlockShape(shape);
-        _playerCollection.ChangeShape(shape);
+        
         _collectionManager.ChangeSelectedShapeBorder(_shapeDisplay.Border);
+        _playerCollection.EquipShape(shape);
+        
+        _shapeDisplay.IsUnlocked = true;
         _shapeDisplay.ShapeLockedPanel.SetActive(false);
     }
 }

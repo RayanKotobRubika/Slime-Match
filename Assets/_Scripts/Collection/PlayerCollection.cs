@@ -11,10 +11,12 @@ public class PlayerCollection : ScriptableObject
 
     public void UnlockShape(Shape shape)
     {
+        if (UnlockedShapes.Contains(shape)) return;
+        
         UnlockedShapes.Add(shape);
     }
 
-    public void ChangeShape(Shape shape)
+    public void EquipShape(Shape shape)
     {
         for (int i = 0; i < ShapeColors.Count; i++)
         {

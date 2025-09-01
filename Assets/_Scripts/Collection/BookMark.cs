@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,15 +8,19 @@ public class BookMark : MonoBehaviour
     [field: SerializeField] public ShapeColor Color { get; private set; }
     [SerializeField] private float _upOffset = 50f;
     [SerializeField] private float _upMoveTime = 0.15f;
-    private Button _button;
+    [SerializeField] private int _unlockLevel = 0;
+    [SerializeField] private PlayerData _playerData;
+    [SerializeField] private GameObject _lockPanel;
+    [SerializeField] private TextMeshProUGUI _unlockLevelText;
+    private Vector3 _originalPosition;
     private RectTransform _rectTransform;
     
     private void Awake()
     {
-        _button = GetComponent<Button>();
         _rectTransform = GetComponent<RectTransform>();
-        
-        if (_button == null) return;
+        _originalPosition = _rectTransform.anchoredPosition;
+        _unlockLevelText.text = _unlockLevel.ToString();
+        _lockPanel.SetActive(_playerData.CurrentLevel < _unlockLevel);
     }
 
     public void SelectBookMark()
@@ -25,7 +30,7 @@ public class BookMark : MonoBehaviour
 
     public void UnselectBookMark()
     {
-        StartCoroutine(Move(-_upOffset, _upMoveTime));
+        _rectTransform.anchoredPosition = _originalPosition;
     }
     
     public IEnumerator Move(float distance, float duration)

@@ -7,12 +7,13 @@ using UnityEngine.UI;
 public class CollectionManager : MonoBehaviour
 {
     [SerializeField] private BookMark _selectedBookMark;
+    [SerializeField] private List<BookMark> _bookMarks;
     [SerializeField] private ShapeList _shapeList;
     [SerializeField] private ShapeColorData _colorMap;
     [SerializeField] private List<CollectionShapeDisplay> _shapeDisplays;
     [SerializeField] private PlayerCollection _playerCollection;
     [SerializeField] private Material _selectedMaterial;
-    private Image _activeShapeDisplay = null;
+    private Image _selectedShapeBorder = null;
 
     private void Start()
     {
@@ -21,7 +22,10 @@ public class CollectionManager : MonoBehaviour
 
     public void ChangeColorPage(BookMark bookMark)
     {
-        if (_selectedBookMark != null) _selectedBookMark.UnselectBookMark();
+        foreach (BookMark currentBookMark in _bookMarks)
+        {
+            currentBookMark.UnselectBookMark();
+        }
         _selectedBookMark = bookMark;
         _selectedBookMark.SelectBookMark();
         
@@ -39,22 +43,17 @@ public class CollectionManager : MonoBehaviour
             shapeDisplay.ShapeSprite.sprite = currentShape.Sprite;
             shapeDisplay.ShapePrice.text = currentShape.Price.ToString();
             shapeDisplay.IsUnlocked = _playerCollection.IsShapeUnlocked(currentShape);
-            shapeDisplay.ShapePriceTag.SetActive(shapeDisplay.IsUnlocked);
-            shapeDisplay.ShapeLockedPanel.SetActive(shapeDisplay.IsUnlocked);
-            if (_playerCollection.IsShapeEquipped(currentShape)) ChangeSelectedShapeBorder(shapeDisplay.Border);
+            shapeDisplay.ShapePriceTag.SetActive(!shapeDisplay.IsUnlocked);
+            shapeDisplay.ShapeLockedPanel.SetActive(!shapeDisplay.IsUnlocked);
+            if (_playerCollection.IsShapeEquipped(currentShape)) 
+                ChangeSelectedShapeBorder(shapeDisplay.Border);
         }
-    }
-
-    public void UnselectShapeBorder()
-    {
-        if (_activeShapeDisplay != null) _activeShapeDisplay.material = null;
-        _activeShapeDisplay = null;
     }
 
     public void ChangeSelectedShapeBorder(Image selectedShapeBorder)
     {
-        if (_activeShapeDisplay != null) _activeShapeDisplay.material = null;
-        _activeShapeDisplay = selectedShapeBorder;
-        _activeShapeDisplay.material = _selectedMaterial;
+        if (_selectedShapeBorder != null) _selectedShapeBorder.material = null;
+        _selectedShapeBorder = selectedShapeBorder;
+        _selectedShapeBorder.material = _selectedMaterial;
     }
 }
