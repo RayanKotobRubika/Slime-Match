@@ -92,7 +92,7 @@ MonoBehaviour:
   - Type: 0
     AllowedShapeColorsIndex: 1
     Solidity: 1
-  - Type: 0
+  - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 0
