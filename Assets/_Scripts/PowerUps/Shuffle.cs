@@ -3,6 +3,7 @@ using UnityEngine;
 public class Shuffle : PowerUp
 {
     [SerializeField] private GameGrid _gameGrid;
+    [SerializeField] private MatchData _matchData;
     
     private void Start()
     {

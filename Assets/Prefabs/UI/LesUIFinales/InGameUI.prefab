@@ -743,6 +743,8 @@ MonoBehaviour:
   _playerData: {fileID: 11400000, guid: 4036abfcfda11114fa066432e99b953d, type: 2}
   _chargesText: {fileID: 588739586836980869}
   _priceDisplay: {fileID: 8556685838244990236}
+  _priceText: {fileID: 0}
+  _powerUpPrice: 0
   _matchManager: {fileID: 0}
 --- !u!114 &4758498135835537017
 MonoBehaviour:
@@ -780,6 +782,8 @@ MonoBehaviour:
   _playerData: {fileID: 11400000, guid: 4036abfcfda11114fa066432e99b953d, type: 2}
   _chargesText: {fileID: 7187668819495716430}
   _priceDisplay: {fileID: 7818102973439829267}
+  _priceText: {fileID: 0}
+  _powerUpPrice: 0
   _timeManager: {fileID: 0}
   _freezeDuration: 5
 --- !u!114 &8117914326619193035
@@ -849,6 +853,8 @@ MonoBehaviour:
   _playerData: {fileID: 11400000, guid: 4036abfcfda11114fa066432e99b953d, type: 2}
   _chargesText: {fileID: 513112289806394432}
   _priceDisplay: {fileID: 2286327808796852722}
+  _priceText: {fileID: 0}
+  _powerUpPrice: 0
   _gameGrid: {fileID: 0}
 --- !u!114 &8623285808614768217
 MonoBehaviour:
@@ -2051,10 +2057,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4449069777164045004, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5651156306049866697, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7870170105227093763, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
