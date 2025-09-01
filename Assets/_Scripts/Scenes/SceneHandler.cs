@@ -8,8 +8,9 @@ public class SceneHandler : MonoBehaviour
     public static SceneHandler Instance { get; private set; }
 
     [Header("Loading Screen")]
-    [SerializeField] private CanvasGroup loadingScreen;
-    [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private CanvasGroup _canvasGroup;
+    [SerializeField] private LoadingScreen _loadingScreen;
+    [SerializeField] private float _fadeDuration = 0.15f;
 
     private void Awake()
     {
@@ -21,21 +22,22 @@ public class SceneHandler : MonoBehaviour
 
         Instance = this;
 
-        if (loadingScreen != null)
+        if (_canvasGroup != null)
         {
-            loadingScreen.alpha = 0f;
-            loadingScreen.gameObject.SetActive(false);
+            _canvasGroup.alpha = 0f;
+            _canvasGroup.gameObject.SetActive(false);
         }
     }
 
     public void LoadScene(string sceneName)
     {
+        _loadingScreen.UpdateVisual();
         StartCoroutine(LoadSceneRoutine(sceneName));
     }
 
     private IEnumerator LoadSceneRoutine(string sceneName)
     {
-        loadingScreen.gameObject.SetActive(true);
+        _canvasGroup.gameObject.SetActive(true);
 
         yield return StartCoroutine(Fade(0f, 1f));
 
@@ -57,15 +59,15 @@ public class SceneHandler : MonoBehaviour
     private IEnumerator Fade(float start, float end)
     {
         float elapsed = 0f;
-        while (elapsed < fadeDuration)
+        while (elapsed < _fadeDuration)
         {
             elapsed += Time.deltaTime;
-            loadingScreen.alpha = Mathf.Lerp(start, end, elapsed / fadeDuration);
+            _canvasGroup.alpha = Mathf.Lerp(start, end, elapsed / _fadeDuration);
             yield return null;
         }
-        loadingScreen.alpha = end;
+        _canvasGroup.alpha = end;
 
         if (end == 0f)
-            loadingScreen.gameObject.SetActive(false);
+            _canvasGroup.gameObject.SetActive(false);
     }
 }
