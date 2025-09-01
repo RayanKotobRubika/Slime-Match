@@ -110,3 +110,4 @@ MonoBehaviour:
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
+  <Timer>k__BackingField: 10

@@ -1058,7 +1058,7 @@ MonoBehaviour:
   _playerData: {fileID: 11400000, guid: 4036abfcfda11114fa066432e99b953d, type: 2}
   _timeBar: {fileID: 1800601104}
   _freezeColor: {r: 0.4666667, g: 0.6392157, b: 0.79215693, a: 1}
-  _bonusTimeOnMatch: 2
+  _bonusTimeOnMatch: 0.25
 --- !u!114 &913702487 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4449868585720361950, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
