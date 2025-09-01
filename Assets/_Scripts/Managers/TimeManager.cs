@@ -5,7 +5,8 @@ using UnityEngine.UI;
 public class TimeManager : MonoBehaviour
 {
     public static TimeManager Instance;
-    [field:SerializeField] public float LevelTime { get; private set; }
+    [SerializeField] private PlayerData _playerData;
+    public float LevelTime { get; private set; }
     public float LevelTimer { get; private set; }
 
     [SerializeField] private Image _timeBar;
@@ -56,6 +57,7 @@ public class TimeManager : MonoBehaviour
 
     private void StartTimer()
     {
+        LevelTime = _playerData.Levels[_playerData.CurrentLevel].Timer;
         LevelTimer = LevelTime;
         _timeBar.fillAmount = 1;
     }

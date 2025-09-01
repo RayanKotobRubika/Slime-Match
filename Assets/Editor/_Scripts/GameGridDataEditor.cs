@@ -11,11 +11,20 @@ public class GameGridDataEditor : Editor
     
     private List<GridObjectData> _gridObjectsData;
 
+    private int _lastWidth;
+    private int _lastHeight;
+
     private void OnEnable()
     {
         _data = (GameGridData)target;
 
-        if (_data.GridData == null || _data.GridData.Count == 0) HandleWidthHeightChange();
+        _lastWidth = _data.Width;
+        _lastHeight = _data.Height;
+
+        if (_data.GridData == null || _data.GridData.Count == 0)
+        {
+            HandleWidthHeightChange();
+        }
         else
         {
             _gridObjectsData = new List<GridObjectData>();
@@ -31,11 +40,17 @@ public class GameGridDataEditor : Editor
         serializedObject.Update();
 
         EditorGUI.BeginChangeCheck();
-        DrawDefaultInspector(); 
+        DrawDefaultInspector();
         if (EditorGUI.EndChangeCheck())
         {
             serializedObject.ApplyModifiedProperties();
-            HandleWidthHeightChange();
+
+            if (_lastWidth != _data.Width || _lastHeight != _data.Height)
+            {
+                HandleWidthHeightChange();
+                _lastWidth = _data.Width;
+                _lastHeight = _data.Height;
+            }
         }
         else
         {
@@ -58,9 +73,9 @@ public class GameGridDataEditor : Editor
                 _data.GridData.Add(new GridObjectData(gridObject));
             }
 
-            EditorUtility.SetDirty(_data); 
-            AssetDatabase.SaveAssets(); 
-            AssetDatabase.Refresh(); 
+            EditorUtility.SetDirty(_data);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
         }
     }
 

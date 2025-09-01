@@ -20,4 +20,7 @@ public class GameGridData : ScriptableObject
     [field:SerializeField] public GameObject TilePrefab { get; private set; }
 
     public List<GridObjectData> GridData;
+    
+    [Header("Timer")]
+    [field:SerializeField] public float Timer { get; private set; }
 }

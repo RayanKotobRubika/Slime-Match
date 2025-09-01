@@ -1055,7 +1055,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c65163fc05066c44bb067adbee1c2f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <LevelTime>k__BackingField: 300
+  _playerData: {fileID: 11400000, guid: 4036abfcfda11114fa066432e99b953d, type: 2}
   _timeBar: {fileID: 1800601104}
   _freezeColor: {r: 0.4666667, g: 0.6392157, b: 0.79215693, a: 1}
   _bonusTimeOnMatch: 2
@@ -1629,6 +1629,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2000168546}
+    - target: {fileID: 3223927692921309317, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3223927692921309317, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3223927692921309317, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3280591362246190230, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
@@ -1860,6 +1872,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1800601106 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 142654006145817607, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
+  m_PrefabInstance: {fileID: 1800601103}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e0e4d7faacef7438eed598e763be76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1886745745
 GameObject:
   m_ObjectHideFlags: 0
@@ -2018,8 +2041,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bf3c9a9216706b42a7c2e9aaec6a06a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingScreen: {fileID: 877742919}
-  fadeDuration: 0.2
+  _canvasGroup: {fileID: 877742919}
+  _loadingScreen: {fileID: 1800601106}
+  _fadeDuration: 0.15
 --- !u!1 &7419376184169668370 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4048226193945562547, guid: 28c884478b7d27f4dab7770ec6fc625d, type: 3}
