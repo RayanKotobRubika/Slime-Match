@@ -47,12 +47,6 @@ MonoBehaviour:
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 3
-    Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
   - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -60,22 +54,10 @@ MonoBehaviour:
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 0
-    AllowedShapeColorsIndex: 4
-    Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 3
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 3
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 0
     AllowedShapeColorsIndex: 1
     Solidity: 1
   - Type: 0
-    AllowedShapeColorsIndex: 4
+    AllowedShapeColorsIndex: 3
     Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 3
@@ -83,8 +65,26 @@ MonoBehaviour:
   - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 3
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 4
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 1
     Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 4
@@ -95,12 +95,6 @@ MonoBehaviour:
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
   - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
@@ -108,16 +102,7 @@ MonoBehaviour:
     AllowedShapeColorsIndex: 4
     Solidity: 1
   - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 3
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 3
-    AllowedShapeColorsIndex: 0
+    AllowedShapeColorsIndex: 4
     Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 0
@@ -125,7 +110,13 @@ MonoBehaviour:
   - Type: 0
     AllowedShapeColorsIndex: 3
     Solidity: 1
-  - Type: 0
+  - Type: 1
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 1
@@ -137,34 +128,31 @@ MonoBehaviour:
   - Type: 0
     AllowedShapeColorsIndex: 3
     Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
+  - Type: 1
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 3
     AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 3
     Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 4
     Solidity: 1
   - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 1
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 0
     AllowedShapeColorsIndex: 4
     Solidity: 1
   - Type: 0
-    AllowedShapeColorsIndex: 1
-    Solidity: 1
-  - Type: 3
-    AllowedShapeColorsIndex: 0
-    Solidity: 1
-  - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 0
@@ -173,19 +161,28 @@ MonoBehaviour:
   - Type: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 0
-    AllowedShapeColorsIndex: 3
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 0
+    AllowedShapeColorsIndex: 1
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
     AllowedShapeColorsIndex: 3
     Solidity: 1
   - Type: 0
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  - Type: 3
+  - Type: 1
     AllowedShapeColorsIndex: 0
     Solidity: 1
   - Type: 3
@@ -212,4 +209,7 @@ MonoBehaviour:
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  <Timer>k__BackingField: 30
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  <Timer>k__BackingField: 25
