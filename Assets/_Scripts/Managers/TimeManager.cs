@@ -62,10 +62,15 @@ public class TimeManager : MonoBehaviour
         _timeBar.fillAmount = 1;
     }
 
-    public void StopTimer()
+    public void FreezeTimer()
     {
         _stopTimer = true;
         _timeBar.color = _freezeColor;
+    }
+    
+    public void PauseTimer()
+    {
+        _stopTimer = true;
     }
 
     public void ResumeTimer()
