@@ -7,11 +7,15 @@ public class Shape : GridObject
     public ShapeColor Color;
     
     private List<Vector3> _targetDestinations = new List<Vector3>();
-
+    
     [SerializeField] private float _moveAnimationDuration = 2f;
     [SerializeField] private float _matchAnimationDuration = 1f;
     [SerializeField] private ParticleSystem _matchVFX;
     [SerializeField] private Vector3 _particleOffset;
+    
+    [field: SerializeField] public string Name { get; private set; }
+    [field: SerializeField] public Sprite Sprite { get; private set; }
+    [field: SerializeField] public int Price { get; private set; }
     
     private float _moveDuration;
     private bool _isMoving = false;

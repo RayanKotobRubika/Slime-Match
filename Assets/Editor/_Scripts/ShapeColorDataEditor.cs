@@ -16,18 +16,21 @@ public class ShapeColorDataEditor : Editor
 
         _data.ShapeColors ??= new List<ShapeColor>();
         _data.Colors ??= new List<Color>();
+        _data.BackgroundColors ??= new List<Color>();
         _data.Materials ??= new List<Material>();
 
-        if (_data.ShapeColors.Count == enumCount && _data.Colors.Count == enumCount && _data.Materials.Count == enumCount) return;
+        if (_data.ShapeColors.Count == enumCount && _data.Colors.Count == enumCount && _data.BackgroundColors.Count == enumCount && _data.Materials.Count == enumCount) return;
         
         _data.ShapeColors.Clear();
         _data.Colors.Clear();
+        _data.BackgroundColors.Clear();
         _data.Materials.Clear();
 
         foreach (ShapeColor shapeColor in System.Enum.GetValues(typeof(ShapeColor)))
         {
             _data.ShapeColors.Add(shapeColor);
             _data.Colors.Add(Color.white);
+            _data.BackgroundColors.Add(Color.white);
             _data.Materials.Add(null);
         }
 
@@ -47,6 +50,7 @@ public class ShapeColorDataEditor : Editor
             EditorGUILayout.LabelField(_data.ShapeColors[i].ToString(), EditorStyles.boldLabel);
 
             _data.Colors[i] = EditorGUILayout.ColorField("Color", _data.Colors[i]);
+            _data.BackgroundColors[i] = EditorGUILayout.ColorField("Background Color", _data.BackgroundColors[i]);
             _data.Materials[i] = (Material)EditorGUILayout.ObjectField("Material", _data.Materials[i], typeof(Material), false);
 
             EditorGUILayout.EndVertical();

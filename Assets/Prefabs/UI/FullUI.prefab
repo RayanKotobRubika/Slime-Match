@@ -3662,68 +3662,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5651156306049866697, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Alpha
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_fontSize
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: f58a6794fbe341947a5857c75742f2ff, type: 2}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2147374, guid: f58a6794fbe341947a5857c75742f2ff, type: 2}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 512
-      objectReference: {fileID: 0}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7619544238057524651, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_hasFontAssetChanged
+      propertyPath: m_Interactable
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7870170105227093763, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
       propertyPath: m_Name
       value: LoadingScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Color.b
-      value: 0.40784317
-      objectReference: {fileID: 0}
-    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Color.g
-      value: 0.37647063
-      objectReference: {fileID: 0}
-    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8536976432628511232, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 2100000, guid: 5f40cf85e141570489b718b0199ff9d8, type: 2}
-    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 291.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891047366322651209, guid: fa95033f237d6ba4b9d10425bd2c613f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 95
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
