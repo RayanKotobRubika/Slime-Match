@@ -19,7 +19,7 @@ public class BookMark : MonoBehaviour
     {
         _rectTransform = GetComponent<RectTransform>();
         _originalPosition = _rectTransform.anchoredPosition;
-        _unlockLevelText.text = _unlockLevel.ToString();
+        _unlockLevelText.text = $"Lvl {_unlockLevel.ToString()}";
         _lockPanel.SetActive(_playerData.CurrentLevel < _unlockLevel);
     }
 
