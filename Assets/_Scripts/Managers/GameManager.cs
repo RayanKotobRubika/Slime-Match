@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
     {
         _input.DisablePlayerActions();
         
-        TimeManager.Instance.StopTimer();
+        TimeManager.Instance.PauseTimer();
         
         _rewardManager.EndGameReward(true);
         _winScreen.SetActive(true);
@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     public void PauseGame()
     {
-        _timeManager.StopTimer();
+        _timeManager.PauseTimer();
         _pauseScreen.SetActive(true);
     }
 

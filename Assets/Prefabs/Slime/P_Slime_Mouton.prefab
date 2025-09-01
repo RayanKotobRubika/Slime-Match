@@ -79,9 +79,13 @@ MonoBehaviour:
   _matchAnimationDuration: 1
   _matchVFX: {fileID: 5566511164542443739, guid: 8593a0ec4ea02b340a2f91fe23be8017, type: 3}
   _particleOffset: {x: 0, y: 0, z: 0}
+  _selectionScaleFactor: 1.1
+  _selectionScaleTime: 0.1
   <Name>k__BackingField: 
   <Sprite>k__BackingField: {fileID: -1454354807, guid: 9084913fad8079b4db647fca0efd603d, type: 3}
-  <Price>k__BackingField: 0
+  <ShapeType>k__BackingField: 5
+  <Price>k__BackingField: 250
+  <IsUnlocked>k__BackingField: 0
 --- !u!135 &-997719481866798114
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -6,7 +6,13 @@ using UnityEngine;
 public class PlayerCollection : ScriptableObject
 {
     [field: SerializeField] public List<ShapeColor> ShapeColors;
-    [field: SerializeField] public List<Shape> Shapes;
+    [field: SerializeField] public List<Shape> EquippedShapes;
+    [field: SerializeField] public List<Shape> UnlockedShapes;
+
+    public void UnlockShape(Shape shape)
+    {
+        UnlockedShapes.Add(shape);
+    }
 
     public void ChangeShape(Shape shape)
     {
@@ -14,7 +20,7 @@ public class PlayerCollection : ScriptableObject
         {
             if (shape.Color != ShapeColors[i]) continue;
             
-            Shapes[i] = shape;
+            EquippedShapes[i] = shape;
             return;
         }
     }
@@ -27,7 +33,7 @@ public class PlayerCollection : ScriptableObject
         {
             if (shapeColor != ShapeColors[i]) continue;
             
-            shape = Shapes[i];
+            shape = EquippedShapes[i];
         }
         
         return shape;
