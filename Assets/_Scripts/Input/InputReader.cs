@@ -1,48 +1,39 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
-using UnityEngine.PlayerLoop;
-using static TouchInputActions;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 [CreateAssetMenu(fileName = "InputReader", menuName = "VACSummerProject/Input/InputReader")]
-public class InputReader : ScriptableObject, ITouchActions, IInputReader
+public class InputReader : ScriptableObject
 {
-    public event UnityAction<bool> Touch = delegate { };
-    
-    public TouchInputActions InputActions;
-    
-    public Vector2 CurrentFingerPosition => InputActions.Touch.TouchPosition.ReadValue<Vector2>();
-    public bool IsTouching => InputActions.Touch.TouchPress.IsPressed();
-    
+    public event UnityAction<Vector2> OnTouchBegan = delegate { };
+    public event UnityAction<Vector2> OnTouchEnded = delegate { };
+
     public void EnablePlayerActions()
     {
-        if (InputActions == null)
-        {
-            InputActions = new TouchInputActions();
-            InputActions.Touch.SetCallbacks(this);
-        }
-        InputActions.Enable();
+        if (!EnhancedTouchSupport.enabled)
+            EnhancedTouchSupport.Enable();
+
+        Touch.onFingerDown += HandleFingerDown;
+        Touch.onFingerUp += HandleFingerUp;
     }
 
     public void DisablePlayerActions()
     {
-        InputActions?.Disable();
-    }
-    
-    public void OnTouchPress(InputAction.CallbackContext context)
-    {
-        switch (context.phase)
-        {
-            case InputActionPhase.Started:
-                Touch.Invoke(true);
-                break;
-            case InputActionPhase.Canceled:
-                Touch.Invoke(false);
-                break;
-        }
+        Touch.onFingerDown -= HandleFingerDown;
+        Touch.onFingerUp -= HandleFingerUp;
+
+        if (EnhancedTouchSupport.enabled)
+            EnhancedTouchSupport.Disable();
     }
 
-    public void OnTouchPosition(InputAction.CallbackContext context)
-    {}
+    private void HandleFingerDown(Finger finger)
+    {
+        OnTouchBegan.Invoke(finger.currentTouch.screenPosition);
+    }
+
+    private void HandleFingerUp(Finger finger)
+    {
+        OnTouchEnded.Invoke(finger.currentTouch.screenPosition);
+    }
 }

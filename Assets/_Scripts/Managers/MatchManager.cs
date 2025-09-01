@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem.EnhancedTouch;
 
 public class MatchManager : MonoBehaviour
 {
@@ -20,24 +21,23 @@ public class MatchManager : MonoBehaviour
     
     private void Start()
     {
-        _input.Touch += OnTouch;
+        _input.OnTouchBegan += OnTouch;
         _input.EnablePlayerActions();
     }
 
     private void OnDestroy()
     {
-        _input.Touch -= OnTouch;
+        _input.OnTouchBegan -= OnTouch;
     }
 
-    private void OnTouch(bool touched)
+    private void OnTouch(Vector2 touchPosition)
     {
-        if (!touched) return;
-        TrySelectShape();
+        TrySelectShape(touchPosition);
     }
 
-    private void TrySelectShape()
+    private void TrySelectShape(Vector2 touchPosition)
     {
-        Ray ray = GridCamera.Instance.Cam.ScreenPointToRay(_input.CurrentFingerPosition);
+        Ray ray = GridCamera.Instance.Cam.ScreenPointToRay(touchPosition);
         
         Debug.DrawRay(ray.origin, ray.direction * 100, Color.red, 1f);
 
@@ -47,7 +47,9 @@ public class MatchManager : MonoBehaviour
 
         if (_selectedShape == null || _selectedShape.Color != shape.Color || _selectedShape == shape)
         {
+            if (_selectedShape != null) _selectedShape.Unselect();
             _selectedShape = shape;
+            _selectedShape.Select();
         }
         else
         {
@@ -103,6 +105,7 @@ public class MatchManager : MonoBehaviour
             return;
         }
         
+        if (_selectedShape != null) _selectedShape.Unselect();
         _selectedShape = null;
     }
     
@@ -331,6 +334,7 @@ public class MatchManager : MonoBehaviour
         
         _timeManager.AddBonusTime();
         
+        if (_selectedShape != null) _selectedShape.Unselect();
         _selectedShape = null;
         
         CheckGridPossibilities();
