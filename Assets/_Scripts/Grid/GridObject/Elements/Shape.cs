@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class Shape : GridObject
     [SerializeField] private float _matchAnimationDuration = 1f;
     [SerializeField] private ParticleSystem _matchVFX;
     [SerializeField] private Vector3 _particleOffset;
+    [SerializeField] private float _selectionScaleFactor = 1.1f;
+    [SerializeField] private float _selectionScaleTime = 0.1f;
     
     [field: SerializeField] public string Name { get; private set; }
     [field: SerializeField] public Sprite Sprite { get; private set; }
@@ -107,5 +110,32 @@ public class Shape : GridObject
         ParticleSystem ps = Instantiate(_matchVFX, transform.position + _particleOffset, rotation);
         ps.Play();
         Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
+    }
+
+    public void Select()
+    {
+        StartCoroutine(Scale(true));
+    }
+
+    public void Unselect()
+    {
+        transform.localScale = Vector3.one;
+    }
+    
+    public IEnumerator Scale(bool playSound)
+    {
+        if (playSound) AudioManager.Instance.PlaySFX("Pop1");
+        
+        Vector3 originalScale = transform.localScale;
+        Vector3 targetScale = originalScale * _selectionScaleFactor;
+        
+        float elapsed = 0f;
+        while (elapsed < _selectionScaleTime)
+        {
+            transform.localScale = Vector3.Lerp(originalScale, targetScale, elapsed / _selectionScaleTime);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        transform.localScale = targetScale;
     }
 }
