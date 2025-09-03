@@ -27,7 +27,7 @@ public class CollectionManager : MonoBehaviour
             currentBookMark.UnselectBookMark();
         }
         _selectedBookMark = bookMark;
-        _selectedBookMark.SelectBookMark();
+        if (_selectedBookMark != null) _selectedBookMark.SelectBookMark();
         
         List<Shape> shapes = _shapeList.GetShapesOfColor(_selectedBookMark.Color);
 
