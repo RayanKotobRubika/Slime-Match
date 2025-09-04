@@ -347,6 +347,7 @@ public class MatchManager : MonoBehaviour
         
         shape1.MoveToMatch(LastMatchData);
         
+        AudioManager.Instance.PlaySFX("Match");
         _timeManager.AddBonusTime();
         
         if (_selectedShape != null) _selectedShape.Unselect();

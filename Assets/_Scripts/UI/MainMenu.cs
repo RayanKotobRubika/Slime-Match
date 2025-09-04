@@ -35,6 +35,8 @@ public class MainMenu : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.Instance.PlayMusic("Musique_Menu");
+        
         _shopMenuButton.onClick.AddListener(() => SwitchPanel(_shopMenuButton, -1));
         _playMenuButton.onClick.AddListener(() => SwitchPanel(_playMenuButton,0));
         _collectionMenuButton.onClick.AddListener(() => SwitchPanel(_collectionMenuButton, 1));

@@ -81,6 +81,9 @@ public class Shape : GridObject
         _movementTimer = 0f;
         AnimationController.speed = _moveAnimationDuration / _moveDuration;
         _targetShape = matchData.Shape2;
+        
+        GetComponent<Collider>().enabled = false;
+        _targetShape.GetComponent<Collider>().enabled = false;
     }
 
     private void Match()

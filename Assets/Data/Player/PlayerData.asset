@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ddb071959a03e64c90dd95deaa503b4, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: 
-  CurrentLevel: 0
+  CurrentLevel: 20
   Levels:
   - {fileID: 11400000, guid: 546b249f03ddafb4c997b65f76589292, type: 2}
   - {fileID: 11400000, guid: e0b58e9c82bc0c241a1af2e5d4956a9f, type: 2}

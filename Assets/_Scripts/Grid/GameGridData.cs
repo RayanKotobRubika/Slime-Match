@@ -23,4 +23,5 @@ public class GameGridData : ScriptableObject
     
     [Header("Timer")]
     [field:SerializeField] public float Timer { get; private set; }
+    
 }

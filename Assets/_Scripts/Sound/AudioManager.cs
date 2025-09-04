@@ -21,15 +21,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (PlayerPrefs.GetInt("ActivateMusic") == 0 && MusicSource.isPlaying) MusicSource.Stop(); 
-        if (PlayerPrefs.GetInt("ActivateSfx") == 0 && SFXSource.isPlaying) SFXSource.Stop(); 
-    }
-
     public void PlayMusic(string musicName)
     {
-        if (PlayerPrefs.GetInt("ActivateMusic") == 0) return; 
+        //if (PlayerPrefs.GetInt("ActivateMusic") == 0) return; 
         
         Sound s = Array.Find(MusicSounds, x => x.Name == musicName);
 
@@ -47,7 +41,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySFX(string sfxName)
     {
-        if (PlayerPrefs.GetInt("ActivateSfx") == 0) return; 
+        //if (PlayerPrefs.GetInt("ActivateSfx") == 0) return; 
         
         Sound s = Array.Find(SFXSounds, x => x.Name == sfxName);
 

@@ -45,6 +45,8 @@ public class GameGrid : MonoBehaviour
 
     private void CopyGridData()
     {
+        AudioManager.Instance.PlayMusic("Musique_InGame");
+        
         GridObjectsData = new GridObjectData[_gridData.Height, _gridData.Width];
         GridObjects = new GridObject[_gridData.Height, _gridData.Width];
 

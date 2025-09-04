@@ -5,7 +5,7 @@ public static class CoroutineUtils
 {
     public static IEnumerator BouncyScale(Transform target, float scaleFactor, float duration, bool playSound)
     {
-        if (playSound) AudioManager.Instance.PlaySFX("Pop1");
+        if (playSound) AudioManager.Instance.PlaySFX(Random.Range(0, 2) == 0 ? "Button_Grave" : "Button_Aigue");
         
         Vector3 originalScale = target.localScale;
         Vector3 targetScale = originalScale * scaleFactor;
