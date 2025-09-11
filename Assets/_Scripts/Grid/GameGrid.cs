@@ -6,7 +6,7 @@ using Random = Unity.Mathematics.Random;
 
 public class GameGrid : MonoBehaviour
 {
-    [Header("Data")]
+    [Header("Data")] 
     [SerializeField] private PlayerData _playerData;
     [SerializeField] private ShapeColorData _shapeColorData;
     [SerializeField] private PlayerCollection _playerCollection;
@@ -26,12 +26,12 @@ public class GameGrid : MonoBehaviour
     [SerializeField] private float _tileSpacing;
 
     [Header("Grid Objects Layout")] 
-    [SerializeField] private GridObject _nullObjectPrefab;
-    [SerializeField] private GameObject _gridObjectsParent;
-    [SerializeField] private GameObject _nullObjectsParent;
+    [SerializeField] protected GridObject nullObjectPrefab;
+    [SerializeField] protected GameObject gridObjectsParent;
+    [SerializeField] protected GameObject nullObjectsParent;
     [SerializeField] private Vector3 _gridObjectOffset;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _gridData = _playerData.Levels[_playerData.CurrentLevel];
     }
@@ -107,7 +107,7 @@ public class GameGrid : MonoBehaviour
 
     private GridObject GenerateNull(Vector3 pos)
     {
-        GridObject gridObject = Instantiate(_nullObjectPrefab, pos, Quaternion.identity, _nullObjectsParent.transform);
+        GridObject gridObject = Instantiate(nullObjectPrefab, pos, Quaternion.identity, nullObjectsParent.transform);
         gridObject.Type = GridObjectType.Null;
         return gridObject;
     }
@@ -118,7 +118,7 @@ public class GameGrid : MonoBehaviour
         Shape currentShape = _playerCollection.GetShape(shapeColor);
         
         Shape shape = Instantiate(currentShape, 
-            pos, currentShape.transform.rotation, _gridObjectsParent.transform);
+            pos, currentShape.transform.rotation, gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
 
@@ -128,7 +128,7 @@ public class GameGrid : MonoBehaviour
     private Wall GenerateWall(Vector3 pos)
     {
         Wall wall = Instantiate(_gridData.WallPrefab, 
-            pos - _gridObjectOffset, Quaternion.identity, _gridObjectsParent.transform);
+            pos - _gridObjectOffset, Quaternion.identity, gridObjectsParent.transform);
         wall.Type = GridObjectType.Wall;
         return wall;
     }
@@ -136,7 +136,7 @@ public class GameGrid : MonoBehaviour
     private Glass GenerateGlass(Vector3 pos, GridObjectData data)
     {
         Glass glass = Instantiate(_gridData.GlassPrefab, 
-            pos - Vector3.up * 0.25f, Quaternion.identity, _gridObjectsParent.transform);
+            pos - Vector3.up * 0.25f, Quaternion.identity, gridObjectsParent.transform);
         
         glass.Type = GridObjectType.Glass;
         glass.Solidity = data.Solidity;
@@ -145,7 +145,7 @@ public class GameGrid : MonoBehaviour
         Shape currentShape = _playerCollection.GetShape(shapeColor);
         
         Shape shape = Instantiate(currentShape, 
-            pos, currentShape.transform.rotation, _gridObjectsParent.transform);
+            pos, currentShape.transform.rotation, gridObjectsParent.transform);
 
         shape.Type = GridObjectType.Shape;
         

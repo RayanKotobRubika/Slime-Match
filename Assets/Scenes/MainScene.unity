@@ -1406,9 +1406,9 @@ MonoBehaviour:
   _tilesParent: {fileID: 1956899138}
   _tileScale: 1
   _tileSpacing: 0
-  _nullObjectPrefab: {fileID: 6498465275620370567, guid: 37978bdba13744b4dbe651255cf68f12, type: 3}
-  _gridObjectsParent: {fileID: 1531935052}
-  _nullObjectsParent: {fileID: 1989588741}
+  nullObjectPrefab: {fileID: 6498465275620370567, guid: 37978bdba13744b4dbe651255cf68f12, type: 3}
+  gridObjectsParent: {fileID: 1531935052}
+  nullObjectsParent: {fileID: 1989588741}
   _gridObjectOffset: {x: 0, y: 1.25, z: 0}
 --- !u!4 &1645746176
 Transform:
