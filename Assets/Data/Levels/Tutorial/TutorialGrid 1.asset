@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b72b6f86a61b5b74ebbe699b0bb4deb6, type: 3}
   m_Name: TutorialGrid 1
   m_EditorClassIdentifier: 
-  <Width>k__BackingField: 5
-  <Height>k__BackingField: 1
+  <Width>k__BackingField: 7
+  <Height>k__BackingField: 3
   <ColorMap>k__BackingField: {fileID: 11400000, guid: 95d82b205c3994941b683fdde6e1abe7, type: 2}
   <AllowedShapeColors>k__BackingField: 010000000300000004000000
   <WallPrefab>k__BackingField: {fileID: -5886491544369397737, guid: 3058a686fa9163d43b3b6c71a996ca54, type: 3}
@@ -35,4 +35,52 @@ MonoBehaviour:
   - Type: 3
     AllowedShapeColorsIndex: 0
     Solidity: 1
-  <Timer>k__BackingField: 999
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 0
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  - Type: 3
+    AllowedShapeColorsIndex: 0
+    Solidity: 1
+  <Timer>k__BackingField: 999999

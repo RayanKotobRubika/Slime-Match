@@ -2,5 +2,7 @@ public enum TutorialSequenceType
 {
     Text,
     Match,
-    Both
+    Grid,
+    TextOverGrid,
+    None
 }

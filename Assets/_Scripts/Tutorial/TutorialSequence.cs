@@ -5,7 +5,7 @@ using UnityEngine;
 public class TutorialSequence : MonoBehaviour
 {
     [SerializeField] private TutorialSequenceData _data;
-    [SerializeField] public List<TutorialSequenceElement> Sequence { get; private set; }
+    public List<TutorialSequenceElement> Sequence { get; private set; }
     public TutorialSequenceElement CurrentSequenceElement { get; private set; }
 
     private void Awake()
