@@ -297,7 +297,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: enzo suce moi
+  m_text: Placeholder to verify if the text resizes correctly based on the text length
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f58a6794fbe341947a5857c75742f2ff, type: 2}
   m_sharedMaterial: {fileID: 2147374, guid: f58a6794fbe341947a5857c75742f2ff, type: 2}
@@ -328,7 +328,7 @@ MonoBehaviour:
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 48
   m_fontSizeMax: 72
   m_fontStyle: 16
   m_HorizontalAlignment: 2
@@ -788,6 +788,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17a4260e74737ef4eb66ca6100e00247, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _text: {fileID: 0}
+  _crabImage: {fileID: 0}
+  _textBox: {fileID: 0}
 --- !u!1 &663833775
 GameObject:
   m_ObjectHideFlags: 0
