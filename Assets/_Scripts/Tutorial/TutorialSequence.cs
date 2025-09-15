@@ -5,12 +5,16 @@ using UnityEngine;
 public class TutorialSequence : MonoBehaviour
 {
     [SerializeField] private TutorialSequenceData _data;
-    public List<TutorialSequenceElement> Sequence { get; private set; }
+    public List<TutorialSequenceElement> Sequence { get; private set; } = new List<TutorialSequenceElement>();
     public TutorialSequenceElement CurrentSequenceElement { get; private set; }
 
     private void Awake()
     {
-        Sequence = _data.Sequence;
+        foreach (TutorialSequenceElement sequenceElement in _data.Sequence)
+        {
+            Sequence.Add(sequenceElement);
+        }
+        CurrentSequenceElement = Sequence[0];
     }
 
     public void AdvanceSequence()
@@ -27,7 +31,7 @@ public class TutorialSequence : MonoBehaviour
 
     private void EndTutorial()
     {
-        
+        Debug.Log("Tutorial Ended");
     }
 }
 

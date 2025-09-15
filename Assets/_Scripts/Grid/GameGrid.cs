@@ -36,7 +36,7 @@ public class GameGrid : MonoBehaviour
         _gridData = _playerData.Levels[_playerData.CurrentLevel];
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         CopyGridData();
         
