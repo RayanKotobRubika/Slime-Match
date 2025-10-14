@@ -10,6 +10,9 @@ public class TutorialTextScreen : MonoBehaviour
     [SerializeField] private Image _crabImage;
     [SerializeField] private Image _textBox;
     [SerializeField] private CanvasGroup _canvasGroup;
+    [SerializeField] private TutorialGrid _tutorialGrid;
+    [SerializeField] private InputReader _inputReader;
+    private Button _skipButton;
 
     [Header("Animation Parameters")]
     [SerializeField] private float _canvasGroupFadeInDuration = 1f;
@@ -23,11 +26,24 @@ public class TutorialTextScreen : MonoBehaviour
     private void Awake()
     {
         ResetScreen();
+        _skipButton = GetComponent<Button>();
+    }
+
+    public void AddListenerToScreen()
+    {
+        _skipButton.onClick.AddListener(() => _tutorialGrid.ContinueSequence());
+    }
+
+    public void RemoveListenerToScreen()
+    {
+        _skipButton.onClick.RemoveAllListeners();
     }
 
     public void DisplayScreen(TutorialSequenceElement sequenceElement)
     {
         ResetScreen();
+        AddListenerToScreen();
+        _inputReader.DisablePlayerActions();
         _text.text = sequenceElement.Text;
         StartCoroutine(DisplayScreenCoroutine());
     }
@@ -36,6 +52,13 @@ public class TutorialTextScreen : MonoBehaviour
     {
         StartCoroutine(UpdateScreenCoroutine(sequenceElement));
     }
+    
+    public void HideScreen()
+    {
+        RemoveListenerToScreen();
+        _inputReader.EnablePlayerActions();
+        StartCoroutine(HideScreenCoroutine());
+    }
 
     private void ResetScreen()
     {
@@ -43,6 +66,41 @@ public class TutorialTextScreen : MonoBehaviour
         Vector2 crabPos = _crabImage.rectTransform.anchoredPosition;
         crabPos.y = _crabInitialY;
         _crabImage.rectTransform.anchoredPosition = crabPos;
+        _textBox.rectTransform.localScale = Vector3.zero;
+        _text.rectTransform.localScale = Vector3.zero;
+    }
+
+    private IEnumerator HideScreenCoroutine()
+    {
+        float timer = 0f;
+
+        Vector2 crabStart = _crabImage.rectTransform.anchoredPosition;
+        Vector2 crabTarget = crabStart;
+        crabTarget.y = _crabInitialY;
+
+        Vector3 bubbleStart = _textBox.rectTransform.localScale;
+        Vector3 textStart = _text.rectTransform.localScale;
+
+        while (timer < Mathf.Max(_canvasGroupFadeInDuration, _crabUpTime, _bubbleScaleTime, _textScaleTime))
+        {
+            float tCanvas = Mathf.Clamp01(timer / _canvasGroupFadeInDuration);
+            _canvasGroup.alpha = Mathf.Lerp(1, 0, tCanvas);
+
+            float tCrab = Mathf.Clamp01(timer / _crabUpTime);
+            _crabImage.rectTransform.anchoredPosition = Vector2.Lerp(crabStart, crabTarget, tCrab);
+
+            float tBubble = Mathf.Clamp01(timer / _bubbleScaleTime);
+            _textBox.rectTransform.localScale = Vector3.Lerp(bubbleStart, Vector3.zero, tBubble);
+
+            float tText = Mathf.Clamp01(timer / _textScaleTime);
+            _text.rectTransform.localScale = Vector3.Lerp(textStart, Vector3.zero, tText);
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        _canvasGroup.alpha = 0;
+        _crabImage.rectTransform.anchoredPosition = crabTarget;
         _textBox.rectTransform.localScale = Vector3.zero;
         _text.rectTransform.localScale = Vector3.zero;
     }

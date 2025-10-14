@@ -776,19 +776,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 562905945}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1645746177}
-        m_TargetAssemblyTypeName: TutorialGrid, Assembly-CSharp
-        m_MethodName: ContinueSequence
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &562905948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,6 +793,8 @@ MonoBehaviour:
   _crabImage: {fileID: 560172344}
   _textBox: {fileID: 1350272539}
   _canvasGroup: {fileID: 562905949}
+  _tutorialGrid: {fileID: 1645746177}
+  _inputReader: {fileID: 11400000, guid: e8c0426b5e6766740ab266a8006f1cdf, type: 2}
   _canvasGroupFadeInDuration: 0.75
   _crabUpTime: 0.25
   _crabInitialY: -300
@@ -1385,7 +1375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30ecbd8a99ff44f4f992247d135b370f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gameGrid: {fileID: 0}
+  _gameGrid: {fileID: 1645746177}
   _input: {fileID: 11400000, guid: e8c0426b5e6766740ab266a8006f1cdf, type: 2}
   _shapeTravelDuration: 0.6
   _timeManager: {fileID: 904823423}

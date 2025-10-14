@@ -6,6 +6,7 @@ public class TutorialGrid : GameGrid
     [Header("Tutorial")]
     [SerializeField] private TutorialSequence _tutorialSequence;
     [SerializeField] private TutorialTextScreen _tutorialTextScreen;
+    [SerializeField] private MatchManager _matchManager;
 
     private TutorialSequenceType _previousSequenceType = TutorialSequenceType.None;
 
@@ -16,8 +17,26 @@ public class TutorialGrid : GameGrid
     protected override void Start()
     {
         base.Start();
+
+        _matchManager.OnMatch += HandleMatch();
         
         ApplyCurrentSequenceElement();
+    }
+
+    private void OnDestroy()
+    {
+        _matchManager.OnMatch -= HandleMatch();
+    }
+
+    private Action HandleMatch()
+    {
+        return () =>
+        {
+            if (_tutorialSequence.CurrentSequenceElement.Type == TutorialSequenceType.Match)
+            {
+                ContinueSequence();
+            }
+        };
     }
 
     public void ContinueSequence()
@@ -54,11 +73,18 @@ public class TutorialGrid : GameGrid
         if (_previousSequenceType == TutorialSequenceType.Text)
             _tutorialTextScreen.UpdateScreen(_tutorialSequence.CurrentSequenceElement);
         else
+        {
+            
             _tutorialTextScreen.DisplayScreen(_tutorialSequence.CurrentSequenceElement);
+        }
     }
 
     private void MatchElement()
     {
+        if (_previousSequenceType == TutorialSequenceType.Text)
+            _tutorialTextScreen.HideScreen();
+        
+        // Display Arrow on matchable slimes
         
     }
 
